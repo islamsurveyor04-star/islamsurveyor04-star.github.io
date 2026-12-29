@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><style id="oaLightScheme">:root{color-scheme:only light!important}html{background:#f2f6fa}@media (prefers-color-scheme:dark){:root{color-scheme:only light!important}}</style><meta name="color-scheme" content="only light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>حساب كميات الحفر والردم</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{
+  --bg:#eef2f7; --card:#fff; --ink:#0b1220; --muted:#4a5a70; --line:#c9d4e2;
+  --green:#0b6b3a; --red:#b3261e; --blue:#12559e; --amber:#9a6400;
+  --r:18px;
+}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;font-size:18px;line-height:1.55}
+body{padding:0 0 40px;overflow-x:hidden}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;background:linear-gradient(180deg,#ebeef5,#eceff6);color:#282828;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:44px;height:44px;border-radius:12px;background:#edf1f6;display:grid;place-items:center;font-size:24px;flex:0 0 auto}
+.brand b{display:block;font-size:19px;line-height:1.2}
+.brand small{display:block;font-size:13px;color:#b9c7da}
+.acts{display:flex;gap:8px;flex:0 0 auto}
+main{max-width:920px;margin:14px auto;padding:0 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-width:0;
+  box-shadow:0 6px 18px rgba(16,32,56,.10),0 1px 0 #fff inset}
+.card h2{margin:0 0 10px;font-size:20px;display:flex;align-items:center;gap:8px}
+.card h2 .n{width:30px;height:30px;border-radius:9px;background:#ebeef5;color:#282828;display:grid;place-items:center;font-size:16px}
+.btn{appearance:none;border:0;border-radius:14px;background:var(--green);color:#282828;font:inherit;font-weight:700;
+  padding:14px 18px;min-height:54px;cursor:pointer;box-shadow:0 4px 0 #ecf6f1,0 6px 14px rgba(11,107,58,.25)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #ecf6f1}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 #d6dfea}
+.btn.ghost:active{box-shadow:0 2px 0 #d6dfea}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+label{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--muted);font-weight:600;flex:1 1 180px}
+input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;
+  padding:12px;min-height:50px;width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid #9dc2ff;border-color:#f1f4f8}
+textarea{min-height:130px;font-family:ui-monospace,Consolas,monospace;font-size:15px;direction:ltr;text-align:left}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:3px dashed #9fb3cc;
+  border-radius:16px;padding:18px;background:#f7fafd;cursor:pointer;flex:1 1 240px;min-height:110px;text-align:center}
+.drop b{font-size:18px}.drop small{color:var(--muted);font-size:14px;font-weight:400}
+.drop.on{background:#e7f4ec;border-color:var(--green)}
+.note{font-size:15px;color:var(--muted);margin-top:10px}
+.note.ok{color:var(--green);font-weight:700}
+.note.bad{color:var(--red);font-weight:700}
+.warn{background:#fff6e5;border:2px solid #f0c36d;color:#6b4a00;border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.kpi{border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:#f8fbff}
+.kpi small{display:block;color:var(--muted);font-size:14px;font-weight:600}
+.kpi b{display:block;font-size:24px;line-height:1.25}
+.kpi.g b{color:var(--green)}.kpi.r b{color:var(--red)}.kpi.b b{color:var(--blue)}
+#details{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+#details table{min-width:640px}
+@media (max-width:560px){#details table{min-width:0}}
+canvas{width:100%;height:auto;border-radius:14px;border:2px solid var(--line);background:#fff;display:block}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
+th,td{border:1px solid var(--line);padding:9px 8px;text-align:center}
+th{background:#ebeef5;color:#282828;font-weight:700}
+tbody tr:nth-child(even){background:#f6f9fd}
+td.name{text-align:right;font-weight:700}
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;font-size:14px;font-weight:700}
+.chip.g{background:#e7f4ec;color:var(--green)}.chip.r{background:#fdeceb;color:var(--red)}
+.reg{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px;background:#f8fbff}
+.reg h3{margin:0 0 6px;font-size:17px}
+.reg .row{gap:8px}
+.sheet{background:#fff;color:#000;width:210mm;min-height:297mm;margin:12px auto;padding:12mm 12mm;
+  box-shadow:0 8px 24px rgba(0,0,0,.2);font-size:12.5px;line-height:1.5}
+.sheet h1{font-size:19px;margin:0 0 2px;text-align:center}
+.sheet .sub{text-align:center;font-size:11px;color:#333;margin-bottom:8px}
+.sheet .hd{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;border-top:2px solid #efefef;border-bottom:2px solid #efefef;padding:6px 0;margin-bottom:8px}
+.sheet table{font-size:11.5px;margin:6px 0}
+.sheet th{background:#e8e8e8;color:#000;border:1px solid #efefef;padding:5px 4px}
+.sheet td{border:1px solid #efefef;padding:5px 4px}
+.sheet .mapbox{border:1px solid #efefef;margin:6px 0;text-align:center}
+.sheet .mapbox img{width:100%;display:block}
+.sheet .foot{display:flex;justify-content:space-between;margin-top:10px;font-size:11.5px}
+.sheet .sign{margin-top:16px;border-top:1px dashed #f3f3f3;padding-top:6px;font-size:11px}
+.sheet ul{margin:4px 18px 0 0;padding:0;font-size:11px}
+@media print{
+  @page{size:A4;margin:8mm}
+  html,body{background:#fff!important;padding:0}
+  .top,main{display:none!important}
+  #reportWrap{display:block!important}
+  .sheet{box-shadow:none;margin:0;width:auto;min-height:0;padding:0}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .top{flex-wrap:wrap}
+  .acts{width:100%;justify-content:space-between}
+  .acts .btn{flex:1 1 0;padding:12px 10px;min-height:50px}
+  .brand b{font-size:17px}.brand small{display:none}
+  .kpi b{font-size:21px}
+  th,td{padding:7px 5px;font-size:15px}
+}
+#btnPrint{background:#cdebd8!important;color:#0b3d2a!important;border-color:#0b6b3a!important}
+</style>
+<script src="../../../install.js"></script></head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18"/><path d="M4 19l6-9 3 4 3-6 4 11"/><path d="M12 4v3"/></svg></span><div><b>حساب كميات الحفر والردم</b><small>نقط الرفع ← خريطة + كميات + تقرير عربي</small></div></div>
+  <div class="acts">
+    <button class="btn ghost" id="btnDemo">ملف تجربة</button>
+    <button class="btn" id="btnPrint" disabled>طباعة / PDF</button>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="c1">
+    <h2><span class="n">١</span> ملف الرفع</h2>
+    <div class="row">
+      <label class="drop" id="drop" for="file">
+        <input type="file" id="file" accept=".dxf,.csv,.txt,.gsi,.asc,.xml" hidden>
+        <b>اختار ملف الرفع</b>
+        <small>DXF أو CSV أو TXT أو GSI (لايكا) أو LandXML</small>
+      </label>
+      <button class="btn ghost" id="btnPaste" style="flex:0 0 auto">أو الصق النقط</button>
+    </div>
+    <textarea id="paste" hidden placeholder="مثال:
+1 500000.123 3000000.456 98.123
+2 500015.220 3000002.100 98.900
+3,500030.5,3000010.2,99.4"></textarea>
+    <div class="row" id="pasteActs" hidden style="margin-top:8px">
+      <button class="btn" id="btnParsePaste" style="flex:0 0 auto">حلّل النقط</button>
+    </div>
+    <div class="note" id="fileInfo">لسه مفيش ملف. الملف بيتم قراءته على جهازك، مفيش أي حاجة بتترفع على النت.</div>
+    <div id="clusterBox" hidden></div>
+  </section>
+
+  <section class="card" id="c2" hidden>
+    <h2><span class="n">٢</span> المناسيب والمناطق</h2>
+    <div class="row">
+      <label>نوع الحساب
+        <select id="mode">
+          <option value="emb">دفعة ترابية / ردم (الحجم اللي فوق المنسوب)</option>
+          <option value="cutfill">حفر وردم لمنسوب تصميم</option>
+        </select>
+      </label>
+      <label>منسوب المرجع
+        <select id="refMode">
+          <option value="min">أقل منسوب في كل منطقة</option>
+          <option value="fixed">منسوب ثابت أكتبه أنا</option>
+        </select>
+      </label>
+      <label id="fixedWrap" hidden>المنسوب الثابت (م)
+        <input id="fixedZ" type="number" step="0.001" inputmode="decimal" placeholder="مثال: 98.000">
+      </label>
+    </div>
+    <div id="regionsBox"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn wide" id="btnCalc">احسب الكميات</button>
+    </div>
+    <div class="note" id="calcNote"></div>
+  </section>
+
+  <section class="card" id="c3" hidden>
+    <h2><span class="n">٣</span> النتيجة والخريطة</h2>
+    <div class="kpis" id="kpis"></div>
+    <canvas id="map" width="1000" height="720"></canvas>
+    <div id="details"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn ghost" id="btnCsv" style="flex:0 0 auto">تنزيل جدول CSV</button>
+      <button class="btn ghost" id="btnAgain" style="flex:0 0 auto">ملف تاني</button>
+    </div>
+  </section>
+
+  <section class="card" id="c4" hidden>
+    <h2><span class="n">٤</span> بيانات التقرير</h2>
+    <div class="row">
+      <label>المشروع / الشغل <input id="p_proj" placeholder="مثال: ردم قطعة أرض — دير مواس"></label>
+      <label>المقاول / العميل <input id="p_client" placeholder="اسم المقاول"></label>
+      <label>الموقع <input id="p_site" placeholder="الموقع على الطبيعة"></label>
+      <label>رقم التواصل في التقرير <input id="p_phone" value="" inputmode="tel"></label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn wide" id="btnReport">جهّز التقرير</button>
+    </div>
+    <div class="note">بعد ما يتجهّز، دوس «طباعة / PDF» واختار «حفظ كـ PDF» من نافذة الطباعة.</div>
+  </section>
+</main>
+
+<div id="reportWrap" hidden><div class="sheet" id="report"></div></div>
+<script>
+/* ===== CORE START ===== */
+function normDigits(s){
+  return String(s==null?'':s)
+    .replace(/[\u0660-\u0669]/g,c=>String(c.charCodeAt(0)-0x0660))
+    .replace(/[\u06F0-\u06F9]/g,c=>String(c.charCodeAt(0)-0x06F0))
+    .replace(/\u066B/g,'.').replace(/\u066C/g,',');
+}
+function num(s){
+  if(s==null) return NaN;
+  const t=normDigits(s).trim().replace(/\s+/g,'').replace(/[^\d.+\-eE]/g,'');
+  if(t===''||t==='-'||t==='+') return NaN;
+  const v=parseFloat(t);
+  return isFinite(v)?v:NaN;
+}
+function polyArea(p){let s=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];s+=a[0]*b[1]-b[0]*a[1];}return s/2;}
+function polyCentroid(p){
+  let a=0,cx=0,cy=0;
+  for(let i=0;i<p.length;i++){const q=p[i],r=p[(i+1)%p.length];const cr=q[0]*r[1]-r[0]*q[1];a+=cr;cx+=(q[0]+r[0])*cr;cy+=(q[1]+r[1])*cr;}
+  if(Math.abs(a)<1e-12){let sx=0,sy=0;for(const q of p){sx+=q[0];sy+=q[1];}return [sx/p.length,sy/p.length];}
+  a*=0.5;return [cx/(6*a),cy/(6*a)];
+}
+function pointInPoly(x,y,p){
+  let inside=false;
+  for(let i=0,j=p.length-1;i<p.length;j=i++){
+    const xi=p[i][0],yi=p[i][1],xj=p[j][0],yj=p[j][1];
+    if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/((yj-yi)||1e-12)+xi)) inside=!inside;
+  }
+  return inside;
+}
+function hull(pts){
+  const P=pts.map(p=>[p.x,p.y]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  if(P.length<3) return P;
+  const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const lo=[],up=[];
+  for(const p of P){while(lo.length>=2&&cross(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p);}
+  for(let i=P.length-1;i>=0;i--){const p=P[i];while(up.length>=2&&cross(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p);}
+  lo.pop();up.pop();
+  return lo.concat(up);
+}
+function clipHalf(poly,f){
+  const out=[];const n=poly.length;
+  for(let i=0;i<n;i++){
+    const p=poly[i],q=poly[(i+1)%n];
+    const fp=f(p),fq=f(q);
+    if(fp>=0) out.push(p);
+    if((fp>0&&fq<0)||(fp<0&&fq>0)){
+      const t=fp/(fp-fq);
+      out.push([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])]);
+    }
+  }
+  return out;
+}
+function ensureCCW(t){
+  const a=(t[1].x-t[0].x)*(t[2].y-t[0].y)-(t[1].y-t[0].y)*(t[2].x-t[0].x);
+  return a<0?[t[0],t[2],t[1]]:t;
+}
+function clipPolyTri(poly,tri){
+  let out=poly;
+  for(let i=0;i<3;i++){
+    const a=tri[i],b=tri[(i+1)%3];
+    out=clipHalf(out,p=>(b.x-a.x)*(p[1]-a.y)-(b.y-a.y)*(p[0]-a.x));
+    if(out.length<3) return [];
+  }
+  return out;
+}
+function planeZ(t){
+  // plane through 3 points, evaluated relative to the first vertex (keeps precision with big coordinates)
+  const o=t[0];
+  const ax=t[1].x-o.x, ay=t[1].y-o.y, az=t[1].z-o.z;
+  const bx=t[2].x-o.x, by=t[2].y-o.y, bz=t[2].z-o.z;
+  const d=ax*by-ay*bx;
+  if(Math.abs(d)<1e-12) return ()=>(t[0].z+t[1].z+t[2].z)/3;
+  const A=(az*by-ay*bz)/d;
+  const B=(ax*bz-az*bx)/d;
+  return (x,y)=>o.z+A*(x-o.x)+B*(y-o.y);
+}
+function clipByZ(poly,zp,zref,above){
+  const s=above?1:-1,out=[],n=poly.length;
+  const val=p=>(zp(p[0],p[1])-zref)*s;
+  for(let i=0;i<n;i++){
+    const p=poly[i],q=poly[(i+1)%n];
+    const fp=val(p),fq=val(q);
+    if(fp>=0) out.push(p);
+    if((fp>0&&fq<0)||(fp<0&&fq>0)){
+      const t=fp/(fp-fq);
+      out.push([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])]);
+    }
+  }
+  return out;
+}
+function volOf(poly,zp,zref,above){
+  if(poly.length<3) return 0;
+  const a=Math.abs(polyArea(poly));
+  const c=polyCentroid(poly);
+  const dz=(zp(c[0],c[1])-zref)*(above?1:-1);
+  return a*Math.max(dz,0);
+}
+function inCircle(p,a,b,c){
+  const ax=a.x-p.x,ay=a.y-p.y,bx=b.x-p.x,by=b.y-p.y,cx=c.x-p.x,cy=c.y-p.y;
+  const det=(ax*ax+ay*ay)*(bx*cy-by*cx)-(bx*bx+by*by)*(ax*cy-ay*cx)+(cx*cx+cy*cy)*(ax*by-ay*bx);
+  const orient=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+  return orient>0?det>1e-10:det<-1e-10;
+}
+function delaunay(pts){
+  const n=pts.length;
+  if(n<3) return [];
+  let minx=Infinity,miny=Infinity,maxx=-Infinity,maxy=-Infinity;
+  for(const p of pts){minx=Math.min(minx,p.x);miny=Math.min(miny,p.y);maxx=Math.max(maxx,p.x);maxy=Math.max(maxy,p.y);}
+  const d=Math.max(maxx-minx,maxy-miny)||1,mx=(minx+maxx)/2,my=(miny+maxy)/2;
+  const P=pts.map(p=>({x:p.x,y:p.y,z:p.z}));
+  P.push({x:mx-20*d,y:my-d,z:0},{x:mx,y:my+20*d,z:0},{x:mx+20*d,y:my-d,z:0});
+  let tris=[[n,n+1,n+2]];
+  for(let i=0;i<n;i++){
+    const p=P[i],bad=[],keep=[];
+    for(const t of tris){ if(inCircle(p,P[t[0]],P[t[1]],P[t[2]])) bad.push(t); else keep.push(t); }
+    const ec=new Map();
+    for(const t of bad){
+      const es=[[t[0],t[1]],[t[1],t[2]],[t[2],t[0]]];
+      for(const [a,b] of es){
+        const k=a<b?a+'_'+b:b+'_'+a,e=ec.get(k);
+        if(e) e.c++; else ec.set(k,{a,b,c:1});
+      }
+    }
+    tris=keep;
+    for(const e of ec.values()) if(e.c===1) tris.push([e.a,e.b,i]);
+  }
+  return tris.filter(t=>t[0]<n&&t[1]<n&&t[2]<n);
+}
+function computeRegion(pts,tri,poly,zref){
+  let area=0,above=0,below=0;
+  for(const t of tri){
+    const T=ensureCCW([pts[t[0]],pts[t[1]],pts[t[2]]]);
+    const sub=clipPolyTri(poly,T);
+    if(sub.length<3) continue;
+    const zp=planeZ(T);
+    area+=Math.abs(polyArea(sub));
+    above+=volOf(clipByZ(sub,zp,zref,true),zp,zref,true);
+    below+=volOf(clipByZ(sub,zp,zref,false),zp,zref,false);
+  }
+  const total=Math.abs(polyArea(poly));
+  const inside=pts.filter(p=>pointInPoly(p.x,p.y,poly));
+  const zs=inside.map(p=>p.z);
+  const meanZ=area>1e-9?zref+(above-below)/area:NaN;
+  return {
+    area:total, triArea:area, above, below, net:above-below,
+    cover:total>1e-9?area/total:0, nPts:inside.length,
+    zmin:zs.length?Math.min(...zs):NaN, zmax:zs.length?Math.max(...zs):NaN,
+    zmean:meanZ, ref:zref
+  };
+}
+function findClusters(pts){
+  const n=pts.length;
+  if(n<2) return [pts.map((_,i)=>i)];
+  const nn=pts.map((p,i)=>{
+    let best=Infinity;
+    for(let j=0;j<n;j++){ if(j===i) continue;
+      const dx=p.x-pts[j].x,dy=p.y-pts[j].y,d2=dx*dx+dy*dy;
+      if(d2<best) best=d2;
+    }
+    return Math.sqrt(best);
+  }).filter(v=>isFinite(v)).sort((a,b)=>a-b);
+  const med=nn[Math.floor(nn.length/2)]||1;
+  const thr=Math.max(30,med*8);
+  const par=pts.map((_,i)=>i);
+  const find=i=>par[i]===i?i:(par[i]=find(par[i]));
+  for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){
+    const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y;
+    if(dx*dx+dy*dy<=thr*thr){const a=find(i),b=find(j);if(a!==b)par[b]=a;}
+  }
+  const groups=new Map();
+  for(let i=0;i<n;i++){const r=find(i);if(!groups.has(r))groups.set(r,[]);groups.get(r).push(i);}
+  return [...groups.values()].sort((a,b)=>b.length-a.length);
+}
+/* ---------- parsers ---------- */
+function parseDXF(txt){
+  const L=txt.split(/\r\n|\n|\r/);
+  const P=[];
+  for(let i=0;i+1<L.length;i+=2) P.push([L[i].trim(),L[i+1]]);
+  const points=[],polys=[],labels=[],warnings=[];
+  let i=0;
+  while(i<P.length){
+    const [c,v]=P[i];
+    if(c!=='0'){i++;continue;}
+    const type=String(v||'').trim().toUpperCase();
+    if(type==='POINT'){
+      let x=null,y=null,z=0;i++;
+      while(i<P.length&&P[i][0]!=='0'){
+        const [cc,vv]=P[i];
+        if(cc==='10')x=num(vv); else if(cc==='20')y=num(vv); else if(cc==='30')z=num(vv);
+        i++;
+      }
+      if(isFinite(x)&&isFinite(y)) points.push({x,y,z:isFinite(z)?z:0});
+      continue;
+    }
+    if(type==='LWPOLYLINE'){
+      const verts=[];let closed=false,layer='';i++;
+      while(i<P.length&&P[i][0]!=='0'){
+        const [cc,vv]=P[i];
+        if(cc==='70')closed=(parseInt(vv,10)&1)===1;
+        else if(cc==='8')layer=vv.trim();
+        else if(cc==='10')verts.push([num(vv),null]);
+        else if(cc==='20'&&verts.length)verts[verts.length-1][1]=num(vv);
+        i++;
+      }
+      const ok=verts.filter(v=>isFinite(v[0])&&isFinite(v[1]));
+      if(ok.length>2)polys.push({layer,closed,pts:ok});
+      continue;
+    }
+    if(type==='POLYLINE'){
+      let closed=false,layer='';i++;
+      while(i<P.length&&P[i][0]!=='0'){
+        const [cc,vv]=P[i];
+        if(cc==='70')closed=(parseInt(vv,10)&1)===1; else if(cc==='8')layer=vv.trim();
+        i++;
+      }
+      const verts=[];
+      while(i<P.length){
+        const [c2,v2]=P[i];
+        if(c2!=='0'){i++;continue;}
+        const t2=String(v2||'').trim().toUpperCase();
+        if(t2==='VERTEX'){
+          let x=null,y=null;i++;
+          while(i<P.length&&P[i][0]!=='0'){
+            const [cc,vv]=P[i];
+            if(cc==='10')x=num(vv); else if(cc==='20')y=num(vv);
+            i++;
+          }
+          if(isFinite(x)&&isFinite(y))verts.push([x,y]);
+          continue;
+        }
+        if(t2==='SEQEND'){i++;while(i<P.length&&P[i][0]!=='0')i++;break;}
+        break;
+      }
+      if(verts.length>2)polys.push({layer,closed,pts:verts});
+      continue;
+    }
+    if(type==='TEXT'||type==='MTEXT'){
+      let x=null,y=null,z=0,t='';i++;
+      while(i<P.length&&P[i][0]!=='0'){
+        const [cc,vv]=P[i];
+        if(cc==='10')x=num(vv); else if(cc==='20')y=num(vv); else if(cc==='30')z=num(vv);
+        else if(cc==='1')t=String(vv||'');
+        i++;
+      }
+      if(isFinite(x)&&isFinite(y)&&t)labels.push({x,y,z:isFinite(z)?z:0,text:t.trim()});
+      continue;
+    }
+    i++;
+  }
+  // attach labels to nearest point
+  if(labels.length&&points.length){
+    for(const lb of labels){
+      let bi=-1,bd=Infinity;
+      for(let k=0;k<points.length;k++){
+        const dx=points[k].x-lb.x,dy=points[k].y-lb.y,d2=dx*dx+dy*dy;
+        if(d2<bd){bd=d2;bi=k;}
+      }
+      if(bi>=0&&bd<4&&!points[bi].id) points[bi].id=lb.text;
+    }
+  }
+  if(!points.length) warnings.push('الملف مفيش فيه نقط POINT. لو النقط مرسومة كبلوكات (INSERT) اصدّرها من الجهاز كـ CSV.');
+  const closedPolys=polys.filter(p=>p.closed&&Math.abs(polyArea(p.pts))>0.5);
+  if(polys.length&&!closedPolys.length) warnings.push('في حدود مرسومة بس مش مقفولة، فمش هتتحسب كمناطق. اقفل الحد أو استخدم حدود النقط نفسها.');
+  return {points,polys:closedPolys.map((p,i)=>({name:p.layer||('منطقة '+(i+1)),pts:p.pts})),fmt:'DXF',warnings};
+}
+function parseCSV(txt){
+  const raw=txt.split(/\r\n|\n|\r/).map(s=>s.replace(/\uFEFF/g,'').trim()).filter(s=>s&&!s.startsWith('#')&&!s.startsWith('//'));
+  const warnings=[];
+  if(!raw.length) return {points:[],polys:[],fmt:'CSV',warnings:['الملف فاضي.']};
+  const pick=l=>{
+    const c=(l.match(/,/g)||[]).length,s=(l.match(/;/g)||[]).length,t=(l.match(/\t/g)||[]).length;
+    if(t>0&&t>=c&&t>=s) return '\t';
+    if(s>c) return ';';
+    if(c>0) return ',';
+    return /\s/;
+  };
+  const dl=pick(raw[0]);
+  const rows=raw.map(l=>dl instanceof RegExp?l.split(/\s+/):l.split(dl).map(s=>s.trim()));
+  const cells=rows[0];
+  const nonNum=cells.filter(c=>!isFinite(num(c))).length;
+  let map=null,start=0;
+  if(nonNum>0){
+    start=1;
+    const idx=(re)=>cells.findIndex(c=>re.test(normDigits(c).toLowerCase().replace(/[_\s-]/g,'')));
+    map={
+      name:idx(/^(id|name|point|pt|no|code|num|رقم|اسم|نقطه|نقطة)$/),
+      x:idx(/^(x|e|east|easting|eastin|شرق|احداثي|احداثى|س)$/),
+      y:idx(/^(y|n|north|northing|northin|شمال|ص)$/),
+      z:idx(/^(z|h|elev|elevation|level|rl|height|منسوب|ارتفاع|ع)$/),
+      r:idx(/^(region|zone|area|part|منطقه|منطقة|قطاع|جزء)$/)
+    };
+    if(map.x<0||map.y<0||map.z<0) map=null;
+  }
+  const points=[];
+  for(let i=start;i<rows.length;i++){
+    const r=rows[i];
+    if(!r||r.length<2) continue;
+    let x,y,z,id='',reg='';
+    if(map){
+      x=num(r[map.x]);y=num(r[map.y]);z=num(r[map.z]);
+      id=map.name>=0?String(r[map.name]||'').trim():'';
+      reg=map.r>=0?String(r[map.r]||'').trim():'';
+    } else {
+      const v=r.map(num).filter(n=>isFinite(n));
+      if(v.length>=4){id=String(r[0]).trim();x=v[1];y=v[2];z=v[3];}
+      else if(v.length===3){x=v[0];y=v[1];z=v[2];}
+      else continue;
+    }
+    if(isFinite(x)&&isFinite(y)&&isFinite(z)) points.push({x,y,z,id,r:reg});
+  }
+  if(!points.length) warnings.push('مفيش صفوف فيها إحداثيات ومناسيب. لازم كل سطر فيه X و Y و Z.');
+  return {points,polys:[],fmt:'CSV/نص',warnings};
+}
+function parseGSI(txt){
+  const points=[],warnings=[];
+  for(const line of txt.split(/\r\n|\n|\r/)){
+    const s=line.trim();
+    if(!s.startsWith('*')) continue;
+    const tok=s.slice(1).split(/\s+/);
+    let id='',E=NaN,N=NaN,Z=NaN;
+    for(const t of tok){
+      const m=t.match(/^(\d\d)\.\.([+\-]?)(\d+)$/);
+      if(!m) continue;
+      const wi=m[1],sg=m[2]==='-'?-1:1,val=sg*parseInt(m[3],10)/1000;
+      if(wi==='11') id=m[3].replace(/^0+/,'');
+      else if(wi==='81') N=val;
+      else if(wi==='82') E=val;
+      else if(wi==='83') Z=val;
+    }
+    if(isFinite(E)&&isFinite(N)&&isFinite(Z)) points.push({x:E,y:N,z:Z,id});
+  }
+  if(!points.length) warnings.push('الملف مش GSI مفهوم. لازم سطور تبدأ بـ * وفيها 81 و 82 و 83.');
+  return {points,polys:[],fmt:'GSI (لايكا)',warnings};
+}
+function parseLandXML(txt){
+  const points=[],warnings=[];
+  const re=/<Point\b[^>]*?(?:name="([^"]*)")?[^>]*>\s*<(?:Start|CgPoint)>([^<]+)<\/(?:Start|CgPoint)>/g;
+  let m;
+  while((m=re.exec(txt))){
+    const v=m[2].trim().split(/\s+/).map(num);
+    if(v.length>=3&&v.every(n=>isFinite(n))) points.push({x:v[0],y:v[1],z:v[2],id:m[1]||''});
+  }
+  if(!points.length) warnings.push('ملف LandXML مفيش فيه نقط مفهومة.');
+  return {points,polys:[],fmt:'LandXML',warnings};
+}
+function parseAny(txt,filename){
+  const t=String(txt||'');
+  const head=t.slice(0,6000);
+  let r;
+  if(/^\s*0\s*[\r\n]+\s*SECTION/m.test(head)||/ENTITIES/.test(head)||/\.dxf$/i.test(filename||'')) r=parseDXF(t);
+  else if(/<LandXML/i.test(head)) r=parseLandXML(t);
+  else if(/^\s*\*/m.test(head)) r=parseGSI(t);
+  else r=parseCSV(t);
+  // dedupe identical xy
+  const seen=new Set(),pts=[];
+  for(const p of r.points){
+    const k=p.x.toFixed(3)+'|'+p.y.toFixed(3);
+    if(seen.has(k)) continue;
+    seen.add(k);pts.push(p);
+  }
+  r.points=pts;
+  r.dup=r.points.length;
+  return r;
+}
+/* ===== CORE END ===== */
+if(0) module.exports={normDigits,num,polyArea,polyCentroid,pointInPoly,hull,clipPolyTri,planeZ,volOf,clipByZ,delaunay,computeRegion,findClusters,parseDXF,parseCSV,parseGSI,parseLandXML,parseAny};
+
+/* ===== UI ===== */
+(function(){
+const $=id=>document.getElementById(id);
+const S={raw:'',pts:[],polys:[],fmt:'',warn:[],clusters:[],ci:0,regions:[],res:null,tri:null,fileName:'',max:0,demo:false};
+const fmtN=(v,d)=> (isFinite(v)? v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}) : '—');
+const LS='cutfill_v1';
+
+/* ---------- helpers ---------- */
+function note(el,txt,cls){el.className='note'+(cls?' '+cls:'');el.innerHTML=txt;}
+function download(name,text,mime){
+  const b=new Blob([text],{type:mime||'text/plain;charset=utf-8'});
+  const u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},400);
+}
+function saveState(){
+  try{
+    localStorage.setItem(LS,JSON.stringify({
+      raw:S.raw.slice(0,1500000),fileName:S.fileName,ci:S.ci,
+      mode:$('mode').value,refMode:$('refMode').value,fixedZ:$('fixedZ').value,
+      refs:S.regions.map(r=>r.refVal),meta:{p:$('p_proj').value,c:$('p_client').value,s:$('p_site').value,ph:$('p_phone').value}
+    }));
+  }catch(e){}
+}
+function loadState(){
+  try{const s=JSON.parse(localStorage.getItem(LS)||'null');return s;}catch(e){return null;}
+}
+
+/* ---------- ingest ---------- */
+function ingest(text,fileName){
+  S.raw=text;S.fileName=fileName||'';S.demo=false;
+  const r=parseAny(text,fileName);
+  S.pts=r.points;S.polys=r.polys;S.fmt=r.fmt;S.warn=r.warnings.slice();
+  if(!S.pts.length){
+    note($('fileInfo'),'مقدرتش ألاقي نقط في الملف. '+S.warn.join(' '),'bad');
+    $('c2').hidden=true;$('c3').hidden=true;$('c4').hidden=true;return;
+  }
+  S.max=S.pts.reduce((m,p)=>Math.max(m,p.z),-Infinity);
+  S.clusters=findClusters(S.pts);
+  S.ci=0;
+  if(S.polys.length){
+    let best=-1,bc=-1;
+    S.clusters.forEach((cl,i)=>{
+      const c=cl.filter(k=>S.polys.some(po=>pointInPoly(S.pts[k].x,S.pts[k].y,po.pts))).length;
+      if(c>bc){bc=c;best=i;}
+    });
+    if(best>=0) S.ci=best;
+  }
+  renderClusterBox();
+  buildRegions();
+  const zmin=Math.min(...S.pts.map(p=>p.z)),zmax=Math.max(...S.pts.map(p=>p.z));
+  let msg='<b>'+S.fmt+'</b> · '+S.pts.length+' نقطة · المناسيب '+fmtN(zmin,3)+' لـ '+fmtN(zmax,3)+
+    (S.polys.length?(' · '+S.polys.length+' منطقة محددة'):' · مفيش حدود مرسومة، هتتحسب حدود النقط نفسها');
+  if(S.fileName) msg='<b>'+S.fileName+'</b><br>'+msg;
+  note($('fileInfo'),msg,'ok');
+  if(S.warn.length) $('fileInfo').innerHTML+='<div class="warn">'+S.warn.join('<br>')+'</div>';
+  $('c2').hidden=false;$('c3').hidden=true;$('c4').hidden=true;
+  $('btnPrint').disabled=true;
+  saveState();
+}
+function renderClusterBox(){
+  const box=$('clusterBox');
+  if(S.clusters.length<2){box.hidden=true;return;}
+  box.hidden=false;
+  box.innerHTML='<div class="warn">الملف فيه '+S.clusters.length+' مجموعات نقط متباعدة (أكتر من كيلومتر مثلاً). '+
+    'اختار المجموعة اللي عليها الشغل النهاردة، لأن خلطهم في حساب واحد بيطلع كميات غلط.</div>'+
+    '<div class="row" style="margin-top:8px">'+
+    S.clusters.map((cl,i)=>{
+      const zs=cl.map(k=>S.pts[k].z);
+      return '<button class="btn '+(i===S.ci?'':'ghost')+'" data-cl="'+i+'" style="flex:1 1 200px">'+
+        'المجموعة '+(i+1)+' — '+cl.length+' نقطة<br><small style="font-weight:400">مناسيب '+
+        fmtN(Math.min(...zs),2)+' لـ '+fmtN(Math.max(...zs),2)+'</small></button>';
+    }).join('')+'</div>';
+  box.querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>{
+    S.ci=+b.dataset.cl;renderClusterBox();buildRegions();saveState();
+  });
+}
+function activePts(){return S.clusters[S.ci].map(k=>S.pts[k]);}
+
+/* ---------- regions ---------- */
+function buildRegions(){
+  const pts=activePts();
+  let regions;
+  if(S.polys.length){
+    regions=S.polys.map((p,i)=>({name:p.name||('منطقة '+(i+1)),poly:p.pts,refVal:null}));
+  }else{
+    regions=[{name:'الموقع كله',poly:hull(pts),refVal:null}];
+  }
+  // keep previous ref values when the same count
+  if(S.regions.length===regions.length) regions.forEach((r,i)=>{r.refVal=S.regions[i].refVal;});
+  S.regions=regions;
+  renderRegions();
+}
+function regionMin(r){return Math.min(...activePts().filter(p=>pointInPoly(p.x,p.y,r.poly)).map(p=>p.z));}
+function renderRegions(){
+  const box=$('regionsBox');
+  const pts=activePts();
+  const fx=parseFloat(normDigits($('fixedZ').value));
+  box.innerHTML=S.regions.map((r,i)=>{
+    const ins=pts.filter(p=>pointInPoly(p.x,p.y,r.poly));
+    const zs=ins.map(p=>p.z);
+    const zmin=zs.length?Math.min(...zs):NaN;
+    const def=(!isFinite(r.refVal)||r.refVal===null)? (isFinite(fx)&&$('refMode').value==='fixed'? fx : zmin) : r.refVal;
+    r.refVal=def;
+    return '<div class="reg">'+
+      '<h3>'+(i+1)+') '+r.name+' <span class="chip '+(ins.length?'g':'r')+'">'+ins.length+' نقطة</span></h3>'+
+      '<div class="row">'+
+        '<label>مساحة المنطقة (م²)<input value="'+fmtN(Math.abs(polyArea(r.poly)),2)+'" disabled></label>'+
+        '<label>منسوب المرجع (م)<input data-ref="'+i+'" type="number" step="0.001" inputmode="decimal" value="'+(isFinite(def)?def.toFixed(3):'')+'"></label>'+
+        '<label>أقل / أعلى منسوب<input value="'+(zs.length?fmtN(zmin,2)+' / '+fmtN(Math.max(...zs),2):'—')+'" disabled></label>'+
+      '</div></div>';
+  }).join('');
+  box.querySelectorAll('[data-ref]').forEach(inp=>inp.oninput=()=>{
+    S.regions[+inp.dataset.ref].refVal=parseFloat(normDigits(inp.value));
+    saveState();
+  });
+}
+
+/* ---------- compute ---------- */
+function compute(){
+  const pts=activePts();
+  const tri=delaunay(pts);
+  S.tri=tri;
+  const out=[];
+  for(const r of S.regions){
+    let ref=r.refVal;
+    if(!isFinite(ref)) ref=regionMin(r);
+    if(!isFinite(ref)) ref=0;
+    const res=computeRegion(pts,tri,r.poly,ref);
+    out.push({name:r.name,poly:r.poly,ref,...res});
+  }
+  S.res=out;
+  return out;
+}
+function nested(a,b){ // a inside b
+  const c=polyCentroid(a.poly);
+  return pointInPoly(c[0],c[1],b.poly) && Math.abs(polyArea(a.poly))<Math.abs(polyArea(b.poly));
+}
+function totals(res){
+  let independent=0;
+  res.forEach((r,i)=>{ if(!res.some((o,j)=>i!==j&&nested(r,o))) independent+= (r.above-r.below); });
+  return {
+    area:res.reduce((s,r)=>s+r.area,0),
+    above:res.reduce((s,r)=>s+r.above,0),
+    below:res.reduce((s,r)=>s+r.below,0),
+    independent
+  };
+}
+function runCalc(){
+  const res=compute();
+  if(!res.length){note($('calcNote'),'مفيش مناطق للحساب.','bad');return;}
+  const bad=res.filter(r=>r.nPts<3);
+  const lowCover=res.filter(r=>r.cover<0.95);
+  const T=totals(res);
+  const mode=$('mode').value;
+  $('kpis').innerHTML=[
+    ['المساحة الكلية (م²)',fmtN(T.area,1),''],
+    [mode==='emb'?'الردم (م³)':'الحفر (م³)',fmtN(T.above,0),'r'],
+    [mode==='emb'?'تحت المنسوب (م³)':'الردم (م³)',fmtN(T.below,0),'b'],
+    ['صافي الحركة (م³)',fmtN(T.independent,0),'g']
+  ].map(k=>'<div class="kpi '+k[2]+'"><small>'+k[0]+'</small><b>'+k[1]+'</b></div>').join('');
+
+  const small=window.innerWidth<560;
+  let det;
+  if(small){
+    det='<div class="tblwrap"><table><thead><tr><th>المنطقة</th><th>م²</th><th>المنسوب</th><th>'+
+      (mode==='emb'?'ردم م³':'حفر م³')+'</th><th>الصافي</th></tr></thead><tbody>';
+    res.forEach(r=>{
+      det+='<tr><td class="name">'+r.name+'</td><td>'+fmtN(r.area,0)+'</td><td>'+fmtN(r.ref,2)+'</td>'+
+        '<td>'+fmtN(r.above,0)+'</td><td>'+fmtN(r.net,0)+'</td></tr>';
+    });
+    det+='</tbody></table></div>';
+  }else{
+    det='<div class="tblwrap"><table><thead><tr><th>المنطقة</th><th>المساحة م²</th><th>منسوب المرجع</th><th>'+
+      (mode==='emb'?'الردم م³':'فوق المنسوب م³')+'</th><th>'+(mode==='emb'?'تحت المنسوب م³':'الردم م³')+
+      '</th><th>الصافي م³</th><th>متوسط المنسوب</th><th>تغطية</th></tr></thead><tbody>';
+    res.forEach(r=>{
+      det+='<tr><td class="name">'+r.name+'</td><td>'+fmtN(r.area,1)+'</td><td>'+fmtN(r.ref,3)+'</td>'+
+        '<td>'+fmtN(r.above,0)+'</td><td>'+fmtN(r.below,0)+'</td><td>'+fmtN(r.net,0)+'</td>'+
+        '<td>'+fmtN(r.zmean,3)+'</td><td>'+Math.round(r.cover*100)+'%</td></tr>';
+    });
+    det+='</tbody></table></div>';
+  }
+  const notes=[];
+  res.forEach((r,i)=>{
+    if(r.nPts<3) notes.push('المنطقة «'+r.name+'» فيها '+r.nPts+' نقطة بس، محتاجة ٣ نقط على الأقل.');
+    if(r.cover<0.95) notes.push('المنطقة «'+r.name+'» النقط مغطياها '+Math.round(r.cover*100)+'% بس، فالباقي محسوب على امتداد آخر سطح — لو عايز دقة أعلى ابعت نقط على الحدود.');
+    res.forEach((o,j)=>{ if(i<j&&(nested(r,o)||nested(o,r))) notes.push('«'+r.name+'» و«'+o.name+'» واحد جوه التاني، فمتحسبهمش جمع تراكمي — كل واحد كميته لوحده.'); });
+  });
+  if(notes.length) det+='<div class="warn">'+[...new Set(notes)].join('<br>')+'</div>';
+  $('details').innerHTML=det;
+  $('c3').hidden=false;$('c4').hidden=false;
+  drawMap(res,mode);
+  note($('calcNote'),'اتحسب على '+activePts().length+' نقطة و'+res.length+' منطقة. الحساب بيفضل على جهازك.','ok');
+  saveState();
+  $('c3').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- map ---------- */
+function drawMap(res,mode,cv,forcedW,dpr){
+  if(!res||!res.length) return;
+  const pts=activePts();
+  cv=cv||$('map');
+  const W=forcedW||Math.max(280,Math.round(cv.clientWidth||900));
+  const H=Math.round(W*(W<520?0.92:0.72));
+  const D=dpr||Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(W*D);cv.height=Math.round(H*D);
+  cv.style.aspectRatio=W+' / '+H;
+  const ctx=cv.getContext('2d');
+  ctx.setTransform(D,0,0,D,0,0);
+  try{ctx.direction='rtl';}catch(e){}
+  const pad=Math.round(W*0.045)+14;
+  const fs=Math.max(17,Math.round(W*0.021));
+  const fs2=Math.max(14,Math.round(W*0.0165));
+  const fs3=Math.max(12,Math.round(W*0.0145));
+  const F=(w)=>'bold '+w+'px "Segoe UI",Tahoma,Arial';
+  const Fr=(w)=>w+'px "Segoe UI",Tahoma,Arial';
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+  res.forEach(r=>r.poly.forEach(p=>{x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1]);}));
+  pts.forEach(p=>{x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y);});
+  if(!isFinite(x0)) return;
+  const s=Math.min((W-pad*2)/Math.max(x1-x0,1e-6),(H-pad*2)/Math.max(y1-y0,1e-6));
+  const ox=(W-(x1-x0)*s)/2-x0*s, oy=(H-(y1-y0)*s)/2+y1*s;
+  const X=x=>ox+x*s, Y=y=>oy-y*s;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+  res.forEach(r=>{
+    for(const t of S.tri){
+      const T=ensureCCW([pts[t[0]],pts[t[1]],pts[t[2]]]);
+      const sub=clipPolyTri(r.poly,T);
+      if(sub.length<3) continue;
+      const f=planeZ(T);
+      const c=polyCentroid(sub);
+      const dz=f(c[0],c[1])-r.ref;
+      const span=Math.max(0.3,Math.max(Math.abs(r.zmax-r.ref),Math.abs(r.zmin-r.ref))||1);
+      const k=Math.min(1,Math.abs(dz)/span);
+      ctx.beginPath();
+      sub.forEach((p,i)=> i? ctx.lineTo(X(p[0]),Y(p[1])) : ctx.moveTo(X(p[0]),Y(p[1])));
+      ctx.closePath();
+      ctx.fillStyle = dz>=0 ? 'rgba(196,58,44,'+(0.30+0.55*k)+')' : 'rgba(24,90,170,'+(0.30+0.55*k)+')';
+      ctx.fill();
+    }
+  });
+  ctx.strokeStyle='rgba(40,55,75,.18)';ctx.lineWidth=1;
+  ctx.beginPath();
+  for(const t of S.tri){
+    const a=pts[t[0]],b=pts[t[1]],c=pts[t[2]];
+    if(![a,b,c].every(p=>res.some(r=>pointInPoly(p.x,p.y,r.poly)))) continue;
+    ctx.moveTo(X(a.x),Y(a.y));ctx.lineTo(X(b.x),Y(b.y));
+    ctx.lineTo(X(c.x),Y(c.y));ctx.closePath();
+  }
+  ctx.stroke();
+  res.forEach(r=>{
+    ctx.beginPath();
+    r.poly.forEach((p,j)=> j? ctx.lineTo(X(p[0]),Y(p[1])) : ctx.moveTo(X(p[0]),Y(p[1])));
+    ctx.closePath();
+    ctx.strokeStyle='#0b1220';ctx.lineWidth=Math.max(2,W*0.0035);ctx.stroke();
+  });
+  const placed=[],hBox=fs+2*fs2+26;
+  res.map((r,i)=>({r,i})).sort((a,b)=>b.r.area-a.r.area).forEach(({r,i})=>{
+    const t1=r.name+' ('+(i+1)+')';
+    const t2='المساحة '+fmtN(r.area,0)+' م²';
+    const t3=(mode==='emb'?'الردم ':'الحفر ')+fmtN(r.above,0)+' م³';
+    ctx.font=F(fs);
+    let w=ctx.measureText(t1).width;
+    ctx.font=Fr(fs2);
+    w=Math.max(w,ctx.measureText(t2).width,ctx.measureText(t3).width)+24;
+    const c=polyCentroid(r.poly);
+    let x=Math.min(Math.max(X(c[0])-w/2,6),W-w-6), y=Math.min(Math.max(Y(c[1])-hBox/2,6),H-hBox-6);
+    for(let k=0;k<60;k++){
+      const hit=placed.find(b=>!(x+w<b.x-6||x>b.x+b.w+6||y+hBox<b.y-6||y>b.y+b.h+6));
+      if(!hit) break;
+      y=hit.y+hit.h+8;
+      if(y+hBox>H-6){y=6;x=Math.min(x+40,W-w-6);}
+    }
+    placed.push({x,y,w,h:hBox});
+    ctx.fillStyle='rgba(255,255,255,.95)';ctx.strokeStyle='#0b1220';ctx.lineWidth=2;
+    ctx.beginPath();ctx.rect(x,y,w,hBox);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#0b1220';ctx.textAlign='center';
+    ctx.font=F(fs);ctx.fillText(t1,x+w/2,y+fs+4);
+    ctx.font=Fr(fs2);
+    ctx.fillText(t2,x+w/2,y+fs+fs2+9);
+    ctx.fillText(t3,x+w/2,y+fs+2*fs2+14);
+  });
+  const rad=Math.max(1.5,W*0.0026);
+  ctx.fillStyle='rgba(11,18,32,.85)';
+  pts.forEach(p=>{ctx.beginPath();ctx.arc(X(p.x),Y(p.y),rad,0,6.284);ctx.fill();});
+  const LG=[['فوق منسوب المرجع','#c43a2c'],['تحت منسوب المرجع','#185aaa']];
+  ctx.font=Fr(fs3);
+  const lw=Math.max.apply(null,LG.map(l=>ctx.measureText(l[0]).width))+fs3*2.6;
+  const lx0=W-lw-10, ly0=H-LG.length*(fs3+9)-22;
+  ctx.fillStyle='rgba(255,255,255,.95)';ctx.strokeStyle='#0b1220';ctx.lineWidth=2;
+  ctx.beginPath();ctx.rect(lx0,ly0,lw,LG.length*(fs3+9)+10);ctx.fill();ctx.stroke();
+  LG.forEach((l,i)=>{
+    const y=ly0+fs3+4+i*(fs3+9);
+    ctx.fillStyle=l[1];ctx.fillRect(lx0+lw-fs3*2.2,y-fs3*0.85,fs3*1.05,fs3*1.05);
+    ctx.fillStyle='#0b1220';ctx.textAlign='right';
+    ctx.fillText(l[0],lx0+lw-fs3*2.8,y+2);
+  });
+  ctx.save();ctx.translate(W-30-fs,30+fs);
+  ctx.fillStyle='#0b1220';ctx.beginPath();
+  ctx.moveTo(0,-fs);ctx.lineTo(fs*0.5,fs*0.42);ctx.lineTo(0,fs*0.14);ctx.lineTo(-fs*0.5,fs*0.42);ctx.closePath();ctx.fill();
+  ctx.font=F(fs3);ctx.textAlign='center';ctx.fillText('ش',0,fs*1.35);
+  ctx.restore();
+  const target=W*0.16/s, pow=Math.pow(10,Math.floor(Math.log10(Math.max(target,1e-6))));
+  const nice=[1,2,5,10].map(m=>m*pow).find(v=>v*s>=W*0.09)||pow*10;
+  const bw=nice*s;
+  ctx.strokeStyle='#0b1220';ctx.lineWidth=Math.max(2,W*0.003);
+  ctx.beginPath();ctx.moveTo(pad,H-18);ctx.lineTo(pad+bw,H-18);
+  ctx.moveTo(pad,H-26);ctx.lineTo(pad,H-10);ctx.moveTo(pad+bw,H-26);ctx.lineTo(pad+bw,H-10);ctx.stroke();
+  ctx.fillStyle='#0b1220';ctx.textAlign='left';ctx.font=Fr(fs3);
+  ctx.fillText((nice>=1000?(nice/1000)+' كم':nice+' م'),pad+bw+6,H-12);
+}
+
+/* ---------- csv ---------- */
+function csvOut(){
+  const mode=$('mode').value;
+  let s='المنطقة,المساحة م2,منسوب المرجع,'+(mode==='emb'?'الردم م3':'فوق المنسوب م3')+','+
+        (mode==='emb'?'تحت المنسوب م3':'الردم م3')+',الصافي م3,أقل منسوب,أعلى منسوب,متوسط المنسوب,عدد النقط\n';
+  (S.res||[]).forEach(r=>{
+    s+=[r.name,fmtN(r.area,2),fmtN(r.ref,3),fmtN(r.above,2),fmtN(r.below,2),fmtN(r.net,2),
+        fmtN(r.zmin,3),fmtN(r.zmax,3),fmtN(r.zmean,3),r.nPts].join(',')+'\n';
+  });
+  const T=totals(S.res||[]);
+  s+='الإجمالي,'+fmtN(T.area,2)+',,'+fmtN(T.above,2)+','+fmtN(T.below,2)+','+fmtN(T.independent,2)+',,,,\n';
+  download('كميات-الحفر-والردم.csv','\ufeff'+s,'text/csv;charset=utf-8');
+}
+
+/* ---------- report ---------- */
+function buildReport(){
+  if(!S.res||!S.res.length){alert('احسب الكميات الأول.');return;}
+  const mode=$('mode').value, T=totals(S.res);
+  const proj=$('p_proj').value.trim()||'حساب كميات حفر وردم من نقط رفع مساحي';
+  const client=$('p_client').value.trim()||'—';
+  const site=$('p_site').value.trim()||'—';
+  const phone=$('p_phone').value.trim()||'—';
+  const d=new Date();
+  const date=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+  const tmp=document.createElement('canvas');
+  drawMap(S.res,mode,tmp,1400,1.5);
+  const img=tmp.toDataURL('image/png');
+  const pts=activePts();
+  const zmin=Math.min(...pts.map(p=>p.z)),zmax=Math.max(...pts.map(p=>p.z));
+  const rows=S.res.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+r.name+'</td><td>'+fmtN(r.area,1)+'</td><td>'+
+    fmtN(r.ref,3)+'</td><td>'+fmtN(r.above,0)+'</td><td>'+fmtN(r.below,0)+'</td><td>'+fmtN(r.net,0)+
+    '</td><td>'+fmtN(r.zmean,3)+'</td></tr>').join('');
+  const H='<h1>تقرير كميات الحفر والردم</h1>'+
+    '<div class="sub">'+(mode==='emb'?'حساب حجم الردم فوق منسوب المرجع لكل منطقة':'حساب الحفر والردم بالنسبة لمنسوب التصميم')+'</div>'+
+    (S.demo?'<div style="text-align:center;font-size:10.5px;color:#8a1c14;border:1px dashed #8a1c14;padding:2px;margin-bottom:5px">نموذج توضيحي — الأرقام تجريبية وليست مشروعًا حقيقيًا</div>':'')+
+    '<div class="hd"><div>المشروع: <b>'+proj+'</b><br>العميل: '+client+'<br>الموقع: '+site+'</div>'+
+    '<div>التاريخ: '+date+'<br>الملف: '+(S.fileName||'نقط مرفوعة')+'<br>عدد النقط: '+pts.length+'</div></div>'+
+    '<div style="font-size:11.5px;margin-bottom:4px">المناسيب من '+fmtN(zmin,3)+' لـ '+fmtN(zmax,3)+
+    ' — المساحة الكلية '+fmtN(T.area,1)+' م² — عدد المناطق '+S.res.length+'</div>'+
+    '<table><thead><tr><th>م</th><th>المنطقة</th><th>المساحة م²</th><th>منسوب المرجع</th><th>'+(mode==='emb'?'الردم م³':'الحفر م³')+'</th><th>'+(mode==='emb'?'تحت المنسوب م³':'الردم م³')+'</th><th>الصافي م³</th><th>متوسط المنسوب</th></tr></thead><tbody>'+
+    rows+'<tr><td colspan="2"><b>الإجمالي</b></td><td><b>'+fmtN(T.area,1)+'</b></td><td>—</td><td><b>'+
+    fmtN(T.above,0)+'</b></td><td><b>'+fmtN(T.below,0)+'</b></td><td><b>'+fmtN(T.independent,0)+'</b></td><td>—</td></tr></tbody></table>'+
+    '<div class="mapbox"><img src="'+img+'" alt="خريطة الكميات" loading="lazy" decoding="async"></div>'+
+    '<ul><li>الكميات محسوبة من شبكة مثلثات (TIN) مبنية على نقط الرفع، وحجم كل مثلث محسوب بالتكامل على مسطحه.</li>'+
+    '<li>منسوب المرجع لكل منطقة مكتوب في الجدول. لو المطلوب منسوب تصميم مختلف، الكميات تتغير خطياً مع فرق المنسوب.</li>'+
+    '<li>المساحات المقاسة: '+(S.polys.length?S.polys.length+' منطقة محددة بالحدود المرسومة في الملف':'حدود النقط نفسها (مفيش حدود مقفولة في الملف)')+'.</li>'+
+    '<li>الكميات تقديرية حسب دقة النقط المرفوعة، ومش بديل عن معاينة الموقع.</li></ul>'+
+    '<div class="foot"><div>الخريطة: أحمر = فوق منسوب المرجع، أزرق = تحته</div><div>تواصل: '+phone+'</div></div>'+
+    '<div class="sign">إعداد: إسلام عبدالغني — مساح &nbsp;·&nbsp; توقيع المستلم: ............................. &nbsp;·&nbsp; التاريخ: ..............</div>';
+  $('report').innerHTML=H;
+  $('reportWrap').hidden=false;
+  $('btnPrint').disabled=false;
+  setTimeout(()=>$('reportWrap').scrollIntoView({behavior:'smooth',block:'start'}),60);
+}
+
+/* ---------- demo ---------- */
+function demo(){
+  const pts=[],polys=[];
+  const OX=500000,OY=3000000;
+  const A=[[OX,OY],[OX+44,OY],[OX+44,OY+38],[OX,OY+38]];
+  const B=[[OX+12,OY+10],[OX+30,OY+10],[OX+30,OY+26],[OX+12,OY+26]];
+  polys.push({name:'المنطقة الكبيرة',pts:A},{name:'المنطقة الصغيرة',pts:B});
+  for(let x=0;x<=44;x+=2) for(let y=0;y<=38;y+=2){
+    const d1=Math.hypot(x-22,y-19);
+    const z=101.4-1.15*Math.min(1,(d1/26)) - 0.9*Math.min(1,Math.max(0,(x-10)/34)) + 0.05*Math.sin(x/3);
+    pts.push({x:OX+x,y:OY+y,z:Math.round(z*1000)/1000});
+  }
+  // add a detached far cluster like his real file
+  for(let x=0;x<=20;x+=4) for(let y=0;y<=20;y+=4) pts.push({x:OX+1200+x,y:OY+1200+y,z:47+0.4*Math.sin(x/5)});
+  S.pts=pts;S.polys=polys;S.fmt='ملف تجربة';S.warn=[];S.fileName='';S.demo=true;
+  if(!$('p_proj').value.trim()){$('p_proj').value='نموذج توضيحي — ردم قطعة أرض';$('p_client').value='مقاول (نموذج)';$('p_site').value='المنيا';}
+  S.clusters=findClusters(S.pts);
+  S.ci=0;let bc=-1;
+  S.clusters.forEach((cl,i)=>{const c=cl.filter(k=>S.polys.some(po=>pointInPoly(S.pts[k].x,S.pts[k].y,po.pts))).length;if(c>bc){bc=c;S.ci=i;}});
+  renderClusterBox();
+  note($('fileInfo'),'<b>ملف تجربة</b> — ٢ منطقة، مناسيب حوالين ٩٨ لـ ١٠١، ومجموعة نقط تانية بعيدة عشان تشوف إزاي البرنامج بيفصلها.','ok');
+  $('c2').hidden=false;$('c3').hidden=true;$('c4').hidden=true;$('btnPrint').disabled=true;
+  S.regions=[];buildRegions();
+}
+
+/* ---------- wiring ---------- */
+$('file').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>ingest(String(rd.result),f.name);
+  rd.onerror=()=>note($('fileInfo'),'مقدرتش أقرا الملف. جرّب تفتحه وتلصق النقط.','bad');
+  rd.readAsText(f,'utf-8');
+});
+['dragenter','dragover'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('on');}));
+['dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.remove('on');}));
+$('drop').addEventListener('drop',e=>{
+  const f=e.dataTransfer.files&&e.dataTransfer.files[0];
+  if(!f) return;
+  const rd=new FileReader();rd.onload=()=>ingest(String(rd.result),f.name);rd.readAsText(f,'utf-8');
+});
+$('btnPaste').onclick=()=>{
+  const t=$('paste');t.hidden=!t.hidden;$('pasteActs').hidden=t.hidden;
+  if(!t.hidden)t.focus();
+};
+$('btnParsePaste').onclick=()=>{
+  const v=$('paste').value.trim();
+  if(!v){note($('fileInfo'),'الصق النقط الأول.','bad');return;}
+  ingest(v,'نقط ملصوقة');
+};
+$('btnDemo').onclick=demo;
+$('mode').onchange=()=>{if(S.res)runCalc();saveState();};
+$('refMode').onchange=()=>{
+  $('fixedWrap').hidden=$('refMode').value!=='fixed';
+  if($('refMode').value==='min'){S.regions.forEach(r=>r.refVal=null);}
+  else{const fx=parseFloat(normDigits($('fixedZ').value));if(isFinite(fx))S.regions.forEach(r=>r.refVal=fx);}
+  renderRegions();saveState();
+};
+$('fixedZ').oninput=()=>{
+  const fx=parseFloat(normDigits($('fixedZ').value));
+  if(isFinite(fx)){S.regions.forEach(r=>r.refVal=fx);renderRegions();}
+  saveState();
+};
+$('btnCalc').onclick=runCalc;
+$('btnCsv').onclick=csvOut;
+$('btnAgain').onclick=()=>{$('c1').scrollIntoView({behavior:'smooth'});$('file').click();};
+$('btnReport').onclick=buildReport;
+$('btnPrint').onclick=()=>window.print();
+var rt=null;window.addEventListener('resize',function(){if(!S.res)return;clearTimeout(rt);rt=setTimeout(function(){drawMap(S.res,$('mode').value);},250);});
+
+/* demo deep link (#demo) */
+if(/demo/.test(location.hash)){setTimeout(function(){demo();setTimeout(function(){runCalc();if(/rep/.test(location.hash))buildReport();},60);},30);}
+if(/csv/.test(location.hash)){setTimeout(function(){
+  var rows=['name,x,y,z'];var k=1;
+  for(var x=0;x<=30;x+=3)for(var y=0;y<=24;y+=3){rows.push('P'+k+','+(500000+x)+','+(3000000+y)+','+(97+0.06*x+0.03*y).toFixed(3));k++;}
+  $('mode').value='cutfill';$('refMode').value='fixed';$('fixedZ').value='97.6';
+  ingest(rows.join('\n'),'رفع.csv');
+  setTimeout(function(){runCalc();},60);
+},40);}
+
+/* restore */
+(function(){
+  const st=loadState();
+  if(!st) return;
+  if(st.mode)$('mode').value=st.mode;
+  if(st.refMode){$('refMode').value=st.refMode;$('fixedWrap').hidden=st.refMode!=='fixed';}
+  if(st.fixedZ)$('fixedZ').value=st.fixedZ;
+  if(st.meta){$('p_proj').value=st.meta.p||'';$('p_client').value=st.meta.c||'';$('p_site').value=st.meta.s||'';if(st.meta.ph)$('p_phone').value=st.meta.ph;}
+  if(st.raw&&st.raw.length>20){
+    ingest(st.raw,st.fileName||'');
+    if(typeof st.ci==='number'&&st.ci<S.clusters.length){S.ci=st.ci;renderClusterBox();buildRegions();}
+    if(st.refs&&S.regions.length===st.refs.length){
+      st.refs.forEach((v,i)=>{if(typeof v==='number'&&isFinite(v))S.regions[i].refVal=v;});
+      renderRegions();
+    }
+    note($('fileInfo'),$('fileInfo').innerHTML+'<div style="margin-top:6px">رجّعت آخر ملف كنت شغال عليه على الجهاز ده.</div>');
+  }
+})();
+})();
+
+</script>
+<script src="/sw-reg.js" defer></script>
+</body>
+</html>

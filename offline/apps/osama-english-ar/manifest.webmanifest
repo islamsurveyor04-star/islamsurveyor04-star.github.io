@@ -1,0 +1,33 @@
+{
+ "name": "إنجليزي أسامة",
+ "short_name": "إنجليزي أسامة",
+ "lang": "ar",
+ "dir": "auto",
+ "start_url": "./index.html",
+ "scope": "./",
+ "id": "./index.html",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ffffff",
+ "theme_color": "#1f8a70",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

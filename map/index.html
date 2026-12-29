@@ -1,0 +1,159 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta name="color-scheme" content="only light"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خريطة المكتبة</title><meta name="build" content="build-202612101603"><meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128506;</text></svg>">
+<style id="oaLightScheme">:root{color-scheme:only light!important}html{background:#f2f6fa}@media (prefers-color-scheme:dark){:root{color-scheme:only light!important}}
+.rbtn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.55);border-radius:12px;padding:9px 13px;font:800 14px/1 Tahoma,Arial,sans-serif;cursor:pointer}
+.refdot{width:9px;height:9px;border-radius:50%;background:#fbbf24;box-shadow:0 0 0 2px #fff5;display:inline-block}
+.refwhen{font:800 11.5px Tahoma,Arial,sans-serif;color:#fff;opacity:.92}
+</style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f6;color:#10231f;font-family:Tahoma,"Segoe UI",Arial,sans-serif;direction:rtl}
+header.top{background:linear-gradient(135deg,#0f766e,#0b5c56);color:#fff;padding:14px 16px 16px}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.bar a,.bar button{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.55);border-radius:12px;padding:9px 13px;font:800 14px/1 Tahoma,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.bar a:hover,.bar button:hover{background:rgba(255,255,255,.28)}
+header.top h1{margin:0 0 4px;font-size:23px}
+header.top p{margin:0;font-size:14px;opacity:.95}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+input.f{width:100%;padding:14px 16px;border-radius:16px;border:2px solid #cfe0dc;font:700 16px Tahoma,Arial,sans-serif;margin:6px 0 10px;background:#fff;color:#10231f}
+.tot{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.tot span{background:#fff;border:1px solid #dbe7e4;border-radius:999px;padding:5px 11px;font:800 12px Tahoma,Arial,sans-serif;color:#0b5c56}
+h2.ch{margin:22px 0 10px;font-size:19px;color:#0b5c56;display:flex;align-items:center;gap:8px;border-bottom:3px solid #cfe0dc;padding-bottom:6px}
+h2.ch .n{background:#0f766e;color:#fff;border-radius:999px;font-size:13px;padding:3px 10px;font-weight:800;margin-inline-start:auto}
+ul{list-style:none;margin:0;padding:0}
+li{background:#fff;border:1px solid #dbe7e4;border-radius:16px;margin-bottom:9px;padding:13px 15px}
+li a.nm{color:#0b5c56;text-decoration:none;font-weight:800;font-size:17px;display:block;line-height:1.4}
+li a.nm:hover{text-decoration:underline}
+li .d{color:#41534f;font-size:14px;margin-top:5px;line-height:1.6}
+li .num{display:inline-block;min-width:38px;text-align:center;background:#e6f2ef;color:#0b5c56;border-radius:9px;font-size:13px;font-weight:800;padding:3px 7px;margin-inline-end:7px}
+.ty{display:inline-block;border-radius:9px;font-size:12px;font-weight:800;padding:3px 9px;margin-inline-start:7px;vertical-align:2px}
+.t-برنامج{background:#e3f0ff;color:#124e8c}
+.t-محاكي{background:#efe6ff;color:#4b2a94}
+.t-كورس{background:#fff2d9;color:#8a5a00}
+.t-كتاب{background:#e6f2ef;color:#0b5c56}
+.t-صوت{background:#ffe6ef;color:#a1154c}
+.t-رابط{background:#eef0f4;color:#334155}
+.t-ملف{background:#e9f7e6;color:#26632a}
+.t-واتساب{background:#f1f1f1;color:#6b6b6b}
+.soon{opacity:.8;border-style:dashed}
+.soon .nm{color:#5b6b67}
+.foot{color:#5c6f6b;font-size:13px;text-align:center;padding:22px 12px 44px;line-height:1.7}
+mark{background:#ffe680;color:#10231f;border-radius:4px;padding:0 2px}
+h2.ch{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+h2.ch .cv{font-size:15px;color:#0f766e}
+ul.coll{display:none}
+h2.ch.open .cv{transform:rotate(180deg);display:inline-block}
+</style><script src="/install.js"></script></head><body>
+<header class="top">
+  <div class="bar">
+    <a href="../" id="homebtn">🏠 المكتبة</a>
+    <button type="button" id="backbtn">‹ رجوع</button>
+    <a href="tree/">🌳 الفهرس الشجري</a><button type="button" id="refbtn" class="rbtn" aria-label="تحديث">🔄 تحديث<span id="refdot" class="refdot" hidden></span></button><span id="refwhen" class="refwhen"></span>
+  </div>
+  <h1>🗺️ خريطة المكتبة</h1>
+  <p id="sub">كل عنصر في المكتبة برقمه واسمه ونوعه ووظيفته، والضغط عليه بيفتحه.</p>
+</header>
+<div class="wrap">
+  <input class="f" id="q" type="search" inputmode="search" placeholder="فلتر بالاسم أو الرقم أو النوع" autocomplete="off" aria-label="فلتر">
+  <div class="tot" id="tot"></div>
+  <button id="vbtn" type="button" style="margin:6px 0;padding:10px 14px;border:1.5px solid #0f766e;background:#e8f3ef;color:#0b3d33;border-radius:12px;font:800 14px Tahoma,Arial,sans-serif;cursor:pointer">🔍 افحص اللينكات</button>
+<div id="vres" style="margin:0 0 10px;font:800 14px/1.7 Tahoma,Arial,sans-serif;color:#0b3d33"></div>
+<div id="out"></div>
+</div>
+<p class="foot">الصفحة دي بتقرا <span dir="ltr">data.json</span> كل مرة تتفتح، فأي عنصر يتضاف أو يتغيّر في المكتبة يظهر هنا لوحده من غير أي تعديل يدوي.</p>
+<script>
+(function(){var b=document.getElementById('backbtn');if(b)b.addEventListener('click',function(){if(history.length>1){history.back();}else{location.href='../';}});})();
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+var OVR={232:'برنامج',203:'برنامج',209:'برنامج',229:'صوت',246:'صوت',14:'كتاب'};
+function typeOf(it){
+  if(OVR[it.n])return OVR[it.n];
+  var h=(it.href||'').trim(), s=(it.name||'')+' '+(it.detail||'');
+  if(!h)return /فويس|صوت|مسموع/.test(s)?'صوت واتساب':'ملف واتساب';
+  if(/\.(pdf|png|jpe?g|zip|docx?|xlsx?|mp3|exe)$/i.test(h))return 'ملف';
+  if(/محاكي/.test(s))return 'محاكي';
+  if(/كورس|دورة|دروس|الدرس /.test(s))return 'كورس';
+  if(/فويس|صوت|مسموع/.test(s))return 'صوت';
+  if(/كتاب|موسوعة|بصائر|أطلس/.test(s))return 'كتاب';
+  if(/offline\/apps\//.test(h))return 'برنامج';
+  if(/^https?:/i.test(h))return 'رابط';
+  return 'برنامج';
+}
+function urlOf(h){h=(h||'').trim();if(!h)return '';if(/^https?:/i.test(h))return h;if(h.charAt(0)==='/')return h;return '../'+h;}
+var ALL=[],VER={},TYPES=['برنامج','محاكي','كورس','كتاب','صوت','رابط','ملف','صوت واتساب','ملف واتساب'];
+function verify(){
+  var urls={};
+  ALL.forEach(function(s){s.items.forEach(function(it){var u=urlOf(it.href);if(u&&!/^https?:/i.test(u))urls[u]=1;});});
+  var list=Object.keys(urls);
+  var res=document.getElementById('vres');
+  if(res)res.innerHTML='<span style="color:#6b4a00">بيفحص '+list.length+' لينك…</span>';
+  Promise.all(list.map(function(u){
+    return fetch(u,{method:'HEAD',cache:'no-store'}).then(function(r){VER[u]=r.ok;return r.ok;}).catch(function(){VER[u]=true;return true;});
+  })).then(function(oks){
+    var bad=list.filter(function(u){return VER[u]===false;});
+    if(res){
+      if(!bad.length){res.innerHTML='<span style="background:#e6f2ef;border-radius:10px;padding:6px 10px;display:inline-block">✅ كل اللينكات شغالة — '+list.length+' لينك داخلي (اللينكات الخارجية مش بتتفحص من هنا)</span>';}
+      else{res.innerHTML='<div style="background:#fff4d6;border:2px solid #e0b64a;border-radius:12px;padding:8px 10px">⚠️ '+bad.length+' لينك مش شغال:<br>'+bad.slice(0,20).map(function(u){return '<span dir="ltr" style="font:600 12px monospace">'+u+'</span>';}).join('<br>')+'</div>';}
+    }
+    render(document.getElementById('q').value||'');
+  });
+}
+function render(filter){
+  var out=document.getElementById('out');out.innerHTML='';
+  var f=(filter||'').trim(), shown=0, tot=0;
+  ALL.forEach(function(sec){
+    var items=sec.items.filter(function(it){
+      if(!f)return true;
+      return ((it.name||'')+' '+(it.detail||'')+' #'+(it.dn||it.n)+' '+it._t).indexOf(f)>-1;
+    });
+    tot+=sec.items.length;
+    if(!items.length)return;
+    shown+=items.length;
+    var h=el('h2','ch');h.appendChild(document.createTextNode((sec.icon||'📁')+' '+(sec.title||sec.id)));
+    h.appendChild(el('span','n',items.length+' من '+sec.items.length));
+    var cv=el('span','cv',f?'▴':'▾');h.appendChild(cv);
+    out.appendChild(h);
+    var ul=el('ul',f?'':'coll');
+    h.setAttribute('role','button');h.setAttribute('tabindex','0');
+    h.addEventListener('click',function(){var open=ul.classList.toggle('coll')===false;h.classList.toggle('open',open);cv.textContent=open?'▴':'▾';});
+    h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click();}});
+    items.sort(function(a,b){return (a.n||0)-(b.n||0);}).forEach(function(it){
+      var li=el('li');
+      var a=el('a','nm');
+      var nm=it.name||'بدون اسم';
+      a.appendChild(el('span','num','#'+(it.dn||it.n)));
+      a.appendChild(document.createTextNode(nm));
+      var ty=el('span','ty t-'+it._t.replace(/ .*/,''),it._t);
+      a.appendChild(ty);
+      var u=urlOf(it.href);
+      if(u){a.href=u;a.target='_self';}
+      else{a.href='#';a.className='nm';a.onclick=function(e){e.preventDefault();};li.className='soon';}
+      if(u&&VER[u]===false){li.className='soon';a.appendChild(el('span','ty t-واتساب','الملف مش على السيرفر'));}
+      li.appendChild(a);
+      var d=el('div','d',it.detail||'');
+      if(!u){var n=el('span','ty t-واتساب','مفيش لينك في المكتبة');n.style.marginInlineStart='0';d.appendChild(n);}
+      li.appendChild(d);ul.appendChild(li);
+    });
+    out.appendChild(ul);
+  });
+  document.getElementById('sub').textContent=shown+' عنصر ظاهر من '+tot+' في '+ALL.length+' قسم — دوس على اسم القسم يفتح.';
+  if(!shown){out.appendChild(el('p','foot','مفيش حاجة بالاسم ده.'));}
+}
+fetch('../data.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
+  var secs=Array.isArray(d)?d:(d.sections||[]);
+  ALL=secs.map(function(s){return {icon:s.icon,title:s.title,id:s.id,items:(s.items||[]).map(function(it){var c={};for(var k in it)c[k]=it[k];c._t=typeOf(it);return c;})};});
+  var cnt={};ALL.forEach(function(s){s.items.forEach(function(i){cnt[i._t]=(cnt[i._t]||0)+1;});});
+  var tot=document.getElementById('tot');tot.innerHTML='';
+  TYPES.forEach(function(t){if(cnt[t])tot.appendChild(el('span',null,t+': '+cnt[t]));});
+  var items=0;ALL.forEach(function(s){items+=s.items.length;});
+  var c2=el('span',null,'الإجمالي: '+items+' عنصر في '+ALL.length+' قسم');c2.style.background='#0f766e';c2.style.color='#fff';tot.insertBefore(c2,tot.firstChild);
+  render('');
+  var vb=document.getElementById('vbtn');
+  if(vb){vb.addEventListener('click',function(){vb.disabled=true;vb.textContent='بيفحص…';verify();setTimeout(function(){vb.disabled=false;vb.textContent='🔍 افحص اللينكات';},2500)});}
+  if(/[?&]verify=1(&|$)/.test(location.search)){verify();}
+}).catch(function(){document.getElementById('out').textContent='مش قادر أقرا قايمة المكتبة.';});
+document.getElementById('q').addEventListener('input',function(e){render(e.target.value)});
+</script><script src="/refresh.js" defer></script><script src="/sw-reg.js" defer></script>
+</body></html>

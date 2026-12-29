@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta name="color-scheme" content="only light"><style id="oaLightScheme">:root{color-scheme:only light!important}html{background:#f2f6fa}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>محاكي Leica TS06 بالعربي</title>
+<meta name="theme-color" content="#eef3f9">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>📐 محاكي Leica TS06 بالعربي</h1><button id="pwa-install" class="inst hidden" onclick="installApp()">⤓ ثبّت التطبيق</button><p>عرض تفاعلي كأن حد شغال على التوتال ستيشن (Leica FlexLine TS06). مفيش حاجة بتتنفذ على جهاز حقيقي، شرح بس. كل درس هنا خطوات مرقمة بصوت مصري وتشغيل تلقائي.</p></header>
+<div class="wrap">
+  <div id="home">
+    <div class="card"><h2>الدروس</h2><p class="hint">دوس على أي درس يفتح لوحده. التشغيل بيمشي لوحده بعد أول لمسة، وفيه زرار سرعة.</p><div class="tasks" id="tlist"></div></div>
+  </div>
+  <div id="task" class="hidden">
+    <button class="btn g" onclick="showHome()">← كل الدروس</button>
+    <div class="card" id="tcard" style="margin-top:10px"><h2 id="tt"></h2><div id="tdesc"></div>
+      <div style="margin-top:10px"><button class="btn big" onclick="startSim()">▶ ابدأ العرض التفاعلي</button></div></div>
+    <div id="simbox" class="hidden">
+      <div id="col">
+        <div class="stagebox" id="sb"><div id="stage"></div></div>
+        <div class="ctl" id="ctl">
+          <button class="btn g" id="bprev" onclick="prev()">⏮</button>
+          <button class="btn" id="bplay" onclick="toggle()">⏸ إيقاف مؤقت</button>
+          <button class="btn g" onclick="replayCurrent()">🔊 اسمع تاني</button>
+          <button class="btn g" id="bnext" onclick="nextManual()">⏭</button>
+          <button class="btn g" id="bmute" onclick="toggleMute()">🔊 صوت</button>
+          <button class="btn g" onclick="restart()">↻ من الأول</button>
+          <div class="spd" id="spdbox" role="group" aria-label="سرعة العرض">
+            <button data-spd="0.75" onclick="setSpeed(0.75)">0.75×</button>
+            <button data-spd="1" class="on" onclick="setSpeed(1)">1×</button>
+            <button data-spd="1.25" onclick="setSpeed(1.25)">1.25×</button>
+            <button data-spd="1.5" onclick="setSpeed(1.5)">1.5×</button>
+          </div>
+          <button class="btn g" onclick="closeSim()" style="margin-left:auto">✕ خروج</button>
+        </div>
+      </div>
+      <div id="side">
+        <div id="planmini"></div>
+        <div class="bar"><i id="pb"></i></div>
+        <div id="playerStatus" role="status" aria-live="polite"></div>
+        <div id="autoGate" class="hidden"><span id="autoReason"></span><button class="btn" id="autoStart" onclick="resumePlayback()">ابدأ</button></div>
+        <div class="say" id="say"></div>
+        <details><summary>لو ظهر خطأ</summary><ul class="tips" id="tips"></ul></details>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+<script src="../../packimport.js" defer></script>
+<script src="/sw-reg.js" defer></script>
+</body>
+</html>

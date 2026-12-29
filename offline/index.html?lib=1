@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><style id="oaLightScheme">:root{color-scheme:only light!important}html{background:#f2f6fa}@media (prefers-color-scheme:dark){:root{color-scheme:only light!important}}</style><meta name="color-scheme" content="only light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الصوتيات أوف لاين</title>
+<meta name="theme-color" content="#12554c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('oa-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="/install.js"></script></head>
+<body>
+<header class="top">
+  <div class="topin">
+    <span class="logo" aria-hidden="true">🎧</span>
+    <div class="ttl">
+      <h1>الصوتيات أوف لاين</h1>
+      <p id="sub">بتحمّل صوتيات المكتبة كلها مرة واحدة</p>
+    </div>
+    <button id="theme" class="theme" type="button" aria-label="تبديل الوضع"><span id="themeico">🌙</span></button>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <div class="bigtotal" id="bigtotal">…</div>
+    <p class="lead" id="lead">كل الصوتيات اللي في برامج المكتبة، تنزلها مرة واحدة على نت سريع، وبعدها تشتغل من غير نت خالص.</p>
+    <button id="dlall" class="btn primary big" type="button">⬇️ نزّل كل الصوتيات</button>
+    <div class="bw" style="margin-top:10px"><a class="btn primary big" id="packsPage" href="packs/">🎧 حزم الصوت — تنزيل مباشر</a><small>كل حزمة ملف ثابت بلينك ما بيتغيرش: اسم البرنامج وحجمه وعدد ملفاته، وتنزّله في أي وقت من غير ما تحتاج حد.</small></div>
+    <div class="bw" style="margin-top:10px"><button id="zipall" class="btn" type="button">📦 نزّل كل الصوتيات كملفات zip</button><small>بدل التخزين في المتصفح: بيطلّع ملف zip لكل برنامج فيه صوت في فولدر التنزيلات، تنقله بالـUSB للتليفون وتستورده. الملف اللي يفشل بيتعاد ٣ مرات.</small></div>
+    
+    <div class="bw" style="margin-top:10px"><button id="updp" class="btn" type="button">🔄 حزمة تحديث (الجديد بس)</button><small>بتنزّل الملفات اللي اتضافت أو اتغيرت بعد آخر تحديث، والاستيراد بيضيف الناقص بس.</small></div>
+    <p class="space" id="fresh"></p>
+    <div class="bw" style="margin-top:10px"><button id="readpack" class="btn primary big" type="button">📂 اقرأ حزمة</button><input id="packfile" type="file" accept=".zip,application/zip" hidden><small>تختار ملف الحزمة من التليفون، تشوف اللي جواه، وتثبّت البرنامج اللي عايزه بس — من غير نت خالص.</small></div>
+    <div id="blist" class="blist" hidden></div>
+    <div class="bw" style="margin-top:10px"><button id="secbtn" class="btn primary big" type="button">📚 أقسام الموسوعة (نصوص كاملة)</button><small>كل قسم بينزل لوحده بحجمه — كتبه بتتقرا بعدها من غير نت، صفحة صفحة وبحجم خط تكبّره.</small></div>
+    <div id="secpacks" class="blist" hidden></div>
+    <div class="row2">
+      <div class="bw"><button id="update" class="btn" type="button">🔄 تحديث</button><small>بيشوف الجديد ويحمّل الملفات اللي مش عندك. ملف عندك بنفس الاسم لكن اتغيّر محتواه مش بيتبدّل لوحده.</small></div>
+      <div class="bw"><button id="pick" class="btn" type="button">🎯 اختيار برامج</button><small>تختار برامج معيّنة وتنزّلها بس، بدل الكل.</small></div>
+      <div class="bw"><button id="stream" class="btn" type="button">🎧 سماع من النت</button><small>لما يكون شغّال، الصوت بيتجاب من النت وقت ما تسمعه ومش بيتخزّن على التليفون (محتاج نت وقت السماع). الصوت المنزّل قبل كده بيفضل شغّال.</small></div>
+      <div class="bw"><button id="clear" class="btn ghost" type="button">🗑️ مسح</button><small>بيمسح كل الصوتيات المنزّلة من التليفون ويفضّي المساحة.</small></div>
+      <div class="bw"><button id="impack" class="btn" type="button">⬆ استيراد حزمة</button><small>تختار ملف حزمة (zip) نزّلته من الكمبيوتر، أو ملف manifest.json مع مقاطع الصوت. بيحطها في التليفون من غير نت.</small></div>
+      <input id="impfile" type="file" accept=".zip,.json,audio/*,application/zip,application/json" multiple hidden>
+      <div class="bw"><button id="imfolder" class="btn" type="button">⬆ استيراد فولدر</button><small>على الكمبيوتر بيفتح الفولدر ويستورد منه مباشرة. أندرويد مش بيسمح بالوصول المباشر لفولدر، فاستخدم «استيراد حزمة» واختار الملفات.</small></div>
+      <input id="impdir" type="file" webkitdirectory multiple hidden>
+      <div class="bw"><a class="btn" href="packs/basair-audio.zip" download>⬇ صوتيات بصائر (mp3 + README)</a><small>ملف واحد فيه مقاطع بصائر mp3 عادية تسمعها بأي مشغل، مع شرح بسيط.</small></div>
+    </div>
+    <div id="confirm" class="confirm" hidden>
+      <p id="confirmtx"></p>
+      <div class="row2">
+        <button id="okgo" class="btn primary" type="button">أيوه ابدأ</button>
+        <button id="nogo" class="btn ghost" type="button">لأ</button>
+      </div>
+    </div>
+    <p class="space" id="space"></p>
+    <div id="spacebox" class="spacebox" hidden>
+      <div class="sbhead"><b>🧠 المساحة</b><span id="sbtxt">…</span></div>
+      <div class="bar"><i id="sbfill"></i></div>
+      <div id="sblist"></div>
+      <button id="sbclear" class="btn ghost" type="button">🧹 فضّي الكاش</button>
+      <small>البرامج اللي بتفتحها بتتخزن مؤقتاً لحد ٢٠ ميجا، والأقدم بيتمسح لوحده. «ثبّت أوفلاين» بيمنع المسح ويخلي البرنامج شغال من غير نت.</small>
+    </div>
+  </section>
+
+  <section id="prog" class="prog" hidden>
+    <div class="proghead"><b id="progtitle">جاري التنزيل</b><span id="progpct">٠٪</span></div>
+    <div class="bar"><i id="barfill"></i></div>
+    <div class="progmeta" id="progmeta"></div>
+    <div class="row2">
+      <button id="pause" class="btn" type="button">⏸️ وقف مؤقت</button>
+      <button id="cancel" class="btn ghost" type="button">✖️ إلغاء</button>
+    </div>
+  </section>
+
+  <section id="pickbox" class="pickbox" hidden>
+    <p class="pickhint">علّم على البرامج اللي عايزها بس، واضغط «نزّل المختار».</p>
+    <div id="picklist" class="picklist"></div>
+    <div class="row2">
+      <button id="dlsel" class="btn primary" type="button">⬇️ نزّل المختار</button>
+      <button id="closePick" class="btn ghost" type="button">إغلاق</button>
+    </div>
+  </section>
+
+  <section id="apps" class="apps"></section>
+
+  <p class="foot" id="foot"></p>
+</main>
+
+<script src="pack.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+<script>/*back-to-library*/(function(){
+  function addBack(){
+    try{
+      if(document.getElementById('libBack'))return;
+      var a=document.createElement('a');
+      a.id='libBack';a.href='/';a.textContent='\ud83c\udfe0 \u0627\u0644\u0645\u0643\u062a\u0628\u0629';
+      a.setAttribute('aria-label','\u0631\u062c\u0648\u0639 \u0644\u0644\u0645\u0643\u062a\u0628\u0629');
+      a.style.cssText='position:fixed;top:8px;right:8px;z-index:2147483600;display:inline-flex;align-items:center;gap:6px;background:#0f766e;color:#fff;font:800 13px/1 Tahoma,Arial,sans-serif;padding:8px 11px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.3);text-decoration:none;direction:rtl;border:2px solid rgba(255,255,255,.55);opacity:.97';
+      document.body.appendChild(a);
+    }catch(e){}
+  }
+  if(document.body)addBack();else document.addEventListener('DOMContentLoaded',addBack);
+})();
+</script></body>
+</html>

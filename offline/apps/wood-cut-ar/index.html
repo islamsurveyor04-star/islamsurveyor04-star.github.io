@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<style id="oaLightScheme">:root{color-scheme:only light!important}html{background:#f7f3ea}@media (prefers-color-scheme:dark){:root{color-scheme:only light!important}}</style><meta name="color-scheme" content="only light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تصميم وقص الخشب</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪚</text></svg>">
+<style>
+  :root{--ink:#14211f;--ink2:#4b5a57;--line:#e3ded2;--teal:#0f6b5c;--amber:#b57612;--red:#b3261e}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f7f3ea;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+  .wrap{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+  h1{font-size:24px;margin:10px 0 6px}
+  .lead{font-size:16px;font-weight:700;color:var(--ink2);margin:0 0 14px}
+  .card{background:#fff;border:3px solid var(--line);border-radius:20px;padding:14px;margin:12px 0}
+  h2{font-size:18px;margin:0 0 10px}
+  label{display:block;font-size:15px;font-weight:900;margin:8px 0 4px}
+  input{width:100%;min-height:52px;font-size:18px;font-weight:800;padding:10px 12px;border:3px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+  input:focus{outline:3px solid #0f6b5c33;border-color:var(--teal)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid3{display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr auto;gap:8px;align-items:end}
+  button{min-height:52px;border:0;border-radius:14px;font-size:17px;font-weight:900;padding:0 16px;cursor:pointer}
+  .primary{background:var(--teal);color:#fff;width:100%}
+  .ghost{background:#fff;border:3px solid var(--teal);color:var(--teal)}
+  .del{background:#fff;border:3px solid var(--red);color:var(--red);min-height:52px;width:52px;font-size:20px}
+  .row{display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr auto;gap:8px;align-items:center;margin:6px 0}
+  .board{background:#fbf7ee;border:3px solid var(--line);border-radius:16px;padding:10px 12px;margin:10px 0}
+  .board b{font-size:16px}
+  .chip{display:inline-block;background:#e7f6ef;border:2px solid var(--teal);color:#0b4f43;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:900;margin:3px 4px 0 0}
+  .big{font-size:30px;font-weight:900;color:var(--teal)}
+  .warn{background:#fff3d6;border:3px dashed var(--amber);color:#5a4210;border-radius:16px;padding:12px;font-weight:800;margin:10px 0}
+  .muted{font-size:14px;color:var(--ink2);font-weight:700}
+  @media(max-width:640px){.grid3,.row{grid-template-columns:1fr 1fr;}.grid3 .del,.row .del{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🪚 تصميم وقص الخشب</h1>
+  <p class="lead">اكتب القطع اللي محتاجها ومقاس اللوح، وهي تحسب لك عدد الألواح وتوزيع القطع عليها.</p>
+
+  <div class="card">
+    <h2>مقاس اللوح</h2>
+    <div class="grid2">
+      <div><label>طول اللوح (سم)</label><input id="bw" type="number" inputmode="decimal" value="244"></div>
+      <div><label>عرض اللوح (سم)</label><input id="bh" type="number" inputmode="decimal" value="122"></div>
+    </div>
+    <label>سُم المنشار (سم) — يتحسب بين كل قطعة</label>
+    <input id="kerf" type="number" inputmode="decimal" value="0.4" step="0.1">
+  </div>
+
+  <div class="card">
+    <h2>القطع</h2>
+    <div class="row muted"><span>اسم القطعة</span><span>الطول سم</span><span>العرض سم</span><span>العدد</span><span></span></div>
+    <div id="rows"></div>
+    <button class="ghost" id="add" style="width:100%;margin-top:8px">＋ زوّد قطعة</button>
+  </div>
+
+  <button class="primary" id="calc" style="margin:10px 0">احسب عدد الألواح</button>
+  <div id="out"></div>
+  <p class="muted">الحساب تقريبي (ترتيب تنازلي + أول لوح يسع)، والقص الفعلي ممكن يوفّر أكتر لو رتّبت القطع بنفسك.</p>
+</div>
+<script>
+(function(){
+  var KEY='woodcut.v1';
+  var rowsEl=document.getElementById('rows'), out=document.getElementById('out');
+  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+  function addRow(data){
+    data=data||{n:'',l:'',w:'',q:1};
+    var r=el('div','row');
+    var n=el('input');n.type='text';n.placeholder='مثال: جانب درج';n.value=data.n||'';
+    var l=el('input');l.type='number';l.inputMode='decimal';l.value=data.l||'';
+    var w=el('input');w.type='number';w.inputMode='decimal';w.value=data.w||'';
+    var q=el('input');q.type='number';q.inputMode='numeric';q.value=data.q||1;
+    var b=el('button','del','✕');b.type='button';b.title='امسح القطعة';
+    b.onclick=function(){r.remove();save();};
+    [n,l,w,q].forEach(function(x){x.addEventListener('input',save);});
+    r.append(n,l,w,q,b); rowsEl.appendChild(r);
+  }
+  function collect(){
+    return [].map.call(rowsEl.children,function(r){
+      var i=r.querySelectorAll('input');
+      return {n:i[0].value.trim()||'قطعة',l:parseFloat(i[1].value)||0,w:parseFloat(i[2].value)||0,q:Math.max(0,parseInt(i[3].value,10)||0)};
+    });
+  }
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify({rows:collect(),bw:document.getElementById('bw').value,bh:document.getElementById('bh').value,kerf:document.getElementById('kerf').value}));}catch(e){} }
+  function load(){
+    var d=null; try{d=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+    if(d&&d.rows&&d.rows.length){ d.rows.forEach(addRow); if(d.bw)document.getElementById('bw').value=d.bw; if(d.bh)document.getElementById('bh').value=d.bh; if(d.kerf)document.getElementById('kerf').value=d.kerf; }
+    else addRow({n:'',l:'',w:'',q:1});
+  }
+  function fit(bw,bh,kerf,items){
+    // first-fit decreasing on the board area, simple shelf packing
+    var boards=[];
+    items.sort(function(a,b){return (b.l*b.w)-(a.l*a.w);});
+    items.forEach(function(it){
+      var placed=false;
+      for(var i=0;i<boards.length&&!placed;i++){
+        var b=boards[i], shelf=b.shelves[b.shelves.length-1];
+        if(shelf&&shelf.h+it.w<=bh&&shelf.x+it.l+kerf<=bw){ shelf.items.push(it); shelf.x+=it.l+kerf; placed=true; }
+        else if(!shelf||b.h+it.w+kerf<=bh){ b.shelves.push({h:b.h,x:0,items:[it]}); b.h+=it.w+kerf; shelf=b.shelves[b.shelves.length-1]; shelf.x=it.l+kerf; placed=true; }
+      }
+      if(!placed) boards.push({h:it.w+kerf,shelves:[{h:0,x:it.l+kerf,items:[it]}]});
+    });
+    return boards;
+  }
+  document.getElementById('calc').onclick=function(){
+    var bw=parseFloat(document.getElementById('bw').value)||0, bh=parseFloat(document.getElementById('bh').value)||0;
+    var kerf=parseFloat(document.getElementById('kerf').value)||0;
+    var rows=collect().filter(function(r){return r.l>0&&r.w>0&&r.q>0;});
+    out.innerHTML='';
+    if(!bw||!bh){ out.appendChild(el('div','warn','اكتب مقاس اللوح الأول.')); return; }
+    if(!rows.length){ out.appendChild(el('div','warn','مفيش قطع. زوّد قطعة بمقاسها وعددها.')); return; }
+    var items=[], tooBig=[];
+    rows.forEach(function(r){
+      for(var k=0;k<r.q;k++){
+        var l=Math.max(r.l,r.w), w=Math.min(r.l,r.w), bl=Math.max(bw,bh), bs=Math.min(bw,bh);
+        if(l>bl||w>bs){ if(tooBig.indexOf(r.n)<0)tooBig.push(r.n); }
+        else items.push({n:r.n,l:l,w:w});
+      }
+    });
+    var boards=fit(Math.max(bw,bh),Math.min(bw,bh),kerf,items.slice());
+    var areaUsed=items.reduce(function(s,i){return s+i.l*i.w;},0);
+    var areaBoard=Math.max(bw,bh)*Math.min(bw,bh)*boards.length;
+    var card=el('div','card');
+    card.appendChild(el('div','muted','عدد الألواح المطلوبة'));
+    card.appendChild(el('div','big',boards.length+' لوح'));
+    card.appendChild(el('div','muted','القطع: '+items.length+' · استغلال المساحة: '+Math.round(areaUsed/areaBoard*100)+'%'));
+    out.appendChild(card);
+    if(tooBig.length){ out.appendChild(el('div','warn','القطع دي أكبر من اللوح ومش هتتقص: '+tooBig.join(' · '))); }
+    boards.forEach(function(b,i){
+      var box=el('div','board');
+      box.appendChild(el('b',null,'لوح '+(i+1)+' — '+b.shelves.length+' صف'));
+      b.shelves.forEach(function(s){
+        var line=el('div');
+        s.items.forEach(function(it){ line.appendChild(el('span','chip',it.n+' · '+Math.round(it.l)+'×'+Math.round(it.w))); });
+        box.appendChild(line);
+      });
+      out.appendChild(box);
+    });
+  };
+  document.getElementById('add').onclick=function(){ addRow(); save(); };
+  load();
+  ['bw','bh','kerf'].forEach(function(id){document.getElementById(id).addEventListener('input',save);});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf7f5">
+<title>حكاية علامة + — أسامة والتفاح</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;padding:0;overflow:hidden;background:#faf7f5}
+body{color:#3d3733;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.app{height:100dvh;height:100vh;display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:0 10px calc(8px + env(safe-area-inset-bottom))}
+.bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 2px 6px;min-height:38px}
+.cnt{font-size:14.5px;color:#6b635d;font-weight:700}
+.top-actions{display:flex;align-items:center;margin-inline-start:auto}
+#resume{border:1.5px solid #2f5f54;background:#e8f3ef;color:#1f4a40;font:700 13px inherit;border-radius:999px;padding:6px 12px;min-height:34px;cursor:pointer}
+.stage{flex:0 0 auto;background:#efe9e4;border-radius:16px;overflow:hidden;line-height:0;box-shadow:0 2px 10px rgba(60,40,20,.07);aspect-ratio:1/1;max-height:46vh;margin:0 auto;width:100%}
+.stage img{display:block;width:100%;height:100%;object-fit:cover}
+.mid{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:0;overflow:hidden}
+.txt{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:0 6px;overflow:hidden}
+.txt p{margin:0;font-size:21px;line-height:1.8;text-align:center;color:#332e2a;font-weight:600}
+.end{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px;overflow:hidden}
+.end h2{font-size:17px;margin:0;color:#4a423c}
+.harakat{display:flex;gap:8px;justify-content:center;width:100%}
+.harakat .h{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:1px solid #eae7e4;border-radius:14px;padding:10px 6px 8px;flex:1 1 0;max-width:100px}
+.harakat .h img{display:block;height:86px;width:auto}
+.harakat .h i{font-style:normal;font-size:15px;color:#5b534d;font-weight:700}
+.words{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.words span{font-size:18px;background:#f4efec;border-radius:10px;padding:2px 10px;color:#3d3733}
+.hud{flex:0 0 auto;display:flex;gap:8px;align-items:stretch;padding:2px 0}
+.hud button{flex:1 1 0;min-height:62px;border:0;border-radius:16px;font:800 17px inherit;cursor:pointer;background:#eee7e1;color:#4a423c}
+.hud button:disabled{opacity:.4}
+.hud .play{flex:1.35 1 0;background:#1d6a60;color:#fff;font-size:19px;white-space:nowrap}
+.hud .play.on{background:#b8561c}
+[hidden]{display:none !important}
+@media (min-height:760px){.txt p{font-size:21px}}
+
+.end .h b{font-size:58px;line-height:1;color:#1d6a60;font-weight:800;display:block}
+.end .h b.sm{font-size:34px;color:#b8561c}
+.end .h b.wd{font-size:26px}
+@media (max-height:700px){.end .h b{font-size:44px}.end .h b.sm{font-size:28px}.end .h b.wd{font-size:20px}}
+</style>
+</head><body>
+<div class="app">
+  <div class="bar"><span class="cnt" id="cnt">مشهد ١ من ٢٤</span><button id="resume" hidden>كمّل</button><span class="top-actions"></span></div>
+  <div class="mid">
+  <div class="stage" id="stage"><img id="img" src="img/b01.webp" alt="مشهد من حكاية علامة +" width="820" height="547" decoding="async"></div>
+  <div class="txt" id="txtbox"><p id="line"></p></div>
+  </div>
+  <div class="end" id="end" hidden>
+    <h2>خلصت الحكاية — علامة +</h2>
+    <div class="harakat">
+      <span class="h"><b dir="ltr">+</b><i>علامة الجمع</i></span>
+      <span class="h"><b class="wd" dir="ltr">Plus</b><i>بالإنجليزي</i></span>
+      <span class="h"><b class="sm" dir="ltr" style="font-size:21px;white-space:nowrap">3 + 2 = 5</b><i>تلاتة وتنين خمسة</i></span>
+    </div>
+    <div class="words"><span dir="ltr">3 + 2 = 5</span><span dir="ltr">1 + 1 = 2</span><span dir="ltr">2 + 1 = 3</span></div>
+  </div>
+  <div class="hud">
+    <button id="prev" type="button">‹ السابق</button>
+    <button id="play" class="play" type="button">▶ اسمع</button>
+    <button id="next" type="button">التالي ›</button>
+  </div>
+</div>
+<audio id="a" preload="auto" playsinline></audio>
+<script src="../../../install.js" defer></script>
+<script>
+(function(){
+var B=[{"t": "أسامة كان قاعد على سلم الجنينة، وجنبه طبق فيه تلات تفاحات.", "i": "img/b01.webp", "a": "audio/b01.mp3"}, {"t": "باباه جه من ناحية الشجر شايل سلة مليانة تفاح أحمر.", "i": "img/b02.webp", "a": "audio/b02.mp3"}, {"t": "حط تفاحتين من السلة جنب التلاتة اللي على الطبق.", "i": "img/b03.webp", "a": "audio/b03.mp3"}, {"t": "أسامة فتح عينه على الآخر وقال: بقه كام ده كله؟", "i": "img/b04.webp", "a": "audio/b04.mp3"}, {"t": "قام عدّهم بصوابعه واحد واحد: خمسة تفاحات!", "i": "img/b05.webp", "a": "audio/b05.mp3"}, {"t": "باباه نزل على الأرض ورسم في التراب علامة غريبة.", "i": "img/b06.webp", "a": "audio/b06.mp3"}, {"t": "أسامة لمس العلامة بإيده وسأل: دي إيه يا بابا؟", "i": "img/b07.webp", "a": "audio/b07.mp3"}, {"t": "باباه رفع إيد فيها تلاتة، وإيد فيها اتنين.", "i": "img/b08.webp", "a": "audio/b08.mp3"}, {"t": "وقاله: دي علامة الجمع، اسمها Plus، ومعناها «زوّد».", "i": "img/b09.webp", "a": "audio/b09.mp3"}, {"t": "أسامة جرّب لوحده: حط تفاحة، وحط جنبها تفاحة تانية.", "i": "img/b10.webp", "a": "audio/b10.mp3"}, {"t": "واحد + واحد = اتنين! ورفع صباعين وضحك.", "i": "img/b11.webp", "a": "audio/b11.mp3"}, {"t": "وفي نفس الوقت، النمل رجع تاني، طابور طويل شايل ورق.", "i": "img/b12.webp", "a": "audio/b12.mp3"}, {"t": "أسامة نام على بطنه وعدّ أول نملتين في الطابور.", "i": "img/b13.webp", "a": "audio/b13.mp3"}, {"t": "وجت نملة تالتة دخلت الطابور ورا التانية.", "i": "img/b14.webp", "a": "audio/b14.mp3"}, {"t": "اتنين + واحد = تلاتة! ورفع تلات صوابع.", "i": "img/b15.webp", "a": "audio/b15.mp3"}, {"t": "باباه جاب طبق كبير فيه تفاح وموز.", "i": "img/b16.webp", "a": "audio/b16.mp3"}, {"t": "أسامة فصلهم: التفاح ناحية، والموز ناحية تانية.", "i": "img/b17.webp", "a": "audio/b17.mp3"}, {"t": "وبعدين فتح إيديه على الطبق كله: خمسة فواكه مع بعض!", "i": "img/b18.webp", "a": "audio/b18.mp3"}, {"t": "رجع للسلم وحط عربيتين لعبة جنب بعض.", "i": "img/b19.webp", "a": "audio/b19.mp3"}, {"t": "وبنى برجين مكعبات جنب بعض على السلم.", "i": "img/b20.webp", "a": "audio/b20.mp3"}, {"t": "باباه قاله: برافو يا أسامة! وادّوه إيد بإيد.", "i": "img/b21.webp", "a": "audio/b21.mp3"}, {"t": "أسامة رسم بنفسه علامة الجمع في التراب.", "i": "img/b22.webp", "a": "audio/b22.mp3"}, {"t": "ووقف جنبها فخور: أنا عرفت أعملها لوحدي!", "i": "img/b23.webp", "a": "audio/b23.mp3"}, {"t": "وقبل الغروب، أسامة قال: الجمع بيخلّي الحاجة أكتر، وأنا بحب أزوّد!", "i": "img/b24.webp", "a": "audio/b24.mp3"}];
+var N=B.length, idx=0, playing=false, END=N;
+var img=document.getElementById('img'), line=document.getElementById('line'), cnt=document.getElementById('cnt');
+var stage=document.getElementById('stage'), txtbox=document.getElementById('txtbox'), endbox=document.getElementById('end');
+var a=document.getElementById('a'), playBtn=document.getElementById('play'), prevBtn=document.getElementById('prev'), nextBtn=document.getElementById('next'), resumeBtn=document.getElementById('resume');
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function save(){try{localStorage.setItem('p-scene',String(idx+1))}catch(e){}}
+function label(){
+  if(idx===END){playBtn.textContent='↻ من الأول';playBtn.className='play';return;}
+  playBtn.textContent=playing?'⏸ وقف':'▶ اسمع';
+  playBtn.className='play'+(playing?' on':'');
+}
+function render(){
+  var isEnd=(idx===END);
+  stage.hidden=isEnd; txtbox.hidden=isEnd; endbox.hidden=!isEnd;
+  prevBtn.disabled=(idx===0);
+  nextBtn.disabled=(idx>=N-1);
+  if(isEnd){
+    cnt.textContent='خلصت الحكاية';
+    a.pause();a.removeAttribute('src');try{a.load()}catch(e){}
+  }else{
+    var b=B[idx];
+    img.src=b.i;
+    line.textContent=b.t.replace(/([A-Za-z]+)/g,'$1\u200F');
+    cnt.textContent='مشهد '+ar(idx+1)+' من '+ar(N);
+    a.src=b.a;
+  }
+  save();label();
+}
+function go(i,keepPlaying){
+  if(i<0||i>END)return;
+  resumeBtn.hidden=true;
+  idx=i;render();
+  if(idx===END)return;
+  if(keepPlaying){playing=true;label();var p=a.play();if(p&&p.catch)p.catch(function(){});}
+  else{playing=false;label();}
+}
+playBtn.onclick=function(){
+  resumeBtn.hidden=true;
+  if(idx===END){idx=0;render();playing=true;label();var p0=a.play();if(p0&&p0.catch)p0.catch(function(){playing=false;label()});return;}
+  if(playing){a.pause();playing=false;label();return;}
+  playing=true;label();
+  var p=a.play();
+  if(p&&p.catch)p.catch(function(){playing=false;label();});
+};
+prevBtn.onclick=function(){if(idx>0)go(idx-1,playing&&idx-1<N)};
+nextBtn.onclick=function(){if(idx<N-1)go(idx+1,playing)};
+a.addEventListener('ended',function(){
+  if(idx<N-1){go(idx+1,true);}
+  else{idx=END;render();}
+});
+a.addEventListener('error',function(){playing=false;label()});
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft'){nextBtn.click()}
+  else if(e.key==='ArrowRight'){prevBtn.click()}
+  else if(e.key===' '){e.preventDefault();playBtn.click()}
+});
+var saved=0;
+try{saved=parseInt(localStorage.getItem('p-scene')||'0',10)||0}catch(e){}
+if(location.hash){var h=location.hash.slice(1);if(h==='end'){idx=END;}else{var n=parseInt(h,10);if(n>=1&&n<=N){idx=n-1;}}}
+render();
+if(saved>1&&saved<=N&&!location.hash){resumeBtn.hidden=false;resumeBtn.textContent='كمّل من مشهد '+ar(saved);
+  resumeBtn.onclick=function(){resumeBtn.hidden=true;idx=saved-1;render();};
+}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).then(function(r){try{r.update()}catch(e){}}).catch(function(){});}
+})();
+</script>
+</body></html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>محاكي سكتش أب بالعربي</title>
+<meta name="theme-color" content="#1d2329">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="titlebar">
+    <div class="tb-right"><span class="logo">S</span><span class="fname">SketchUp 2024 — Model1.skp</span></div>
+    <div class="tb-left"><a class="tb-btn" id="libhome" href="../../../" title="المكتبة">🏠 المكتبة</a><button class="tb-btn" id="backbtn" type="button" title="رجوع">‹ رجوع</button>
+      <button id="btn-mode" class="tb-btn wide" type="button">جرّب بنفسك</button>
+    </div>
+  </header>
+  <div id="toolbar">
+    <button class="tbtn" id="btn-select" data-cmd="SELECT" type="button"><b>➤</b><span>Select</span></button>
+    <button class="tbtn" id="btn-rect" data-cmd="RECTANGLE" type="button"><b>▭</b><span>Rectangle</span></button>
+    <button class="tbtn" id="btn-push" data-cmd="PUSHPULL" type="button"><b>⬆</b><span>Push/Pull</span></button>
+    <button class="tbtn" id="btn-orbit" data-cmd="ORBIT" type="button"><b>⟳</b><span>Orbit</span></button>
+    <button class="tbtn" id="btn-tape" data-cmd="MEASURE" type="button"><b>📏</b><span>Tape</span></button>
+    <button class="tbtn" id="btn-paint" data-cmd="PAINT" type="button"><b>🎨</b><span>Paint</span></button>
+    <button class="tbtn" id="btn-erase" data-cmd="ERASE" type="button"><b>⌫</b><span>Eraser</span></button>
+    <div id="mats">
+      <button class="mat" data-color="#c46a4a" type="button" title="طوب" style="background:#c46a4a"></button>
+      <button class="mat" data-color="#e8e2d4" type="button" title="جبس" style="background:#e8e2d4"></button>
+      <button class="mat" data-color="#a9793f" type="button" title="خشب" style="background:#a9793f"></button>
+      <button class="mat" data-color="#9fd4e8" type="button" title="زجاج" style="background:#9fd4e8"></button>
+      <button class="mat" data-color="#8fae6b" type="button" title="نجيلة" style="background:#8fae6b"></button>
+    </div>
+  </div>
+  <main id="stage">
+    <div id="viewport">
+      <canvas id="cv"></canvas>
+      <div id="hud"><span id="measurehud">—</span><span id="toolhud">Select</span></div>
+      <div id="cmdbar"><span class="lbl">قياس:</span><span id="prompt">—</span></div>
+    </div>
+    <aside id="panel">
+      <div id="lessonhead"><h2 id="ltitle">—</h2><p id="ltask"></p></div>
+      <div id="stepbox">
+        <div id="stepmeta"><span id="stepnum">خطوة ١ من ١</span><span id="lessonbadge">الدرس ١</span></div>
+        <p id="steptext">…</p>
+      </div>
+      <div id="progress"><div id="progbar"></div></div>
+      <div id="controls">
+        <button id="prev" type="button" aria-label="السابق">‹</button>
+        <button id="play" type="button" aria-label="تشغيل">▶</button>
+        <button id="next" type="button" aria-label="التالي">›</button>
+        <input id="jump" type="number" min="1" value="1" aria-label="رقم الخطوة">
+        <button id="speed" type="button">×1</button>
+        <button id="replay" type="button" title="أعد الصوت">🔊</button>
+      </div>
+      <div id="lessons"></div>
+      <div id="practicehint" hidden><p>جرّب: المستطيل بنقطتين على الأرض، الدفع لأعلى بتدوس على المجسم وبعدها على نقطة فوق، التلوين بتختار لون من المربعات وتدوس على المجسم.</p></div>
+    </aside>
+  </main>
+</div>
+<script src="config.js"></script>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var bb=document.getElementById('backbtn');
+  if(!bb) return;
+  bb.onclick=function(){
+    var same=false;
+    try{ same = !!(document.referrer && document.referrer.indexOf(location.host)>-1); }catch(e){}
+    if(same && history.length>1){ history.back(); } else { location.href='../../../'; }
+  };
+})();
+</script>
+<script src="/sw-reg.js" defer></script>
+</body>
+</html>

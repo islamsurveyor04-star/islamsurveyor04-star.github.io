@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><style id="oaLightScheme">:root{color-scheme:only light!important}html{background:#f2f6fa}@media (prefers-color-scheme:dark){:root{color-scheme:only light!important}}</style><meta name="color-scheme" content="only light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>أفضل نسخة من حياتي</title>
+<meta name="theme-color" content="#eefaf3">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg1:#eefaf3;--bg2:#dcf5e8;--card:#ffffff;--card2:#f2fdf7;--line:rgba(6,60,42,.12);
+--txt:#07281d;--muted:#3f6f5c;--accent:#0f9d58;--accent2:#0b7c45;--gold:#b8860b;--dim:rgba(7,40,29,.45)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif;
+background:radial-gradient(1200px 700px at 50% -10%,var(--bg2),var(--bg1) 70%);color:var(--txt);
+min-height:100vh;line-height:1.65;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px 0}
+h1{font-size:21px;margin:2px 0 4px}
+.lead{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+.total{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.bar{flex:1;height:8px;border-radius:99px;background:rgba(6,60,42,.08);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .35s}
+.tnum{font-size:12px;color:var(--muted);white-space:nowrap}
+nav{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(255,255,255,.90));
+padding:8px 0 9px;margin:0 -12px 6px;padding-inline:12px;backdrop-filter:blur(6px)}
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;font-size:12.5px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);
+background:rgba(6,60,42,.05);color:var(--muted);text-decoration:none}
+.chip b{color:var(--gold);font-weight:700}
+.area{margin:18px 0 6px;scroll-margin-top:64px}
+.ah{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.ah .ic{display:flex;align-items:center;justify-content:center;width:24px;height:24px;color:var(--accent)}
+.ah .ic svg{width:22px;height:22px;display:block}
+.chip svg{width:14px;height:14px;vertical-align:-2px;margin-inline-end:3px}
+.ah h2{font-size:16px;margin:0;flex:1}
+.ah .cnt{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.vis{background:linear-gradient(180deg,rgba(15,157,88,.10),rgba(15,157,88,.03));
+border:1px solid rgba(15,157,88,.22);border-radius:14px;padding:10px 12px;font-size:13px;color:#0b4a33;margin-bottom:10px}
+.vis b{color:var(--accent);font-weight:700}
+.steps{display:flex;flex-direction:column;gap:8px}
+.step{display:flex;gap:11px;align-items:flex-start;text-align:right;width:100%;cursor:pointer;
+background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:14px;
+padding:11px 12px;color:var(--txt);font-family:inherit;transition:border-color .2s,transform .12s,opacity .2s}
+.step:active{transform:scale(.995)}
+.step .n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-size:12.5px;border:1.5px solid var(--line);color:var(--muted);margin-top:2px}
+.step .b{flex:1;min-width:0}
+.step .when{font-size:10.5px;color:var(--gold);letter-spacing:.2px}
+.step .t{font-size:14px;font-weight:700;margin:1px 0 2px}
+.step .d{font-size:12.5px;color:var(--muted);white-space:pre-wrap}
+.step.current{border-color:var(--accent);box-shadow:0 0 0 1px rgba(15,157,88,.35),0 10px 24px rgba(6,60,42,.08)}
+.step.current .n{background:var(--accent);color:#ffffff;border-color:var(--accent);font-weight:700}
+.step.done{opacity:.55}
+.step.done .n{background:rgba(15,157,88,.18);border-color:rgba(15,157,88,.5);color:var(--accent)}
+.step.done .t{text-decoration:line-through;text-decoration-color:rgba(15,157,88,.5)}
+.here{display:inline-block;font-size:10px;background:var(--accent);color:#ffffff;border-radius:999px;
+padding:1px 7px;margin-inline-start:6px;vertical-align:middle;font-weight:700}
+.foot{margin:22px 0 0;text-align:center}
+.foot p{color:var(--dim);font-size:11.5px;margin:0 0 10px}
+.reset{background:rgba(6,60,42,.05);border:1px solid var(--line);color:var(--muted);font-family:inherit;
+font-size:12px;padding:9px 14px;border-radius:12px}
+.tip{font-size:11.5px;color:var(--dim);margin:10px 0 0;text-align:center}
+.fab{position:fixed;inset-inline:0;bottom:calc(14px + env(safe-area-inset-bottom));margin:auto;width:max-content;
+display:none;align-items:center;gap:8px;background:linear-gradient(180deg,var(--accent),var(--accent2));color:#ffffff;
+text-decoration:none;font-weight:700;font-size:14px;padding:13px 20px;border-radius:999px;
+box-shadow:0 12px 28px rgba(6,60,42,.20),0 0 0 1px rgba(15,157,88,.5);z-index:20}
+.fab.show{display:flex}
+.fab svg{width:17px;height:17px}
+.stepwrap{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 2px}
+.rlink{font-size:11.5px;color:var(--txt);text-decoration:none;border:1px solid rgba(15,157,88,.3);
+background:rgba(15,157,88,.1);padding:5px 10px;border-radius:999px;line-height:1.5}
+.rlink:active{background:rgba(15,157,88,.24)}
+.install{display:none;align-items:center;gap:7px;font-family:inherit;font-size:12.5px;font-weight:700;
+color:#0b4a33;background:#ffffff;border:1px solid rgba(6,60,42,.16);border-radius:999px;padding:8px 14px;
+cursor:pointer;box-shadow:0 4px 12px rgba(6,60,42,.10);line-height:1}
+.install.show{display:inline-flex}
+.install svg{width:15px;height:15px;flex:0 0 auto}
+.instrow{display:flex;margin:0 0 10px}
+.toprow{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.toprow .back{margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>أفضل نسخة من حياتي</h1>
+  <p class="lead">سبع مجالات. تحت كل مجال تصوّر النهاية، وسلّم خطوات من دلوقتي لحد هناك. دوس على أي خطوة خلّصتها، وهتلاقي نفسك عند اللي بعدها.</p>
+<div class="instrow"><button class="install" id="installBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="m8 9 4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>ثبّت التطبيق</button></div>
+  <div class="total">
+    <div class="bar"><i id="tbar"></i></div>
+    <div class="tnum" id="tnum"></div>
+  </div>
+  <nav><div class="chips" id="chips"></div></nav>
+  <div id="app"></div>
+  <div class="foot">
+    <p>الخطوات مبنية على وضعك الحالي، وبتتحدّث لما وضعك يتغيّر.</p>
+    <button class="reset" id="reset">ابدأ من الأول</button>
+  </div>
+  <p class="tip">التقدّم بيتحفظ على الجهاز ده لوحده.</p>
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.5-4.1-.2-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9 1-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2.1.4 0 .6l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.1 1.5 1.8 1 .9 1.8 1.1 2 1.2.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.1.1.6-.1 1.2z"/></svg>
+حدّث الورقة</a>
+</div>
+<script>
+var ICONS={
+din:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/><path d="M17 20h4"/></svg>',
+shoghl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3 13h18"/></svg>',
+sihha:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.7 12 20 12 20z"/></svg>',
+nafsi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg>',
+social:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5.2 5.5-5.2S14.5 17 14.5 20"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.8c2.8-.2 5 1.8 5 4.4"/></svg>',
+thaqafa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 3.5h5v17H6a2 2 0 0 0-2 2z"/><path d="M20 5.5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/></svg>',
+shakl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/><path d="M12 8 3.5 14.2a1.6 1.6 0 0 0 .9 2.9h15.2a1.6 1.6 0 0 0 .9-2.9z"/></svg>'
+};
+var ARD="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return ARD[+d]})}
+var AREAS=[
+{id:"din",name:"الدين",ic:"🕌",
+ vision:"خمس فروض في وقتها، ورد يومي ثابت، وفاهم اللي بتقراه — من غير تشدد ولا انقطاع.",
+ steps:[
+  {w:"دلوقتي",t:"الخمس فروض في وقتها",d:"الفرض الأول قبل أي حاجة في يومك. ولو فاتك فرض، صلّيه على طول مش تستنى.",r:[{t:"الفروض",h:"din.html#pray"},{t:"المهمات",h:"https://matrix7-ar.surge.sh/"}]},
+  {w:"أول أسبوع",t:"ورد ٥ دقايق يوميًا",d:"صفحة أو سورة قصيرة بعد فرض ثابت، في نفس الوقت كل يوم.",r:[{t:"الورد ٥ دقايق",h:"din.html#wird"}]},
+  {w:"أول شهر",t:"٣٠ يوم متصلين",d:"المهم الاستمرار مش الكمال. يوم فايت = ترجع بكرة، مش تبدأ من الأول.",r:[{t:"٣٠ يوم",h:"din.html#wird"}]},
+  {w:"٣ شهور",t:"أذكار الصباح والمساء",d:"٥ دقايق، حاجة واحدة بس تحافظ عليها. ومعاها جزء عم بالتفسير المبسط.",r:[{t:"الأذكار",h:"din.html#ath"}]},
+  {w:"سنة",t:"بتقرا وفاهم",d:"ختمة كل ٦ شهور (٤ صفحات يوميًا) وفاهم معاني اللي بتقراه.",r:[{t:"الختمة",h:"din.html#read"}]}
+ ]},
+{id:"shoghl",name:"العمل والفلوس",ic:"💼",
+ vision:"دخل ثابت من الشغل، ورشة بتغطي نفسها، ومصدر دخل إضافي، والدين بيقلّ مش بيكبر.",
+ steps:[
+  {w:"دلوقتي",t:"سجّل كل مليم",d:"مصاريف البيت + دفتر الورشة. ورقة واحدة في اليوم، ولو ٣ دقايق.",r:[{t:"سجل المصاريف",h:"masareef.html"},{t:"دفتر الورشة",h:"masareef.html#log"},{t:"تقرير الشهر",h:"masareef.html#rep"}]},
+  {w:"أول أسبوع",t:"اطلع الرقم",d:"الدخل ناقص المصاريف = الفرق. وقيمة الدين وأقساطه مكتوبة على ورقة.",r:[{t:"اطلع الرقم",h:"flous.html#num"},{t:"الديون",h:"flous.html#debts"}]},
+  {w:"أول شهر",t:"٣ طلبيات ورشة",d:"من الجروبات، بصور ومقاسات وسعر. الشغل عمولة وبيبدأ بتصميم.",r:[{t:"طلبيات الورشة",h:"talabat.html"}]},
+  {w:"٣ شهور",t:"أول أوردر إضافي",d:"بروفايل خمسات أو GIS + ٢ خدمات + أول ٣ تقييمات.",r:[{t:"طلبيات الورشة",h:"talabat.html"},{t:"دخل إضافي",h:"extra-income.html"}]},
+  {w:"سنة",t:"دخل إضافي ثابت",d:"مصدر تاني بيجيب كل شهر، وخطة سداد ماشية، والدين بيقلّ.",r:[{t:"خطة السداد",h:"flous.html#plan"},{t:"دخل إضافي",h:"extra-income.html"}]}
+ ]},
+{id:"sihha",name:"الصحة",ic:"💪",
+ vision:"وسط ٨٢ سم، وزن وطاقة ثابتين، ونوم منظم — من غير حرمان ولا يوم بيضيع.",
+ steps:[
+  {w:"دلوقتي",t:"قياس الوسط كل جمعة",d:"هو الرقم اللي بيحدد المرحلة، مش الميزان ولا المدة. اكتبه في نفس المكان كل مرة.",r:[{t:"قياس الوسط",h:"sihha.html#waist"}]},
+  {w:"أول أسبوع",t:"٧ أيام على نظامك",d:"بدون سكر ودقيق ومخبوزات، والصيام زي ما هو، والمكملات في وقتها.",r:[{t:"النظام اليومي",h:"sihha.html#sys"}]},
+  {w:"أول شهر",t:"تمرين ٣ مرات أسبوع",d:"آخر العصر بعد الشغل، مقاومة لكل الجسم، ٤ أسابيع متصلة.",r:[{t:"التمرين",h:"sihha.html#work"}]},
+  {w:"٣ شهور",t:"وسط أقل بـ٥ سم",d:"توصل ٩١ سم = مرحلة جديدة في النظام، مش نفس المرحلة بمجهود أكبر.",r:[{t:"الوسط والمراحل",h:"sihha.html#waist"}]},
+  {w:"سنة",t:"وسط ٨٢ ونوم ثابت",d:"الهدف النهائي، ونوم ٧–٨ ساعات بمواعيد ثابتة.",r:[{t:"النوم",h:"sihha.html#sleep"},{t:"الوسط",h:"sihha.html#waist"}]}
+ ]},
+{id:"nafsi",name:"الحالة النفسية",ic:"🧠",
+ vision:"راس هادية، مفيش قلق بيصحيك بالليل، وبتعرف تهدّي نفسك قبل ما توصل للانفجار.",
+ steps:[
+  {w:"دلوقتي",t:"سطر واحد كل ليلة",d:"مزاجك + اللي ضغطك في اليوم. سطر، مش مقال، ومن غير حكم على نفسك.",r:[{t:"الليلة",h:"nafsi.html#night"}]},
+  {w:"أول أسبوع",t:"٧ ليالي متصلة",d:"لما تلاقي نفسك بتتجنب الكتابة، ده أهم يوم تكتب فيه.",r:[{t:"٧ ليالي",h:"nafsi.html#night"}]},
+  {w:"أول شهر",t:"يوم راحة مقصود",d:"يوم واحد في الأسبوع من غير شغل بعد ٥. راحة مش كسل.",r:[{t:"يوم الراحة",h:"nafsi.html#rest"}]},
+  {w:"٣ شهور",t:"٣ حاجات حلوة في اليوم",d:"مع مراجعة شهرية: إيه اللي بيتكرر؟ وإيه اللي بإيدك تغيّره؟",r:[{t:"٣ حاجات حلوة",h:"nafsi.html#good"}]},
+  {w:"سنة",t:"مزاج مستقر",d:"الضغط بييجي وبيروح، وإنت مش بتتكسّر معاه.",r:[{t:"المراجعة",h:"nafsi.html#rev"}]}
+ ]},
+{id:"social",name:"العلاقات الاجتماعية",ic:"🤝",
+ vision:"ناس حقيقية حواليك بترد عليها وبترد عليك، ومش قاطع حد بيحبك.",
+ steps:[
+  {w:"دلوقتي",t:"٣ ردود حقيقية",d:"على أصحابك، النهاردة. رد بكلام مش إيموشن ولا سكوت.",r:[{t:"الردود",h:"social.html#rep"}]},
+  {w:"أول أسبوع",t:"نظّف الرسايل القديمة",d:"رد على كل رسالة متأخرة، حتى لو «معلش اتأخرت».",r:[{t:"تنظيف الرسايل",h:"social.html#rep"}]},
+  {w:"أول شهر",t:"مكالمة أو زيارة أسبوعية",d:"قريب أو صاحب، مرة في الأسبوع بموعد شبه ثابت.",r:[{t:"المكالمات",h:"social.html#calls"}]},
+  {w:"٣ شهور",t:"مناسبة واحدة في الشهر",d:"عزومة أو زيارة، تكون إنت اللي بدأت.",r:[{t:"المناسبات",h:"social.html#ev"}]},
+  {w:"سنة",t:"شبكة حقيقية",d:"ناس بتحسبك في يومك، وإنت بتحسبهم في يومك.",r:[{t:"الناس",h:"social.html#ppl"}]}
+ ]},
+{id:"thaqafa",name:"الثقافة",ic:"📚",
+ vision:"بتتعلم كل يوم حاجة، وبتعرف تشرحها لحد تاني بكلامك.",
+ steps:[
+  {w:"دلوقتي",t:"١٥ دقيقة درس",d:"من كورس في المكتبة (سيفيل ثري دي، آرك برو، TS06) — درس واحد بس.",r:[{t:"مؤقت الدرس",h:"thaqafa.html#lesson"}]},
+  {w:"أول أسبوع",t:"٥ دروس + ملاحظة",d:"لكل درس ملاحظة بخط إيدك، حتى لو سطر.",r:[{t:"تسجيل الدروس",h:"thaqafa.html#lesson"}]},
+  {w:"أول شهر",t:"كورس كامل يخلص",d:"من أول درس لآخر درس، مش متفرقات.",r:[{t:"الكورسات",h:"thaqafa.html#courses"}]},
+  {w:"٣ شهور",t:"اشرحه لحد",d:"اللي اتعلمته تشرحه لصاحبك أو في فيديو قصير. اللي بتشرحه هو اللي بتعرفه.",r:[{t:"الشرح",h:"thaqafa.html#explain"}]},
+  {w:"سنة",t:"مهارة كل ٣ شهور",d:"والمكتبة بتكبر بإيدك، مش بس بتتفرج.",r:[{t:"المهارات",h:"thaqafa.html#skills"}]}
+ ]},
+{id:"shakl",name:"المظهر",ic:"👔",
+ vision:"لبس نضيف ومظهر مرتب، وثقة من غير مبالغة.",
+ steps:[
+  {w:"دلوقتي",t:"رقم واحد",d:"الوسط والوزن، مرة في الأسبوع. المظهر بيبدأ من الجسم مش من اللبس.",r:[{t:"الجسم",h:"shakl.html#body"},{t:"قياس الوسط",h:"sihha.html#waist"}]},
+  {w:"أول أسبوع",t:"روتين صباح ثابت",d:"دش + ترتيب اللبس من بالليل، فالصبح مش محتاج تفكير.",r:[{t:"روتين الصبح",h:"shakl.html#rout"}]},
+  {w:"أول شهر",t:"حلاق بموعد ثابت",d:"كل ٣ أسابيع، في نفس اليوم.",r:[{t:"الحلاق",h:"shakl.html#cut"}]},
+  {w:"٣ شهور",t:"٣ قطع مناسبة للشغل",d:"لما الدخل يتحسن: قطع بتلبس مع بعض، مش قطع متفرقة.",r:[{t:"اللبس",h:"shakl.html#cl"}]},
+  {w:"سنة",t:"مظهر بيقول واثق",d:"من غير كلام، ومن غير مبالغة.",r:[{t:"الروتين",h:"shakl.html#rout"},{t:"الجسم",h:"shakl.html#body"}]}
+ ]}
+];
+
+var WA="16508702892";
+var KEY="vision7.v1";
+var P={};
+try{P=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){P={}}
+function done(id){return Math.min(P[id]|0, 99)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+function promptText(){
+  var lines=["تحديث ورقة «أفضل نسخة من حياتي»:"],td=0,tot=0;
+  AREAS.forEach(function(a){
+    var n=Math.min(done(a.id),a.steps.length);td+=n;tot+=a.steps.length;
+    var last=n>0?(" — آخر حاجة خلّصتها: "+a.steps[n-1].t):"";
+    lines.push("- "+a.name+": "+ar(n)+" من "+ar(a.steps.length)+last);
+  });
+  lines.push("");
+  lines.push("الإجمالي: "+ar(td)+" من "+ar(tot)+".");
+  lines.push("المطلوب: ١) سجّل اللي خلصته في قاعدة بيانات المصفوفة. ٢) حدّث الورقة على أساسه. ٣) ضيف مهمة في المهمات لأي خطوة جاية محتاجة متابعة. ٤) اربط التحديث بالمصفوفة.");
+  return lines.join("\n");
+}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+function render(){
+  var app=document.getElementById("app"); app.innerHTML="";
+  var total=0, td=0;
+  AREAS.forEach(function(a){
+    total+=a.steps.length; td+=Math.min(done(a.id),a.steps.length);
+    var sec=el("section","area"); sec.id="a-"+a.id;
+    var h=el("div","ah");
+    var ic=el("span","ic");ic.innerHTML=ICONS[a.id]||"";h.appendChild(ic);
+    h.appendChild(el("h2",null,a.name));
+    var n=Math.min(done(a.id),a.steps.length);
+    h.appendChild(el("span","cnt",ar(n)+" من "+ar(a.steps.length)));
+    sec.appendChild(h);
+    var v=el("div","vis"); v.innerHTML="<b>التصور:</b> "+a.vision; sec.appendChild(v);
+    var list=el("div","steps");
+    a.steps.forEach(function(s,i){
+      var b=el("button","step");
+      b.type="button";
+      var st=done(a.id);
+      if(i<st) b.className+=" done";
+      else if(i===st) b.className+=" current";
+      var nn=el("div","n", i<st?"✓":ar(i+1));
+      var body=el("div","b");
+      var w=el("div","when",s.w);
+      body.appendChild(w);
+      var t=el("div","t",s.t);
+      if(i===st){var tag=el("span","here","إنت هنا");t.appendChild(tag)}
+      body.appendChild(t);
+      body.appendChild(el("div","d",s.d));
+      b.appendChild(nn); b.appendChild(body);
+      b.onclick=function(){
+        var cur=done(a.id);
+        if(i<cur){ P[a.id]=i; save(); render(); return; }
+        P[a.id]=i+1; save(); render();
+        var next=document.querySelector("#a-"+a.id+" .step.current");
+        if(next) next.scrollIntoView({behavior:"smooth",block:"center"});
+      };
+      var wrap=el("div","stepwrap");
+      wrap.appendChild(b);
+      if(s.r&&s.r.length){
+        var lr=el("div","links");
+        s.r.forEach(function(x){
+          var a=document.createElement("a");
+          a.className="rlink"; a.href=x.h; a.textContent=x.t;
+          if(x.h.indexOf("http")===0){a.target="_blank";a.rel="noopener"}
+          lr.appendChild(a);
+        });
+        wrap.appendChild(lr);
+      }
+      list.appendChild(wrap);
+    });
+    sec.appendChild(list); app.appendChild(sec);
+  });
+  var pct=total?Math.round(td/total*100):0;
+  document.getElementById("tbar").style.width=pct+"%";
+  document.getElementById("tnum").textContent=ar(td)+" من "+ar(total)+" خطوة";
+  var fab=document.getElementById("fab");
+  if(fab){
+    if(/^[0-9]{8,15}$/.test(WA)){fab.href="https://wa.me/"+WA+"?text="+encodeURIComponent(promptText());fab.className="fab show";document.body.style.paddingBottom="92px";}
+    else{fab.className="fab";}
+  }
+  var chips=document.getElementById("chips"); chips.innerHTML="";
+  AREAS.forEach(function(a){
+    var n=Math.min(done(a.id),a.steps.length);
+    var c=el("a","chip"); c.href="#a-"+a.id;
+    c.innerHTML=(ICONS[a.id]||"")+" "+a.name+" <b>"+ar(n)+" من "+ar(a.steps.length)+"</b>";
+    chips.appendChild(c);
+  });
+}
+document.getElementById("reset").onclick=function(){
+  if(confirm("تصفّر كل التقدم وتبدأ من الأول؟")){P={};save();render();window.scrollTo({top:0,behavior:"smooth"})}
+};
+render();
+
+(function(){
+  var btn=document.getElementById('installBtn'); if(!btn) return;
+  var deferred=null;
+  function standalone(){ try{ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true; }catch(e){ return false; } }
+  function hide(){ btn.className='install'; }
+  function show(){ if(!standalone()) btn.className='install show'; }
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred=e; show(); });
+  btn.addEventListener('click', function(){
+    if(!deferred){ hide(); return; }
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred=null; hide(); })['catch'](function(){ hide(); });
+  });
+  window.addEventListener('appinstalled', function(){ hide(); });
+  if(standalone()) hide();
+})();
+if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js')['catch'](function(){}); }); }
+</script>
+</body>
+</html>

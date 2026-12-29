@@ -1,0 +1,96 @@
+<!doctype html><html lang="ar-EG" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf7f5">
+<title>العجينة اللي انتفخت — قصص أسامة</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<div class="app">
+  <div class="bar"><a href="index.html">‹ القصص</a><span class="cnt" id="cnt"></span></div>
+  <div class="mid" id="mid">
+    <div class="stage" id="stage"><img id="img" src="" alt=""></div>
+    <div class="txt" id="txt"><p id="line"></p></div>
+  </div>
+  <div class="pane" id="pane" hidden></div>
+  <div class="hud">
+    <button id="prev" type="button">‹ السابق</button>
+    <button id="play" class="play" type="button" hidden>▶ اسمع</button>
+    <button id="next" type="button">التالي ›</button>
+  </div>
+</div>
+<audio id="a" preload="none" playsinline></audio>
+<script>
+(function(){
+var P=[{"t": "text", "text": "في المطبخ، أسامة كان واقف جنب مامته وهي بتعجن.", "img": "assets/img/bread-1.webp", "alt": "أسامة واقف جنب مامته في المطبخ وهي بتعجن", "a": "audio/bread/1.mp3"}, {"t": "text", "text": "مامته حطّت دقيق وميّة وخميرة، وسبتها في مكان دافي.", "img": "assets/img/bread-2.webp", "alt": "مامته بتحط الخميرة في العجين", "a": "audio/bread/2.mp3"}, {"t": "text", "text": "وبعد شوية، أسامة بص في الطبق: العجينة كبرت!", "img": "assets/img/bread-3.webp", "alt": "أسامة بيبص في الطبق والعجينة كبرت", "a": "audio/bread/3.mp3"}, {"t": "text", "text": "سأل: مين كبّرها؟ أنا ما حطّيتش حاجة!", "img": "assets/img/bread-4.webp", "alt": "أسامة مستغرب وبيسأل مامته", "a": "audio/bread/4.mp3"}, {"t": "text", "text": "مامته: الخميرة. دي كائن حي صغير جدًا، مش بيتشاف بالعين.", "img": "assets/img/bread-5.webp", "alt": "مامته بتتكلم مع أسامة", "a": "audio/bread/5.mp3"}, {"t": "text", "text": "أسامة: بتعمل إيه؟", "img": "assets/img/bread-6.webp", "alt": "أسامة بيسأل", "a": "audio/bread/6.mp3"}, {"t": "text", "text": "مامته: بتاكل السكر اللي في العجين، وبتطلّع غاز، والغاز بيتحبس جوه، فالعجينة بتنتفخ.", "img": "assets/img/bread-7.webp", "alt": "مامته بتحرك إيديها وهي بتشرح", "a": "audio/bread/7.mp3"}, {"t": "text", "text": "ولما دخلت الفرن، النار قتلت الخميرة، والفراغات اللي فيها هي اللي بتخلي العيش طري.", "img": "assets/img/bread-8.webp", "alt": "أسامة بيبص على العيش في الفرن", "a": "audio/bread/8.mp3"}, {"t": "fact", "html": "<div class=\"card fact\"><h2>الحقيقة</h2><p>الخميرة كائن حي، خلية واحدة، مش بيتشاف بالعين. بتاكل السكر اللي في العجين وبتطلّع غاز، والغاز بيتحبس جوه العجينة فبتنتفخ. والنار في الفرن بتقتل الخميرة، والفراغات اللي بتفضل جواها هي اللي بتخلي العيش طري.</p></div>", "a": "audio/bread/9.mp3"}, {"t": "q", "html": "<div class=\"card\"><h2>اسأل نفسك:</h2><p>العجينة بتنتفخ ليه؟</p><div class=\"opts\"><button type=\"button\" class=\"opt\">الخميرة كائن حي بياكل السكر وبيطلّع غاز، والغاز بيتحبس جوه العجينة</button><button type=\"button\" class=\"opt\">الميّة بتغلي جوه العجين</button><button type=\"button\" class=\"opt\">حد بينفخ فيها</button></div><p class=\"fb\" aria-live=\"polite\"></p></div>", "ans": 0, "right": "الخميرة كائن حي صغير جدًا، بتاكل السكر وبتطلّع غاز، والغاز بيتحبس فبتكبر.", "a": "audio/bread/10.mp3"}, {"t": "src", "html": "<div class=\"card srcs\"><h2>المصادر</h2><a href=\"https://blogs.extension.iastate.edu/answerline/2021/01/12/yeast-bread-baking-a-kitchen-science-drama/\" target=\"_blank\" rel=\"noopener\">https://blogs.extension.iastate.edu/answerline/2021/01/12/yeast-bread-baking-a-kitchen-science-drama/</a><a href=\"https://askdruniverse.wsu.edu/2026/04/30/bread-expand-oven/\" target=\"_blank\" rel=\"noopener\">https://askdruniverse.wsu.edu/2026/04/30/bread-expand-oven/</a><p class=\"credit\">الصور توضيحية لأسامة، معمولة من صوره. الحقيقة والمصادر من الروابط تحت.</p></div>"}];
+window.NEXTSTORY="popcorn.html";
+var N=P.length,i=0,playing=false;
+var img=document.getElementById('img'),line=document.getElementById('line'),cnt=document.getElementById('cnt');
+var mid=document.getElementById('mid'),pane=document.getElementById('pane');
+var a=document.getElementById('a'),playBtn=document.getElementById('play'),prevBtn=document.getElementById('prev'),nextBtn=document.getElementById('next');
+var AC={};
+var AUTO=true,userPaused=false;
+function startAudio(){
+  var p=P[i];if(!p||!p.a){autoNext();return;}
+  playing=true;playBtn.textContent='⏸ وقف';playBtn.className='play on';
+  var pr=a.play();if(pr&&pr.catch)pr.catch(function(){playing=false;playBtn.textContent='▶ اسمع';playBtn.className='play';});
+}
+function autoNext(){
+  if(i<N-1){i++;render();if(P[i]&&P[i].a)startAudio();else autoNext();}
+}
+var autoBtn=document.createElement('button');
+autoBtn.type='button';
+autoBtn.style.cssText='display:block;width:100%;margin:0 0 10px;min-height:38px;padding:0 12px;border:1px solid #eae9ea;border-radius:8px;font:inherit;font-size:13px';
+function syncAuto(){autoBtn.textContent='التشغيل التلقائي: '+(AUTO?'شغال':'متوقف');autoBtn.style.background=AUTO?'#73a89a':'#fff';autoBtn.style.color=AUTO?'#fff':'#251f21';autoBtn.style.borderColor=AUTO?'#73a89a':'#eae9ea';}
+autoBtn.onclick=function(){AUTO=!AUTO;syncAuto();};
+syncAuto();
+(function(){var hud=document.querySelector('.hud');if(hud&&hud.parentNode)hud.parentNode.insertBefore(autoBtn,hud);})();
+function probe(path,idx){
+  function apply(ok){ if(i!==idx)return; playBtn.hidden=!ok; }
+  if(path in AC){apply(AC[path]);return;}
+  fetch(path,{method:'HEAD'}).then(function(r){AC[path]=r.ok;apply(r.ok);}).catch(function(){AC[path]=false;apply(false);});
+}
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function hasAudio(){return P.some(function(p){return p.a})}
+function render(){
+  var p=P[i];
+  cnt.textContent='مشهد '+ar(i+1)+' من '+ar(N);
+  prevBtn.disabled=(i===0);nextBtn.disabled=(i===N-1)&&!window.NEXTSTORY;nextBtn.textContent=(i===N-1&&window.NEXTSTORY)?'القصة اللي بعدها ›':'التالي ›';
+  playBtn.hidden=true;playBtn.textContent='▶ اسمع';playBtn.className='play';
+  if(playing){a.pause();playing=false;}
+  if(p.a){a.src=p.a;}else{a.removeAttribute('src');try{a.load()}catch(e){}}
+  if(p.a){probe(p.a,i);}
+  if(p.t==='text'){
+    mid.hidden=false;pane.hidden=true;
+    img.src=p.img;img.alt=p.alt;line.textContent=p.text;
+  }else{
+    mid.hidden=true;pane.hidden=false;
+    pane.innerHTML=p.html;
+    if(p.t==='q'){bindQ();}
+  }
+}
+function bindQ(){
+  var ans=P[i].ans,right=P[i].right,opts=pane.querySelectorAll('.opt'),fb=pane.querySelector('.fb');
+  [].forEach.call(opts,function(b,k){
+    b.onclick=function(){
+      [].forEach.call(opts,function(x,j){x.disabled=true;if(j===ans)x.className='opt ok';});
+      if(k!==ans)b.className='opt no';
+      if(fb)fb.textContent=(k===ans?'صح! ':'لأ. ')+right;
+    };
+  });
+}
+playBtn.onclick=function(){
+  if(playing){a.pause();playing=false;userPaused=true;playBtn.textContent='▶ اسمع';playBtn.className='play';return;}
+  userPaused=false;playing=true;playBtn.textContent='⏸ وقف';playBtn.className='play on';
+  var p=a.play();if(p&&p.catch)p.catch(function(){playing=false;playBtn.textContent='▶ اسمع';playBtn.className='play';});
+};
+a.addEventListener('ended',function(){playing=false;playBtn.textContent='▶ اسمع';playBtn.className='play';if(AUTO&&!userPaused)autoNext();});
+prevBtn.onclick=function(){if(i>0){i--;render()}};
+nextBtn.onclick=function(){if(i<N-1){i++;render()}else if(window.NEXTSTORY){location.href=window.NEXTSTORY;}};
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft')nextBtn.click();
+  else if(e.key==='ArrowRight')prevBtn.click();
+});
+render();
+})();
+</script>
+</body></html>

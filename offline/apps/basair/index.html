@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><style id="oaLightScheme">:root{color-scheme:only light!important}html{background:#f2f6fa}@media (prefers-color-scheme:dark){:root{color-scheme:only light!important}}</style><meta name="color-scheme" content="only light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>بصائر — اسمع شرح كل صفحة</title>
+<style>
+  :root{--ink:#251f21;--ink2:#585254;--line:#eae9ea;--sand:#f4efec;--teal:#73a89a;--page:#fff}
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{margin:0;background:var(--sand);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;background:var(--page);min-height:100vh;padding:20px 16px 40px}
+  h1{font-size:22px;line-height:1.4;margin:0 0 6px}
+  .fact{color:var(--teal);font-weight:600;font-size:14px;margin:0 0 8px}
+  .intro{color:var(--ink2);font-size:14px;line-height:1.7;margin:0 0 16px}
+  .frame{background:var(--sand);padding:8px;border-radius:16px}
+  .frame img{display:block;width:100%;height:auto;aspect-ratio:800/1131;border-radius:10px;background:#fff}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 14px}
+  .pager button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
+  .pager button:disabled{color:#c0bebf}
+  .count{font-size:14px;color:var(--ink2);white-space:nowrap}
+  .clips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .clip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:14px;line-height:1.4}
+  .clip.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+  .clip .ic{font-size:12px}
+  .pending{margin:0;min-height:64px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:10px;background:#fbfafa;color:var(--ink2);font-size:14px}
+  .bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin:14px 0 6px}
+  .bar span{display:block;height:100%;width:0;background:var(--teal);transition:width .2s linear}
+  .meta{font-size:13px;color:var(--ink2);margin-bottom:10px}
+  .text{font-size:15px;line-height:1.9;margin:0 0 16px}
+  .offline{border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+  .save{width:100%;min-height:48px;border:1px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:15px}
+  .save:disabled{color:var(--ink2);border-color:var(--line)}
+  .note{font-size:12px;color:var(--ink2);line-height:1.6;margin:8px 0 0}
+  .close{font-size:12px;color:var(--ink2);line-height:1.7;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+  .jump{display:flex;gap:8px;align-items:center;margin:0 0 14px}
+  .jump input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
+  .jump button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:14px;white-space:nowrap}
+  @media (max-width:359px){.clip{font-size:13px}.pager button{padding:0 10px;font-size:13px}}
+</style>
+<script src="../../../install.js" defer></script></head>
+<body>
+<div class="wrap">
+  <h1>بصائر — اسمع شرح كل صفحة</h1>
+  <p class="fact" id="fact"></p>
+  <p class="intro">الكتاب كامل بصور صفحاته، اقلب زي الكتاب أو اكتب رقم الصفحة. الصفحات اللي شرحها جاهز تحت كل واحدة منها ثلاث أزرار: أول الصفحة، ونصها، وآخرها. اضغط الجزء اللي بتقراه تسمع شرحه بالعامية المصرية، واضغط تاني عشان توقف، وسيبه يكمّل لوحده لحد آخر الصفحة واللي بعدها. الصفحات اللي شرحها لسه بيتجهز مكتوب عليها «الصوت بيتجهز».</p>
+
+  <div class="frame"><img id="pageimg" alt="" width="800" height="1131" decoding="async" fetchpriority="high"></div>
+
+  <div class="pager">
+    <button id="prev" type="button">الصفحة السابقة</button>
+    <span class="count" id="count"></span>
+    <button id="next" type="button">الصفحة التالية</button>
+  </div>
+
+  <div class="jump">
+    <input id="jumpn" type="number" inputmode="numeric" min="1" max="908" placeholder="رقم الصفحة (١–٩٠٨)" aria-label="رقم الصفحة">
+    <button id="jump" type="button">روح لصفحة</button>
+  </div>
+
+  <div class="clips" id="clips">
+    <button class="clip" type="button" data-pos="first"><span class="ic">▶</span><span>أول الصفحة</span></button>
+    <button class="clip" type="button" data-pos="mid"><span class="ic">▶</span><span>نص الصفحة</span></button>
+    <button class="clip" type="button" data-pos="last"><span class="ic">▶</span><span>آخر الصفحة</span></button>
+  </div>
+  <p class="pending" id="pending" hidden>الصوت بيتجهز</p>
+
+  <div class="bar"><span id="prog"></span></div>
+  <div class="meta" id="meta"></div>
+  <p class="text" id="text"></p>
+
+  <div class="offline">
+    <button class="save" id="save" type="button">نزّل الشرح كله أوفلاين</button>
+    <p class="note" id="savenote"></p>
+  </div>
+
+  <p class="close" id="close"></p>
+</div>
+<audio id="au" preload="none"></audio>
+<script src="./data.js"></script>
+<script>
+(function(){
+  var POS=['first','mid','last'], LAB={first:'أول الصفحة',mid:'نص الصفحة',last:'آخر الصفحة',full:'اسمع الصفحة كاملة'};
+  function posOf(p){ if(!p||!p.c) return []; return p.c.full?['full']:['first','mid','last']; }
+  var PAGES=window.PAGES||[], i=0, active=null, blobs={}, canOpus=null, auto=false;
+  var au=document.getElementById('au'), img=document.getElementById('pageimg');
+  var clipsEl=document.getElementById('clips'), pendingEl=document.getElementById('pending');
+  var prog=document.getElementById('prog'), meta=document.getElementById('meta'), textEl=document.getElementById('text');
+  var countEl=document.getElementById('count'), saveBtn=document.getElementById('save'), noteEl=document.getElementById('savenote');
+  var factEl=document.getElementById('fact'), closeEl=document.getElementById('close');
+  var ready=0; PAGES.forEach(function(p){ if(p.c) ready++; });
+  function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+  function clock(s){if(!isFinite(s)||s<0)s=0;var m=Math.floor(s/60),x=Math.floor(s%60);return ar(m)+':'+(x<10?'٠':'')+ar(x)}
+  function src(c){ if(canOpus===null){ canOpus=false } var u=canOpus?c.o:c.m; return blobs[u]||u; }
+  function page(){return PAGES[i]}
+  function hasAudio(p){return !!(p&&p.c)}
+  function setClipLabels(){ [].forEach.call(clipsEl.children,function(b){b.classList.remove('on');b.querySelector('.ic').textContent='▶';b.querySelector('span:last-child').textContent=LAB[b.dataset.pos]}); }
+  function paint(){
+    var p=page();
+    img.src=p.i; img.alt='صفحة '+ar(p.n)+' من كتاب بصائر';
+    countEl.textContent='صفحة '+ar(p.n)+' من '+ar(PAGES.length);
+    document.getElementById('prev').disabled=(i===0);
+    document.getElementById('next').disabled=(i===PAGES.length-1);
+    factEl.textContent=ar(PAGES.length)+' صفحة من الكتاب · '+ar(ready)+' مقطع شرح جاهز';
+    closeEl.textContent='الشرح بكلامي بالعامية المصرية، وصفحات الكتاب من نسخة متاحة مجانًا على موقع المؤلف. الكتاب كامل من صفحة '+ar(PAGES[0].n)+' إلى '+ar(PAGES[PAGES.length-1].n)+'، واللينك خاص للاستخدام الشخصي.';
+    clipsEl.hidden=!hasAudio(p); pendingEl.hidden=hasAudio(p);
+    var ps=posOf(p);
+    [].forEach.call(clipsEl.children,function(b,ix){ var q=ps[ix]; b.hidden=!q; if(q) b.dataset.pos=q; });
+    clipsEl.style.gridTemplateColumns=(ps.length===1?'1fr':'repeat(3,1fr)');
+    reset();
+    if(window.scrollTo) window.scrollTo(0,0);
+  }
+  function reset(){
+    au.pause(); au.removeAttribute('src'); au.load();
+    active=null; prog.style.width='0%'; textEl.textContent='';
+    setClipLabels();
+    meta.textContent=hasAudio(page())?'اختار جزء من الصفحة عشان يبدأ الشرح':(page().t?'ملخص الصفحة مكتوب تحت — الصوت بيتجهز':'الصوت بيتجهز — الصفحة دي لسه من غير شرح صوتي');
+    if(page().t && !hasAudio(page())) textEl.textContent=page().t;
+  }
+  function stop(){ au.pause(); try{au.currentTime=0}catch(e){} active=null; prog.style.width='0%';
+    setClipLabels();
+    meta.textContent=hasAudio(page())?'اختار جزء من الصفحة عشان يبدأ الشرح':'الصوت بيتجهز — الصفحة دي لسه من غير شرح صوتي';
+  }
+  function save(){ try{ localStorage.setItem('basair.pos', JSON.stringify({p:i, s:active})); }catch(e){} }
+  function start(pos){
+    var p=page(); if(!p.c||!p.c[pos]) return;
+    var c=p.c[pos];
+    active=pos;
+    au.src=src(c);
+    textEl.textContent=c.t;
+    [].forEach.call(clipsEl.children,function(b){
+      var on=b.dataset.pos===pos;
+      b.classList.toggle('on',on);
+      b.querySelector('.ic').textContent=on?'■':'▶';
+      b.querySelector('span:last-child').textContent=on?'وقّف':LAB[b.dataset.pos];
+    });
+    au.play().catch(function(){});
+    // keep a full copy in the offline cache the first time a page is played
+    var su=src(c);
+    if(!blobs[su]) fetch(su,{cache:'force-cache'}).catch(function(){});
+    save();
+  }
+  function toggle(pos){
+    var p=page(); if(!p.c||!p.c[pos]) return;
+    var c=p.c[pos];
+    if(active===pos && !au.paused){ auto=false; save(); stop(); return; }
+    if(active===pos && au.currentTime>0.15 && au.currentTime<(au.duration||c.d)-0.3){ auto=true; au.play(); return; }
+    auto=true;
+    start(pos);
+  }
+  au.addEventListener('timeupdate',function(){
+    var d=au.duration||(active&&page().c?page().c[active].d:0);
+    prog.style.width=(d?Math.min(100,au.currentTime/d*100):0)+'%';
+    if(active) meta.textContent=LAB[active]+' · '+clock(au.currentTime)+' من '+clock(d);
+  });
+  au.addEventListener('ended',function(){
+    if(auto){
+      var idx=POS.indexOf(active), p=page();
+      if(idx>-1 && idx<POS.length-1 && p.c[POS[idx+1]]){ start(POS[idx+1]); return; }
+      var j=i+1;
+      while(j<PAGES.length && !hasAudio(PAGES[j])) j++;
+      if(j<PAGES.length){ i=j; paint(); var q0=posOf(PAGES[j])[0]; if(q0) start(q0); return; }
+      auto=false; save(); stop(); meta.textContent='خلص الشرح المتاح لحد هنا — باقي الصفحات الصوت بيتجهز'; return;
+    }
+    if(active){ var q=active; save(); stop(); meta.textContent=LAB[q]+' خلص'; }
+  });
+  clipsEl.addEventListener('click',function(e){
+    var b=e.target.closest('.clip'); if(!b) return; toggle(b.dataset.pos);
+  });
+  document.getElementById('prev').onclick=function(){ if(i>0){ auto=false; stop(); i--; paint(); preload(); save(); } };
+  document.getElementById('next').onclick=function(){ if(i<PAGES.length-1){ auto=false; stop(); i++; paint(); preload(); save(); } };
+  var jumpIn=document.getElementById('jumpn');
+  function goTo(){
+    var raw=(jumpIn.value||'').replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))});
+    var v=parseInt(raw,10);
+    if(!isFinite(v)){ meta.textContent='اكتب رقم الصفحة الأول'; return; }
+    var idx=-1;
+    for(var k=0;k<PAGES.length;k++){ if(PAGES[k].n===v){ idx=k; break; } }
+    if(idx<0 && v>=1 && v<=PAGES.length){ idx=v-1; }
+    if(idx<0){ meta.textContent='مفيش صفحة بالرقم ده. الصفحات من '+ar(PAGES[0].n)+' لـ'+ar(PAGES[PAGES.length-1].n); return; }
+    auto=true; stop(); i=idx; paint(); preload(); jumpIn.blur();
+    if(hasAudio(page())){ var q0=posOf(page())[0]; if(q0) start(q0); }
+  }
+  document.getElementById('jump').onclick=goTo;
+  jumpIn.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); goTo(); } });
+  function preload(){
+    var nx=PAGES[i+1]; if(!nx) return;
+    setTimeout(function(){ var im=new Image(); im.src=nx.i; },1200);
+    if(nx.c){ var u=src(nx.c.full||nx.c.first); setTimeout(function(){ if(!blobs[u]) fetch(u,{cache:'force-cache'}).catch(function(){}); },2500); }
+  }
+  saveBtn.onclick=function(){
+    var urls=[], imgs=[];
+    PAGES.forEach(function(p){
+      if(!p.c) return;
+      imgs.push(p.i);
+      Object.keys(p.c).forEach(function(k){ var c=p.c[k]; if(!c) return; var u=src(c); if(u && !blobs[u]) urls.push(u); });
+    });
+    if(!urls.length){ noteEl.textContent='الشرح كله متحمل عندك بالفعل.'; return; }
+    saveBtn.disabled=true; var done=0, fails=0, total=urls.length, idx=0, live=4;
+    saveBtn.textContent='بنزّل... ٠ من '+ar(total);
+    imgs.forEach(function(s){ var im=new Image(); im.src=s; });
+    function finish(){
+      saveBtn.disabled=false; saveBtn.textContent='نزّل الشرح كله أوفلاين ('+ar(totalClips)+' مقطع)';
+      noteEl.textContent=fails?('اتحمل '+ar(done)+' من '+ar(total)+'، و'+ar(fails)+' ما نزلوش. جرّب تاني.'):('الشرح كله اتحمل ('+ar(totalClips)+' مقطع) وبقى شغال من غير نت.');
+    }
+    function grabOne(){
+      if(idx>=total){ live--; if(live<=0) finish(); return; }
+      var u=urls[idx++];
+      fetch(u).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){
+        blobs[u]=URL.createObjectURL(b);
+        try{ caches.open('oa-v1').then(function(c){ c.put(new Request(u), new Response(b,{headers:{'Content-Type':'audio/mpeg'}})); }).catch(function(){}); }catch(e){}
+        done++;
+      }).catch(function(){
+        try{ fetch(u,{mode:'no-cors'}).then(function(r){ return caches.open('oa-v1').then(function(c){ return c.put(new Request(u), r); }); }).then(function(){ done++; }).catch(function(){ fails++; }); }catch(e){ fails++; }
+      }).then(function(){
+        saveBtn.textContent='بنزّل... '+ar(done+fails)+' من '+ar(total);
+        grabOne();
+      });
+    }
+    for(var w=0; w<live; w++) grabOne();
+  };
+  var saved=null;
+  try{ saved=JSON.parse(localStorage.getItem('basair.pos')||'null'); }catch(e){}
+  if(saved && typeof saved.p==='number' && saved.p>=0 && saved.p<PAGES.length) i=saved.p;
+  var totalClips=ready;
+  saveBtn.textContent='نزّل الشرح كله أوفلاين ('+ar(totalClips)+' مقطع)';
+  paint(); preload();
+  if(saved && saved.s && page() && page().c && page().c[saved.s]){
+    textEl.textContent=page().c[saved.s].t;
+    meta.textContent='آخر مرة وقفت عند «'+LAB[saved.s]+'» في صفحة '+ar(page().n)+' — دوس عليه تكمّل';
+  }else if(saved && typeof saved.p==='number' && saved.p>0){
+    meta.textContent='آخر مرة وقفت عند صفحة '+ar(page().n)+' — كمّل من هنا';
+  }
+})();
+</script>
+<script src="../../packimport.js" defer></script>
+<script>try{if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js",{scope:"../../",updateViaCache:"none"}).catch(function(){})}catch(e){}</script>
+</body>
+</html>

@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><style id="oaLightScheme">:root{color-scheme:only light!important}html{background:#f2f6fa}@media (prefers-color-scheme:dark){:root{color-scheme:only light!important}}</style><meta name="color-scheme" content="only light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>محرر المواسير</title>
+<style>
+:root{
+  --bg:#eef1f6; --panel:#eef1f6; --panel2:#182333; --line:#eef1f6;
+  --txt:#f2f6fb; --dim:#a9b8cc; --blue:#2f7bff; --blue2:#1b57c4;
+  --gold:#ffc247; --gold2:#c8912a; --red:#ff5a5a; --green:#2bd47d;
+  --r:16px; --shadow:0 6px 0 rgba(0,0,0,.45), 0 10px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;font-size:17px;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100%;height:100dvh}
+#bar{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 12px;background:linear-gradient(180deg,#eceff6,#ebeff5);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{font-size:22px;font-weight:900;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(180deg,#f2f5f9,#eff2f7);box-shadow:0 3px 0 #eef1f6,inset 0 1px 0 rgba(255,255,255,.35);color:#282828}
+.ttl{font-weight:800;font-size:20px;letter-spacing:.2px}
+.sub{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw}
+.bar-actions{display:flex;gap:8px}
+.btn{border:0;border-radius:14px;padding:12px 16px;font-size:16px;font-weight:800;color:#282828;
+  background:linear-gradient(180deg,#f2f5f9,#f0f3f8);box-shadow:0 4px 0 #eef1f7;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #eef1f7}
+.btn.gold{background:linear-gradient(180deg,#ffd067,#d79a22);box-shadow:0 4px 0 #f7f4ee;color:#231a06}
+.btn.gold:active{box-shadow:0 1px 0 #f7f4ee}
+.btn.icon{padding:12px 14px;background:linear-gradient(180deg,#edf1f6,#ecf0f6);box-shadow:0 4px 0 #ebeff5}
+.btn.wide{width:100%;margin-top:8px}
+.btn.sm{padding:9px 12px;font-size:14px;border-radius:11px;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.btn.ghost{background:linear-gradient(180deg,#edf1f6,#ecf0f5);box-shadow:0 3px 0 #ebeff5}
+.btn.danger{background:linear-gradient(180deg,#ff6a6a,#f8f1f1);box-shadow:0 4px 0 #f7eeee}
+
+#tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;padding:8px;background:#ebeff5;border-bottom:1px solid var(--line)}
+.tbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 4px;border-radius:13px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#ecf0f6,#eceff5);color:var(--txt);font-size:13.5px;font-weight:800;cursor:pointer;
+  box-shadow:0 3px 0 #ebeff5,inset 0 1px 0 rgba(255,255,255,.08);min-height:56px;line-height:1.2;text-align:center}
+.tbtn span{font-size:19px;line-height:1}
+.tbtn:active{transform:translateY(2px);box-shadow:none}
+.tbtn.on{background:linear-gradient(180deg,#f2f5f9,#f0f3f8);border-color:#7fb4ff;box-shadow:0 3px 0 #eef1f6}
+@media(max-width:520px){#tools{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:430px){
+  #bar{padding:8px 8px;gap:6px}
+  .ttl{font-size:16px}
+  .logo{width:34px;height:34px;font-size:19px;border-radius:10px}
+  .btn{padding:9px 11px;font-size:14px;border-radius:12px}
+  .btn.icon{padding:9px 11px}
+  .sub{font-size:11px;max-width:30vw}
+  #tools{gap:5px;padding:6px}
+  .tbtn{font-size:12.5px;min-height:50px;padding:8px 2px}
+}
+
+#stage{position:relative;flex:1;min-height:0;background:#ebeff5;overflow:hidden}
+#map{display:block;width:100%;height:100%;touch-action:none}
+.hint{position:absolute;inset-inline:10px;top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.96);
+  border:1px solid var(--line);font-size:14px;color:var(--txt);pointer-events:none;opacity:0;transition:.2s}
+.hint.on{opacity:1}
+#zoomBox{position:absolute;inset-inline-end:10px;bottom:14px;display:flex;flex-direction:column;gap:8px}
+.zbtn{width:46px;height:46px;border-radius:13px;border:1px solid var(--line);font-size:22px;font-weight:800;color:#282828;
+  background:linear-gradient(180deg,#edf0f6,#ecf0f5);box-shadow:0 3px 0 #ebeff5;cursor:pointer}
+.status{position:absolute;inset-inline-start:10px;bottom:14px;padding:7px 12px;border-radius:11px;
+  background:rgba(255,255,255,.96);border:1px solid var(--line);font-size:13px;color:var(--dim)}
+
+.sheet{position:absolute;inset-inline:0;bottom:0;max-height:64%;background:var(--panel);border-top:2px solid var(--blue);
+  border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.5);display:flex;flex-direction:column;z-index:20}
+.sheet.hidden{display:none}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font-weight:800;font-size:18px}
+.sheet-body{overflow:auto;padding:12px 14px 22px}
+.x{border:0;background:#edf1f6;color:#282828;font-size:18px;border-radius:10px;width:38px;height:38px;cursor:pointer}
+
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.frow.one{grid-template-columns:1fr}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:13px;color:var(--dim);font-weight:700}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);
+  background:#ebeff5;color:var(--txt);font-size:16px;font-family:inherit}
+.field input:focus,.field select:focus{outline:2px solid var(--blue)}
+.readout{font-size:14px;color:var(--gold);font-weight:800}
+.rowline{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+
+.modal{position:fixed;inset:0;background:rgba(3,7,13,.75);display:flex;align-items:center;justify-content:center;z-index:60;padding:14px}
+.modal.hidden{display:none}
+.modal-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;width:100%;max-width:560px;max-height:88vh;display:flex;flex-direction:column}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:800;font-size:19px}
+.modal-body{padding:14px;overflow:auto;font-size:15px;line-height:1.7}
+.modal-body p{margin:0 0 10px}
+.modal-body ol,.modal-body ul{padding-inline-start:22px;margin:0 0 10px}
+.modal-body code{background:#ebeff5;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px}
+.note{background:#ebeff5;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px;color:var(--dim)}
+.badge{display:inline-block;padding:2px 9px;border-radius:9px;font-size:12px;font-weight:800;background:#ecf0f6;color:var(--gold);border:1px solid var(--line)}
+.list{display:flex;flex-direction:column;gap:8px}
+.li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#ebeff5;border:1px solid var(--line);cursor:pointer}
+.li small{color:var(--dim);font-size:12px;display:block;margin-top:3px}
+.li .nm{font-weight:800}
+.ok{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--gold)}
+.toast{position:fixed;inset-inline:0;bottom:26px;margin:auto;width:max-content;max-width:92vw;padding:12px 18px;border-radius:14px;
+  background:#ecf1f5; color:#282828;border:1px solid var(--line);font-weight:800;z-index:90;box-shadow:var(--shadow)}
+.toast.hidden{display:none}
+.toast.err{background:#f6ecec;border-color:#f7eeee}
+
+@media(min-width:900px){
+  #tools{grid-template-columns:repeat(9,104px);justify-content:start}
+  .sheet{inset-inline-start:auto;inset-inline-end:0;top:0;bottom:0;width:430px;max-height:100%;
+    border-radius:0;border-inline-start:2px solid var(--blue);border-top:0}
+  .frow{grid-template-columns:1fr 1fr}
+  #bar{padding:12px 16px}
+  #zoomBox{inset-inline-end:auto;inset-inline-start:14px}
+  .ttl{font-size:22px}
+}
+
+:root{--txt:#0f1b2b;--dim:#5b6b80;--line:#cbd6e4}
+@media (max-width:520px){header#bar{flex-wrap:wrap;padding:8px;gap:8px}.brand{min-width:0;flex:1 1 auto}.bar-actions{flex:1 1 100%;flex-wrap:wrap;gap:6px}.bar-actions .btn{padding:9px 10px;font-size:13px}.sub{max-width:60vw}}
+
+@media (max-width:520px){
+  header#bar{flex-wrap:wrap;padding:8px 10px}
+  header#bar #oaInstallBtn{flex:1 1 100%!important;margin-inline:0!important;justify-content:center;max-width:100%!important;min-height:44px}
+}
+</style>
+<script src="../../../install.js"></script></head>
+<body>
+<div id="app">
+  <header id="bar">
+    <div class="brand">
+      <span class="logo">م</span>
+      <div>
+        <div class="ttl">محرر المواسير</div>
+        <div class="sub" id="projLine">مشروع جديد — UTM 36N</div>
+      </div>
+    </div>
+    <div class="bar-actions">
+      <button id="btnImport" class="btn">استيراد</button>
+      <button id="btnExport" class="btn gold">تصدير</button>
+      <button id="btnMenu" class="btn icon" aria-label="المزيد">☰</button>
+    </div>
+  </header>
+
+  <div id="tools">
+    <button class="tbtn" data-tool="select">تحديد</button>
+    <button class="tbtn" data-tool="draw">رسم ماسورة</button>
+    <button class="tbtn" data-tool="vertex">تعديل نقاط</button>
+    <button class="tbtn" data-tool="split">تقسيم</button>
+    <button class="tbtn" data-tool="del">حذف</button>
+    <button class="tbtn" id="btnUndo">تراجع</button>
+    <button class="tbtn" id="btnCheck">فحص</button>
+    <button class="tbtn" id="btnBase">الصور</button>
+    <button class="tbtn" id="btnBridge">آرك برو</button>
+  </div>
+
+  <main id="stage">
+    <canvas id="map"></canvas>
+    <div id="hint" class="hint"></div>
+    <div id="zoomBox">
+      <button id="zin" class="zbtn">+</button>
+      <button id="zout" class="zbtn">−</button>
+      <button id="zfit" class="zbtn">⤢</button>
+    </div>
+    <div id="status" class="status">0 ماسورة</div>
+    <section id="sheet" class="sheet hidden">
+      <div class="sheet-head">
+        <span id="sheetTitle">ماسورة</span>
+        <button id="sheetClose" class="x">✕</button>
+      </div>
+      <div id="sheetBody" class="sheet-body"></div>
+    </section>
+  </main>
+
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head"><span id="modalTitle">عنوان</span><button id="modalClose" class="x">✕</button></div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+/* geo.js */
+/* geo.js — geometry, UTM<->WGS84, Shapefile read/write, GeoJSON, CSV.
+   يعمل أوفلاين بدون أي مكتبة خارجية. */
+(function (root) {
+  'use strict';
+
+  /* ---------- UTM / WGS84 ---------- */
+  var A = 6378137.0, F = 1 / 298.257223563, E2 = F * (2 - F), K0 = 0.9996;
+
+  function latlonToUTM(lat, lon, zone, south) {
+    var phi = lat * Math.PI / 180, lam = lon * Math.PI / 180;
+    var lam0 = ((zone - 1) * 6 - 180 + 3) * Math.PI / 180;
+    var ep2 = E2 / (1 - E2);
+    var N = A / Math.sqrt(1 - E2 * Math.sin(phi) * Math.sin(phi));
+    var T = Math.tan(phi) * Math.tan(phi);
+    var C = ep2 * Math.cos(phi) * Math.cos(phi);
+    var Aa = Math.cos(phi) * (lam - lam0);
+    var e4 = E2 * E2, e6 = e4 * E2;
+    var M = A * ((1 - E2 / 4 - 3 * e4 / 64 - 5 * e6 / 256) * phi
+      - (3 * E2 / 8 + 3 * e4 / 32 + 45 * e6 / 1024) * Math.sin(2 * phi)
+      + (15 * e4 / 256 + 45 * e6 / 1024) * Math.sin(4 * phi)
+      - (35 * e6 / 3072) * Math.sin(6 * phi));
+    var east = K0 * N * (Aa + (1 - T + C) * Math.pow(Aa, 3) / 6
+      + (5 - 18 * T + T * T + 72 * C - 58 * ep2) * Math.pow(Aa, 5) / 120) + 500000.0;
+    var north = K0 * (M + N * Math.tan(phi) * (Aa * Aa / 2
+      + (5 - T + 9 * C + 4 * C * C) * Math.pow(Aa, 4) / 24
+      + (61 - 58 * T + T * T + 600 * C - 330 * ep2) * Math.pow(Aa, 6) / 720));
+    if (!south) north += 10000000.0 * 0; else north += 10000000.0;
+    return { x: east, y: north };
+  }
+
+  function utmToLatlon(x, y, zone, south) {
+    var xr = x - 500000.0;
+    var yr = south ? y - 10000000.0 : y;
+    var e2 = E2, ep2 = e2 / (1 - e2);
+    var M = yr / K0;
+    var mu = M / (A * (1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 * e2 * e2 / 256));
+    var e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+    var p1 = mu + (3 * e1 / 2 - 27 * Math.pow(e1, 3) / 32) * Math.sin(2 * mu)
+      + (21 * e1 * e1 / 16 - 55 * Math.pow(e1, 4) / 32) * Math.sin(4 * mu)
+      + (151 * Math.pow(e1, 3) / 96) * Math.sin(6 * mu)
+      + (1097 * Math.pow(e1, 4) / 512) * Math.sin(8 * mu);
+    var sinp = Math.sin(p1), cosp = Math.cos(p1), tanp = Math.tan(p1);
+    var C1 = ep2 * cosp * cosp, T1 = tanp * tanp;
+    var N1 = A / Math.sqrt(1 - e2 * sinp * sinp);
+    var R1 = A * (1 - e2) / Math.pow(1 - e2 * sinp * sinp, 1.5);
+    var D = xr / (N1 * K0);
+    var lat = p1 - (N1 * tanp / R1) * (D * D / 2
+      - (5 + 3 * T1 + 10 * C1 - 4 * C1 * C1 - 9 * ep2) * Math.pow(D, 4) / 24
+      + (61 + 90 * T1 + 298 * C1 + 45 * T1 * T1 - 252 * ep2 - 3 * C1 * C1) * Math.pow(D, 6) / 720);
+    var lon = (D - (1 + 2 * T1 + C1) * Math.pow(D, 3) / 6
+      + (5 - 2 * C1 + 28 * T1 - 3 * C1 * C1 + 8 * ep2 + 24 * T1 * T1) * Math.pow(D, 5) / 120) / cosp;
+    var lam0 = ((zone - 1) * 6 - 180 + 3);
+    return { lat: lat * 180 / Math.PI, lon: lam0 + lon * 180 / Math.PI };
+  }
+
+  function zoneOf(lon) { return Math.floor((lon + 180) / 6) + 1; }
+
+  /* ---------- geometry ---------- */
+  function dist(a, b) { var dx = a[0] - b[0], dy = a[1] - b[1]; return Math.sqrt(dx * dx + dy * dy); }
+  function lineLength(pts) { var s = 0; for (var i = 1; i < pts.length; i++) s += dist(pts[i - 1], pts[i]); return s; }
+  function bboxOf(pts) {
+    var b = [Infinity, Infinity, -Infinity, -Infinity];
+    for (var i = 0; i < pts.length; i++) {
+      if (pts[i][0] < b[0]) b[0] = pts[i][0];
+      if (pts[i][1] < b[1]) b[1] = pts[i][1];
+      if (pts[i][0] > b[2]) b[2] = pts[i][0];
+      if (pts[i][1] > b[3]) b[3] = pts[i][1];
+    }
+    return b;
+  }
+  function pointSegDist(p, a, b) {
+    var vx = b[0] - a[0], vy = b[1] - a[1], wx = p[0] - a[0], wy = p[1] - a[1];
+    var L = vx * vx + vy * vy;
+    var t = L === 0 ? 0 : Math.max(0, Math.min(1, (wx * vx + wy * vy) / L));
+    var dx = a[0] + t * vx - p[0], dy = a[1] + t * vy - p[1];
+    return { d: Math.sqrt(dx * dx + dy * dy), t: t, x: a[0] + t * vx, y: a[1] + t * vy };
+  }
+  function nearestOnLine(pts, p) {
+    var best = { d: Infinity, seg: 0, t: 0, x: 0, y: 0 };
+    for (var i = 1; i < pts.length; i++) {
+      var r = pointSegDist(p, pts[i - 1], pts[i]);
+      if (r.d < best.d) best = { d: r.d, seg: i - 1, t: r.t, x: r.x, y: r.y };
+    }
+    return best;
+  }
+
+  var GEO = {
+    latlonToUTM: latlonToUTM, utmToLatlon: utmToLatlon, zoneOf: zoneOf,
+    dist: dist, lineLength: lineLength, bboxOf: bboxOf, pointSegDist: pointSegDist, nearestOnLine: nearestOnLine
+  };
+  root.GEO = GEO;
+  if (typeof module !== 'undefined' && module.exports) module.exports = GEO;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+/* sf-write.js */
+/* sf-write.js — كاتب Shapefile (shp/shx/dbf/prj/cpg) و ZIP بدون ضغط */
+(function (root) {
+  'use strict';
+  var enc = new TextEncoder();
+  function utf8(s) { return enc.encode(s); }
+
+  function Writer(cap) {
+    this.a = new Uint8Array(cap || 1024);
+    this.n = 0;
+    this.dv = new DataView(this.a.buffer);
+  }
+  Writer.prototype.need = function (k) {
+    if (this.n + k <= this.a.length) return;
+    var cap = this.a.length;
+    while (cap < this.n + k) cap *= 2;
+    var b = new Uint8Array(cap);
+    b.set(this.a.subarray(0, this.n));
+    this.a = b; this.dv = new DataView(b.buffer);
+  };
+  Writer.prototype.u8 = function (v) { this.need(1); this.a[this.n++] = v & 255; };
+  Writer.prototype.i32 = function (v) { this.need(4); this.dv.setInt32(this.n, v, true); this.n += 4; };
+  Writer.prototype.i32be = function (v) { this.need(4); this.dv.setInt32(this.n, v, false); this.n += 4; };
+  Writer.prototype.i16 = function (v) { this.need(2); this.dv.setInt16(this.n, v, true); this.n += 2; };
+  Writer.prototype.f64 = function (v) { this.need(8); this.dv.setFloat64(this.n, v, true); this.n += 8; };
+  Writer.prototype.raw = function (u8) { this.need(u8.length); this.a.set(u8, this.n); this.n += u8.length; };
+  Writer.prototype.fill = function (b, k) { this.need(k); this.a.fill(b, this.n, this.n + k); this.n += k; };
+  Writer.prototype.out = function () { return this.a.subarray(0, this.n); };
+
+  function shpHeader(type, bbox, totalWords) {
+    var w = new Writer(100);
+    w.i32be(9994);
+    for (var i = 0; i < 5; i++) w.i32be(0);
+    w.i32be(totalWords);
+    w.i32(1000); w.i32(type);
+    w.f64(bbox[0]); w.f64(bbox[1]); w.f64(bbox[2]); w.f64(bbox[3]);
+    w.f64(0); w.f64(0); w.f64(0); w.f64(0);
+    return w.out();
+  }
+
+  /* recs: [{pts:[[x,y],...], attrs:{...}}] */
+  function writeShp(recs, type) {
+    type = type || 3;
+    var body = new Writer(1024), idx = new Writer(1024);
+    var bb = [Infinity, Infinity, -Infinity, -Infinity];
+    var offsets = [];
+    for (var i = 0; i < recs.length; i++) {
+      var pts = recs[i].pts;
+      if (!pts || pts.length < 2) continue;
+      var b = [Infinity, Infinity, -Infinity, -Infinity];
+      for (var j = 0; j < pts.length; j++) {
+        var p = pts[j];
+        if (p[0] < b[0]) b[0] = p[0]; if (p[1] < b[1]) b[1] = p[1];
+        if (p[0] > b[2]) b[2] = p[0]; if (p[1] > b[3]) b[3] = p[1];
+      }
+      if (b[0] < bb[0]) bb[0] = b[0]; if (b[1] < bb[1]) bb[1] = b[1];
+      if (b[2] > bb[2]) bb[2] = b[2]; if (b[3] > bb[3]) bb[3] = b[3];
+      var contentWords = 24 + pts.length * 8;
+      offsets.push({ off: 50 + body.n / 2, len: contentWords });
+      body.i32be(i + 1);
+      body.i32be(contentWords);
+      body.i32(type);
+      body.f64(b[0]); body.f64(b[1]); body.f64(b[2]); body.f64(b[3]);
+      body.i32(1);
+      body.i32(pts.length);
+      body.i32(0);
+      for (var k = 0; k < pts.length; k++) { body.f64(pts[k][0]); body.f64(pts[k][1]); }
+    }
+    if (!isFinite(bb[0])) bb = [0, 0, 0, 0];
+    var bbody = body.out(), total = 50 + bbody.length / 2;
+    var shp = new Uint8Array(100 + bbody.length);
+    shp.set(shpHeader(3, bb, total), 0); shp.set(bbody, 100);
+    var shx = new Uint8Array(100 + offsets.length * 8);
+    shx.set(shpHeader(3, bb, 50 + offsets.length * 4), 0);
+    var dw = new DataView(shx.buffer);
+    for (var m = 0; m < offsets.length; m++) {
+      dw.setInt32(100 + m * 8, offsets[m].off, false);
+      dw.setInt32(104 + m * 8, offsets[m].len, false);
+    }
+    return { shp: shp, shx: shx };
+  }
+
+  function padNum(v, len, dec) {
+    var s;
+    if (v === null || v === undefined || v === '' || (typeof v === 'number' && !isFinite(v))) s = '';
+    else if (typeof v === 'number') s = dec ? v.toFixed(dec) : String(Math.round(v));
+    else s = String(v);
+    if (s.length > len) s = s.slice(0, len);
+    return s;
+  }
+
+  function writeDbf(fields, recs) {
+    var recLen = 1, i, f;
+    for (i = 0; i < fields.length; i++) recLen += fields[i].len;
+    var headLen = 32 + fields.length * 32 + 1;
+    var d = new Date();
+    var w = new Writer(headLen + recs.length * recLen + 1);
+    w.u8(3); w.u8(d.getFullYear() - 1900); w.u8(d.getMonth() + 1); w.u8(d.getDate());
+    w.i32(recs.length); w.i16(headLen); w.i16(recLen);
+    w.fill(0, 17); w.u8(0); w.fill(0, 2); /* LDID = 0 (unknown) — الترميز يحدده ملف .cpg */
+    for (i = 0; i < fields.length; i++) {
+      f = fields[i];
+      var nm = utf8(f.name).subarray(0, 10);
+      var nb = new Uint8Array(11); nb.set(nm); w.raw(nb);
+      w.u8(f.type.charCodeAt(0)); w.fill(0, 4); w.u8(f.len); w.u8(f.dec || 0); w.fill(0, 14);
+    }
+    w.u8(0x0d);
+    for (i = 0; i < recs.length; i++) {
+      var at = recs[i].attrs || {};
+      w.u8(0x20);
+      for (var j = 0; j < fields.length; j++) {
+        f = fields[j];
+        var val = at[f.name];
+        if (f.type === 'C') {
+          var bytes = utf8(val === null || val === undefined ? '' : String(val));
+          var room = f.len;
+          if (bytes.length > room) { /* قطع عند حد حرف سليم */
+            var cut = room;
+            while (cut > 0 && (bytes[cut] & 0xc0) === 0x80) cut--;
+            bytes = bytes.subarray(0, cut);
+          }
+          w.raw(bytes); w.fill(0x20, room - bytes.length);
+        } else {
+          var s = padNum(val, f.len, f.dec);
+          w.fill(0x20, f.len - s.length); w.raw(utf8(s));
+        }
+      }
+    }
+    w.u8(0x1a);
+    return w.out();
+  }
+
+  var PRJ = {
+    utm36n: 'PROJCS["WGS_1984_UTM_Zone_36N",GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]],PROJECTION["Transverse_Mercator"],PARAMETER["False_Easting",500000.0],PARAMETER["False_Northing",0.0],PARAMETER["Central_Meridian",33.0],PARAMETER["Scale_Factor",0.9996],PARAMETER["Latitude_Of_Origin",0.0],UNIT["Meter",1.0]]',
+    wgs84: 'GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]]'
+  };
+  function prjFor(crs) {
+    if (!crs || crs.type === 'utm') {
+      var z = (crs && crs.zone) || 36, south = !!(crs && crs.south);
+      if (z === 36 && !south) return PRJ.utm36n;
+      return 'PROJCS["WGS_1984_UTM_Zone_' + z + (south ? 'S' : 'N') + '",GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]],PROJECTION["Transverse_Mercator"],PARAMETER["False_Easting",500000.0],PARAMETER["False_Northing",' + (south ? '10000000.0' : '0.0') + '],PARAMETER["Central_Meridian",' + ((z - 1) * 6 - 180 + 3) + '.0],PARAMETER["Scale_Factor",0.9996],PARAMETER["Latitude_Of_Origin",0.0],UNIT["Meter",1.0]]';
+    }
+    return PRJ.wgs84;
+  }
+
+  /* ---------- ZIP (store) ---------- */
+  var CRC_TABLE = (function () {
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32(u8) {
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 255] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function zip(files) { /* [{name, data:Uint8Array}] */
+    var parts = [], central = [], offset = 0, now = new Date();
+    var time = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() / 2)) & 0xffff;
+    var date = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xffff;
+    for (var i = 0; i < files.length; i++) {
+      var nameB = utf8(files[i].name), data = files[i].data, crc = crc32(data);
+      var lh = new Writer(30 + nameB.length);
+      lh.i32(0x04034b50); lh.i16(20); lh.i16(0x0800); lh.i16(0); lh.i16(time); lh.i16(date);
+      lh.i32(crc); lh.i32(data.length); lh.i32(data.length); lh.i16(nameB.length); lh.i16(0);
+      lh.raw(nameB);
+      parts.push(lh.out()); parts.push(data);
+      var cd = new Writer(46 + nameB.length);
+      cd.i32(0x02014b50); cd.i16(20); cd.i16(20); cd.i16(0x0800); cd.i16(0); cd.i16(time); cd.i16(date);
+      cd.i32(crc); cd.i32(data.length); cd.i32(data.length); cd.i16(nameB.length);
+      cd.i16(0); cd.i16(0); cd.i16(0); cd.i16(0); cd.i32(0); cd.i32(offset); cd.raw(nameB);
+      central.push(cd.out());
+      offset += lh.n + data.length;
+    }
+    var cdSize = 0; for (var c = 0; c < central.length; c++) cdSize += central[c].length;
+    var end = new Writer(22);
+    end.i32(0x06054b50); end.i16(0); end.i16(0); end.i16(files.length); end.i16(files.length);
+    end.i32(cdSize); end.i32(offset); end.i16(0);
+    var all = parts.concat(central); all.push(end.out());
+    var total = 0; for (var q = 0; q < all.length; q++) total += all[q].length;
+    var out = new Uint8Array(total), p = 0;
+    for (var r = 0; r < all.length; r++) { out.set(all[r], p); p += all[r].length; }
+    return out;
+  }
+
+  var SFW = { writeShp: writeShp, writeDbf: writeDbf, prjFor: prjFor, zip: zip, crc32: crc32, PRJ: PRJ };
+  root.SFW = SFW;
+  if (typeof module !== 'undefined' && module.exports) module.exports = SFW;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+/* sf-read.js */
+/* sf-read.js — قارئ Shapefile (shp/dbf/prj) و ZIP، وقراءة GeoJSON و CSV */
+(function (root) {
+  'use strict';
+  var dec = new TextDecoder('utf-8');
+
+  function parsePrj(txt) {
+    if (!txt) return null;
+    var t = txt;
+    if (/PROJCS/i.test(t)) {
+      var m = /UTM[ _]?Zone[ _]?(\d{1,2})\s*([NS])?/i.exec(t) || /Zone_(\d{1,2})([NS])/i.exec(t);
+      if (m) return { type: 'utm', zone: parseInt(m[1], 10), south: (m[2] || 'N').toUpperCase() === 'S' };
+      var cm = /Central_Meridian",\s*(-?[\d.]+)/i.exec(t);
+      if (cm) {
+        var lon0 = parseFloat(cm[1]);
+        return { type: 'utm', zone: Math.round((lon0 + 183) / 6), south: /False_Northing",\s*10000000/i.test(t) };
+      }
+      return { type: 'utm', zone: 36, south: false };
+    }
+    return { type: 'geo' };
+  }
+
+  function readDbf(buf) {
+    var dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+    var nRec = dv.getInt32(4, true), headLen = dv.getInt16(8, true), recLen = dv.getInt16(10, true);
+    var fields = [], p = 32;
+    while (p < headLen - 1 && buf[p] !== 0x0d) {
+      var name = '';
+      for (var i = 0; i < 11; i++) { var c = buf[p + i]; if (c === 0) break; name += String.fromCharCode(c); }
+      fields.push({ name: name.trim(), type: String.fromCharCode(buf[p + 11]), len: buf[p + 16], dec: buf[p + 17] });
+      p += 32;
+    }
+    var recs = [];
+    var off = headLen;
+    for (var r = 0; r < nRec; r++) {
+      if (off + recLen > buf.length) break;
+      if (buf[off] === 0x2a) { off += recLen; continue; }
+      var o = off + 1, obj = {};
+      for (var f = 0; f < fields.length; f++) {
+        var fd = fields[f];
+        var raw = dec.decode(buf.subarray(o, o + fd.len)).replace(/\u0000/g, '');
+        var val;
+        if (fd.type === 'N' || fd.type === 'F') {
+          var s = raw.trim();
+          val = s === '' || s === '*' ? null : parseFloat(s);
+          if (val !== null && !isFinite(val)) val = null;
+        } else val = raw.replace(/\s+$/, '').trim();
+        obj[fd.name] = val;
+        o += fd.len;
+      }
+      recs.push(obj);
+      off += recLen;
+    }
+    return { fields: fields, records: recs };
+  }
+
+  function readShp(buf, dbfRecs) {
+    var dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+    var fileCode = dv.getInt32(0, false);
+    if (fileCode !== 9994) throw new Error('الملف مش Shapefile صحيح');
+    var shapeType = dv.getInt32(32, true);
+    var out = [], p = 100, recNo = 0;
+    while (p + 8 <= buf.length) {
+      var num = dv.getInt32(p, false), clen = dv.getInt32(p + 4, false) * 2;
+      var cs = p + 8, ce = cs + clen;
+      if (clen <= 0 || ce > buf.length + 1) break;
+      var st = dv.getInt32(cs, true);
+      var pts = [], parts = [0];
+      if (st === 3 || st === 13 || st === 23 || st === 5 || st === 15 || st === 25) {
+        var nParts = dv.getInt32(cs + 36, true), nPts = dv.getInt32(cs + 40, true);
+        var base = cs + 44;
+        parts = [];
+        for (var i = 0; i < nParts; i++) parts.push(dv.getInt32(base + i * 4, true));
+        var pb = base + nParts * 4;
+        for (var j = 0; j < nPts; j++) pts.push([dv.getFloat64(pb + j * 16, true), dv.getFloat64(pb + j * 16 + 8, true)]);
+        for (var k = 0; k < parts.length; k++) {
+          var s0 = parts[k], s1 = (k + 1 < parts.length) ? parts[k + 1] : pts.length;
+          var seg = pts.slice(s0, s1);
+          if (seg.length >= 2) {
+            out.push({ pts: seg, attrs: (dbfRecs && dbfRecs[recNo]) ? Object.assign({}, dbfRecs[recNo]) : {} });
+          }
+        }
+      }
+      recNo++;
+      p = ce;
+    }
+    return { shapeType: shapeType, records: out };
+  }
+
+  function readShapefileSet(files) {
+    /* files: {shp:Uint8Array, dbf?:Uint8Array, prj?:Uint8Array|cstring} */
+    if (!files.shp) throw new Error('مفيش ملف .shp');
+    var dbf = files.dbf ? readDbf(files.dbf) : { fields: [], records: [] };
+    var shp = readShp(files.shp, dbf.records);
+    var prjTxt = files.prj ? (typeof files.prj === 'string' ? files.prj : dec.decode(files.prj)) : '';
+    return { crs: parsePrj(prjTxt) || { type: 'utm', zone: 36, south: false }, records: shp.records, dbfFields: dbf.fields, shapeType: shp.shapeType, prj: prjTxt };
+  }
+
+  /* ---------- ZIP read ---------- */
+  async function inflateRaw(u8) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('جهازك مش بيدعم فك الضغط هنا؛ فك الزيب وارفع الملفات لوحدها');
+    var ds = new DecompressionStream('deflate-raw');
+    var stream = new Blob([u8]).stream().pipeThrough(ds);
+    var ab = await new Response(stream).arrayBuffer();
+    return new Uint8Array(ab);
+  }
+  async function readZip(buf) {
+    var dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+    var eocd = -1;
+    for (var i = buf.length - 22; i >= 0 && i > buf.length - 66000; i--) {
+      if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error('الزيب مش مقروء');
+    var n = dv.getUint16(eocd + 10, true), cdOff = dv.getUint32(eocd + 16, true);
+    var p = cdOff, out = {};
+    for (var k = 0; k < n; k++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      var method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+      var nlen = dv.getUint16(p + 28, true), elen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+      var lo = dv.getUint32(p + 42, true);
+      var name = dec.decode(buf.subarray(p + 46, p + 46 + nlen));
+      var lnlen = dv.getUint16(lo + 26, true), lelen = dv.getUint16(lo + 28, true);
+      var dstart = lo + 30 + lnlen + lelen;
+      var data = buf.subarray(dstart, dstart + csize);
+      if (method === 0) out[name] = data;
+      else if (method === 8) out[name] = await inflateRaw(data);
+      p += 46 + nlen + elen + clen;
+    }
+    return out;
+  }
+
+  /* ---------- GeoJSON ---------- */
+  function readGeoJSON(txt) {
+    var j = typeof txt === 'string' ? JSON.parse(txt) : txt;
+    var feats = j.type === 'FeatureCollection' ? j.features : (j.type === 'Feature' ? [j] : []);
+    var recs = [];
+    for (var i = 0; i < feats.length; i++) {
+      var f = feats[i] || {}, g = f.geometry;
+      if (!g) continue;
+      var lines = [];
+      if (g.type === 'LineString') lines.push(g.coordinates);
+      else if (g.type === 'MultiLineString') lines = g.coordinates;
+      for (var L = 0; L < lines.length; L++) {
+        var pts = [];
+        for (var c = 0; c < lines[L].length; c++) pts.push([lines[L][c][0], lines[L][c][1]]);
+        if (pts.length >= 2) recs.push({ pts: pts, attrs: Object.assign({}, f.properties || {}) });
+      }
+    }
+    return { crs: { type: 'geo' }, records: recs };
+  }
+
+  var SFR = { parsePrj: parsePrj, readDbf: readDbf, readShp: readShp, readShapefileSet: readShapefileSet, readZip: readZip, readGeoJSON: readGeoJSON };
+  root.SFR = SFR;
+  if (typeof module !== 'undefined' && module.exports) module.exports = SFR;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+/* app.js */
+/* app.js — محرر المواسير: تعديل خطوط الصرف ثم تصديرها لـ ArcGIS Pro */
+(function () {
+  'use strict';
+  var G = window.GEO, SFW = window.SFW, SFR = window.SFR;
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'pipes-editor-v1';
+
+  /* ---------- الحقول الأساسية ---------- */
+  var CANON = [
+    { name: 'ORIG_OID', type: 'N', len: 10, dec: 0, label: 'معرّف آرك برو (OBJECTID)' },
+    { name: 'PIPE_ID', type: 'C', len: 24, dec: 0, label: 'رقم الماسورة' },
+    { name: 'DIAM', type: 'N', len: 8, dec: 1, label: 'القطر (مم)' },
+    { name: 'MAT', type: 'C', len: 24, dec: 0, label: 'المادة' },
+    { name: 'MH_FROM', type: 'C', len: 24, dec: 0, label: 'من مطبق' },
+    { name: 'MH_TO', type: 'C', len: 24, dec: 0, label: 'إلى مطبق' },
+    { name: 'COV_A', type: 'N', len: 10, dec: 3, label: 'منسوب الغطاء (من)' },
+    { name: 'COV_B', type: 'N', len: 10, dec: 3, label: 'منسوب الغطاء (إلى)' },
+    { name: 'INV_A', type: 'N', len: 10, dec: 3, label: 'منسوب الباطن (من)' },
+    { name: 'INV_B', type: 'N', len: 10, dec: 3, label: 'منسوب الباطن (إلى)' },
+    { name: 'SLOPE', type: 'N', len: 10, dec: 5, label: 'الميل (م/م)' },
+    { name: 'LEN_M', type: 'N', len: 12, dec: 2, label: 'الطول (م)' },
+    { name: 'KIND', type: 'C', len: 20, dec: 0, label: 'النوع' },
+    { name: 'SRC', type: 'C', len: 20, dec: 0, label: 'المصدر' },
+    { name: 'NOTE', type: 'C', len: 120, dec: 0, label: 'ملاحظات' }
+  ];
+  var ALIAS = {
+    ORIG_OID: ['ORIG_OID', 'OBJECTID', 'OBJECT_ID', 'OID', 'FID', 'ORIG_FID', 'OBJECTID_1'],
+    PIPE_ID: ['PIPE_ID', 'NAME', 'PIPENAME', 'PIPE_NO', 'CODE', 'ID_PIPE', 'LABEL', 'رقم', 'الرقم'],
+    DIAM: ['DIAM', 'DIA', 'DIAMETER', 'DIAM_MM', 'DIA_MM', 'QUOTR', 'QUTR', 'SIZE', 'القطر', 'قطر'],
+    MAT: ['MAT', 'MATERIAL', 'MATERIAL_1', 'TYPE_MAT', 'PIPEMAT', 'المادة', 'الخامة'],
+    MH_FROM: ['MH_FROM', 'FROM_MH', 'UP_MH', 'MH_UP', 'FROM', 'START', 'START_MH', 'FROMNODE', 'من'],
+    MH_TO: ['MH_TO', 'TO_MH', 'DOWN_MH', 'MH_DOWN', 'TO', 'END', 'END_MH', 'TONODE', 'الى', 'إلى'],
+    COV_A: ['COV_A', 'COVER_A', 'COV_FROM', 'GL_A', 'G_A', 'COVERUP'],
+    COV_B: ['COV_B', 'COVER_B', 'COV_TO', 'GL_B', 'G_B', 'COVERDN'],
+    INV_A: ['INV_A', 'INVERT_A', 'INV_FROM', 'B_A', 'INVUP'],
+    INV_B: ['INV_B', 'INVERT_B', 'INV_TO', 'B_B', 'INVDN'],
+    LEN_M: ['LEN_M', 'LENGTH', 'LEN', 'LENGHT', 'LONG_M', 'الطول'],
+    KIND: ['KIND', 'STATUS', 'STATE', 'النوع', 'الحالة'],
+    SRC: ['SRC', 'SOURCE', 'المصدر']
+  };
+
+  var ST = { name: 'مشروع جديد', crs: { type: 'utm', zone: 36, south: false }, schema: [], pipes: [], nextId: 1,
+    view: { cx: 0, cy: 0, k: 0.5 }, tool: 'select', base: true };
+
+  function uid() { return ST.nextId++; }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function fmt(v, d) {
+    if (v === null || v === undefined || v === '') return '—';
+    if (typeof v !== 'number') return v;
+    return (Math.round(v * Math.pow(10, d === undefined ? 2 : d)) / Math.pow(10, d)).toFixed(d === undefined ? 2 : d);
+  }
+  function toast(msg, err) {
+    var t = $('toast');
+    t.textContent = msg; t.className = 'toast' + (err ? ' err' : '');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.className = 'toast hidden'; }, err ? 5200 : 3000);
+  }
+
+  function ensureSchema() {
+    var have = {};
+    ST.schema.forEach(function (f) { have[f.name.toUpperCase()] = true; });
+    CANON.forEach(function (f) { if (!have[f.name]) ST.schema.push(clone(f)); });
+  }
+  function schemaField(name) {
+    for (var i = 0; i < ST.schema.length; i++) if (ST.schema[i].name === name) return ST.schema[i];
+    return null;
+  }
+
+  /* ---------- الطول بالمتر ---------- */
+  function isGeo() { return ST.crs && ST.crs.type === 'geo'; }
+  function meters(pts) {
+    if (isGeo()) {
+      var s = 0;
+      for (var i = 1; i < pts.length; i++) {
+        var a = pts[i - 1], b = pts[i];
+        var R = 6371008.8;
+        var dLat = (b[1] - a[1]) * Math.PI / 180, dLon = (b[0] - a[0]) * Math.PI / 180;
+        var la = (a[1] + b[1]) / 2 * Math.PI / 180;
+        var x = dLon * Math.cos(la), y = dLat;
+        s += Math.sqrt(x * x + y * y) * R;
+      }
+      return s;
+    }
+    return G.lineLength(pts);
+  }
+  function toLonLat(p) {
+    if (!isGeo()) return G.utmToLatlon(p[0], p[1], ST.crs.zone || 36, !!ST.crs.south);
+    return { lat: p[1], lon: p[0] };
+  }
+  function fromLonLat(lat, lon) {
+    if (isGeo()) return [lon, lat];
+    var u = G.latlonToUTM(lat, lon, ST.crs.zone || 36, !!ST.crs.south);
+    return [u.x, u.y];
+  }
+
+  /* ---------- حفظ/تحميل ---------- */
+  function save() {
+    try {
+      var data = { name: ST.name, crs: ST.crs, schema: ST.schema, pipes: ST.pipes, nextId: ST.nextId, view: ST.view, ts: Date.now() };
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch (e) { /* مساحة ممتلئة */ }
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return false;
+      var d = JSON.parse(raw);
+      ST.name = d.name || ST.name; ST.crs = d.crs || ST.crs; ST.schema = d.schema || [];
+      ST.pipes = d.pipes || []; ST.nextId = d.nextId || (ST.pipes.length + 1);
+      if (d.view) ST.view = d.view;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- تراجع ---------- */
+  var UNDO = [], REDO = [];
+  function snap() {
+    UNDO.push(JSON.stringify({ pipes: ST.pipes, schema: ST.schema, nextId: ST.nextId }));
+    if (UNDO.length > 40) UNDO.shift();
+    REDO.length = 0;
+  }
+  function undo() {
+    if (!UNDO.length) { toast('مفيش خطوة ترجع لها'); return; }
+    REDO.push(JSON.stringify({ pipes: ST.pipes, schema: ST.schema, nextId: ST.nextId }));
+    var s = JSON.parse(UNDO.pop());
+    ST.pipes = s.pipes; ST.schema = s.schema; ST.nextId = s.nextId;
+    UI.selected = null; save(); draw(); UI.panel();
+    toast('رجعت خطوة لورا');
+  }
+  function redo() {
+    if (!REDO.length) return;
+    UNDO.push(JSON.stringify({ pipes: ST.pipes, schema: ST.schema, nextId: ST.nextId }));
+    var s = JSON.parse(REDO.pop());
+    ST.pipes = s.pipes; ST.schema = s.schema; ST.nextId = s.nextId;
+    UI.selected = null; save(); draw(); UI.panel();
+  }
+
+  window.APP = { ST: ST, save: save, load: load, snap: snap, toast: toast, fmt: fmt, meters: meters, uid: uid,
+    ensureSchema: ensureSchema, schemaField: schemaField, toLonLat: toLonLat, fromLonLat: fromLonLat, isGeo: isGeo,
+    undo: undo, redo: redo, clone: clone, CANON: CANON, ALIAS: ALIAS, KEY: KEY, $: $ };
+})();
+
+</script>
+<script>
+/* map.js */
+/* map.js — العرض والتكبير والرسم على الكانفس */
+(function () {
+  'use strict';
+  var A = window.APP, G = window.GEO;
+  var cv = document.getElementById('map'), ctx = cv.getContext('2d');
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var DRAW = { pts: [] };
+  var UI = { selected: null, vert: -1 };
+  var tileImg = {};
+
+  function resize() {
+    var r = cv.getBoundingClientRect();
+    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    draw();
+  }
+  function view() { return A.ST.view; }
+  function latDeg() {
+    var v = view();
+    if (A.isGeo()) return v.cy;
+    var ll = G.utmToLatlon(v.cx, v.cy, (A.ST.crs && A.ST.crs.zone) || 36, !!(A.ST.crs && A.ST.crs.south));
+    return ll.lat;
+  }
+  function pxPerDegLon() { return view().k * 111320 * Math.cos(latDeg() * Math.PI / 180); }
+  function pxPerDegLat() { var v = view(); return v.k * 110540; }
+  function kx() { return A.isGeo() ? pxPerDegLon() : view().k; }
+  function ky() { return A.isGeo() ? pxPerDegLat() : view().k; }
+  function toScreen(p) { var v = view(); return [W / 2 + (p[0] - v.cx) * kx(), H / 2 - (p[1] - v.cy) * ky()]; }
+  function toWorld(sx, sy) { var v = view(); return [v.cx + (sx - W / 2) / kx(), v.cy - (sy - H / 2) / ky()]; }
+
+  function fit() {
+    var b = null;
+    A.ST.pipes.forEach(function (p) { p.pts.forEach(function (q) {
+      if (!b) b = [q[0], q[1], q[0], q[1]];
+      else { b[0] = Math.min(b[0], q[0]); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[0]); b[3] = Math.max(b[3], q[1]); }
+    }); });
+    if (!b) return;
+    var v = view();
+    v.cx = (b[0] + b[2]) / 2; v.cy = (b[1] + b[3]) / 2;
+    var wM = Math.max(1e-9, b[2] - b[0]), hM = Math.max(1e-9, b[3] - b[1]);
+    var kk = Math.min((W - 80) / (wM * kx() / v.k), (H - 80) / (hM * ky() / v.k));
+    v.k = Math.max(0.002, Math.min(300, kk || 0.5));
+    draw();
+  }
+
+  function tileFor(z, x, y) {
+    var key = z + '/' + x + '/' + y;
+    if (!tileImg[key]) {
+      var im = new Image();
+      im.onload = function () { draw(); };
+      im.onerror = function () { tileImg[key] = 'err'; };
+      var tpl = window.TILE_URL_TEMPLATE || 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+      im.src = tpl.replace('{z}', z).replace('{y}', y).replace('{x}', x);
+      tileImg[key] = im;
+    }
+    return tileImg[key];
+  }
+  function drawBasemap() {
+    if (!A.ST.base) return;
+    var ll = A.toLonLat(toWorld(0, 0));
+    var z = Math.round(Math.log2(156543.03392 * Math.cos(ll.lat * Math.PI / 180) / (1 / view().k)));
+    z = Math.max(3, Math.min(18, z));
+    var n = Math.pow(2, z);
+    function world(lon, la) {
+      var s = Math.sin(la * Math.PI / 180);
+      return [(lon + 180) / 360 * n * 256, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n * 256];
+    }
+    var tl = A.toLonLat(toWorld(0, 0)), br = A.toLonLat(toWorld(W, H));
+    var p1 = world(tl.lon, tl.lat), p2 = world(br.lon, br.lat);
+    var x0 = Math.floor(p1[0] / 256), x1 = Math.floor(p2[0] / 256);
+    var y0 = Math.floor(p1[1] / 256), y1 = Math.floor(p2[1] / 256);
+    if ((x1 - x0 + 1) * (y1 - y0 + 1) > 80) return;
+    var spw = pxPerDegLon() * 360 / (n * 256);
+    MAP.lastBase = { z: z, spw: spw, tilePx: 256 * spw, x0: x0, x1: x1, y0: y0, y1: y1, count: (x1 - x0 + 1) * (y1 - y0 + 1), lat: ll.lat, k: view().k };
+    for (var tx = x0; tx <= x1; tx++) {
+      for (var ty = y0; ty <= y1; ty++) {
+        if (tx < 0 || ty < 0 || tx >= n || ty >= n) continue;
+        var im = tileFor(z, tx, ty);
+        if (!im || im === 'err' || !im.complete || !im.width) continue;
+        var wx = tx * 256 - p1[0], wy = ty * 256 - p1[1];
+        ctx.globalAlpha = 0.95;
+        ctx.drawImage(im, wx * spw, wy * spw, 256 * spw + 1, 256 * spw + 1);
+        ctx.globalAlpha = 1;
+      }
+    }
+  }
+
+  function pipeWidth(p) {
+    var d = p.attrs.DIAM;
+    var base = 5;
+    if (typeof d === 'number' && d > 0) base = Math.max(4, Math.min(16, 4 + d / 90));
+    return base;
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#08101a'; ctx.fillRect(0, 0, W, H);
+    drawBasemap();
+    {
+      ctx.strokeStyle = A.ST.base ? 'rgba(70,110,160,.14)' : 'rgba(70,110,160,.28)'; ctx.lineWidth = 1;
+      var st = 50, w0 = toWorld(0, H), w1 = toWorld(W, 0);
+      for (var gx = Math.ceil(w0[0] / st) * st; gx <= w1[0]; gx += st) {
+        var s = toScreen([gx, 0]); ctx.beginPath(); ctx.moveTo(s[0], 0); ctx.lineTo(s[0], H); ctx.stroke();
+      }
+      for (var gy = Math.ceil(w0[1] / st) * st; gy <= w1[1]; gy += st) {
+        var s2 = toScreen([0, gy]); ctx.beginPath(); ctx.moveTo(0, s2[1]); ctx.lineTo(W, s2[1]); ctx.stroke();
+      }
+    }
+    A.ST.pipes.forEach(function (p) {
+      var sel = (UI.selected === p.id);
+      var pts = p.pts.map(toScreen);
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.strokeStyle = sel ? '#ffd166' : 'rgba(20,90,200,.95)';
+      ctx.lineWidth = pipeWidth(p) + (sel ? 4 : 0);
+      ctx.beginPath();
+      pts.forEach(function (s, j) { j ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); });
+      ctx.stroke();
+      ctx.strokeStyle = sel ? '#fff' : '#39d0ff';
+      ctx.lineWidth = Math.max(1.5, pipeWidth(p) / 3);
+      ctx.stroke();
+      if (pts.length > 1) {
+        var a = pts[pts.length - 2], b = pts[pts.length - 1];
+        var ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+        var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+        ctx.fillStyle = sel ? '#fff' : '#9fe8ff';
+        ctx.beginPath();
+        ctx.moveTo(mx + Math.cos(ang) * 9, my + Math.sin(ang) * 9);
+        ctx.lineTo(mx + Math.cos(ang + 2.5) * 7, my + Math.sin(ang + 2.5) * 7);
+        ctx.lineTo(mx + Math.cos(ang - 2.5) * 7, my + Math.sin(ang - 2.5) * 7);
+        ctx.closePath(); ctx.fill();
+      }
+      [pts[0], pts[pts.length - 1]].forEach(function (s) {
+        ctx.beginPath(); ctx.arc(s[0], s[1], 4, 0, 7); ctx.fillStyle = sel ? '#ffd166' : '#eaf6ff'; ctx.fill();
+      });
+      if (sel && A.ST.tool === 'vertex') {
+        pts.forEach(function (s, j) {
+          ctx.beginPath(); ctx.arc(s[0], s[1], j === UI.vert ? 9 : 7, 0, 7);
+          ctx.fillStyle = j === UI.vert ? '#2bd47d' : '#ffffff'; ctx.fill();
+          ctx.lineWidth = 2; ctx.strokeStyle = '#123'; ctx.stroke();
+        });
+      }
+      if (view().k > 0.06 && pts.length) {
+        var mid = pts[Math.floor(pts.length / 2)];
+        var lbl = p.attrs.PIPE_ID || ('#' + p.id);
+        ctx.font = '700 12px Tahoma'; ctx.fillStyle = 'rgba(0,0,0,.75)';
+        ctx.fillText(lbl, mid[0] + 8, mid[1] - 6);
+        ctx.fillStyle = '#dff1ff'; ctx.fillText(lbl, mid[0] + 7, mid[1] - 7);
+      }
+    });
+    if (DRAW.pts.length) {
+      var dp = DRAW.pts.map(toScreen);
+      ctx.setLineDash([8, 6]); ctx.strokeStyle = '#ffc247'; ctx.lineWidth = 4;
+      ctx.beginPath(); dp.forEach(function (s, j) { j ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); });
+      ctx.stroke(); ctx.setLineDash([]);
+      dp.forEach(function (s) { ctx.beginPath(); ctx.arc(s[0], s[1], 5, 0, 7); ctx.fillStyle = '#ffc247'; ctx.fill(); });
+    }
+  }
+
+  window.MAP = { resize: resize, draw: draw, fit: fit, toScreen: toScreen, toWorld: toWorld, UI: UI, DRAW: DRAW,
+    zoomAt: function (f, sx, sy) {
+      var v = view(), before = toWorld(sx, sy);
+      v.k = Math.max(0.002, Math.min(300, v.k * f));
+      var after = toWorld(sx, sy);
+      v.cx += before[0] - after[0]; v.cy += before[1] - after[1];
+      draw();
+    } };
+})();
+
+</script>
+<script>
+/* input.js */
+/* input.js — اللمس والماوس: تحديد، رسم، سحب نقاط، تقسيم، حذف */
+(function () {
+  'use strict';
+  var A = window.APP, G = window.GEO, M = window.MAP;
+  var cv = document.getElementById('map');
+  var pts = new Map(), drag = null, panning = null, pinch = null;
+
+  function world(ev) {
+    var r = cv.getBoundingClientRect();
+    return M.toWorld(ev.clientX - r.left, ev.clientY - r.top);
+  }
+  function tol(px) { return px / Math.max(1e-6, A.ST.view.k); }
+
+  function hitPipe(w, tolpx) {
+    var best = null, t = tol(tolpx || 16);
+    A.ST.pipes.forEach(function (p) {
+      var r = G.nearestOnLine(p.pts, w);
+      if (r.d <= t && (!best || r.d < best.d)) best = { pipe: p, d: r.d, seg: r.seg, t: r.t, x: r.x, y: r.y };
+    });
+    return best;
+  }
+  function hitVertex(p, w, tolpx) {
+    if (!p) return -1;
+    var t = tol(tolpx || 18), bi = -1, bd = Infinity;
+    p.pts.forEach(function (q, i) {
+      var d = G.dist(q, w);
+      if (d <= t && d < bd) { bd = d; bi = i; }
+    });
+    return bi;
+  }
+  function snapPoint(w, tolpx, skipPipe) {
+    var t = tol(tolpx || 18), best = null;
+    A.ST.pipes.forEach(function (p) {
+      if (skipPipe && p.id === skipPipe) return;
+      p.pts.forEach(function (q) {
+        var d = G.dist(q, w);
+        if (d <= t && (!best || d < best.d)) best = { d: d, p: q };
+      });
+    });
+    return best ? [best.p[0], best.p[1]] : w;
+  }
+  function selected() {
+    for (var i = 0; i < A.ST.pipes.length; i++) if (A.ST.pipes[i].id === M.UI.selected) return A.ST.pipes[i];
+    return null;
+  }
+
+  function onDown(ev) {
+    if (cv.setPointerCapture) { try { cv.setPointerCapture(ev.pointerId); } catch (e) {} }
+    pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (pts.size === 2) {
+      var two = Array.from(pts.values());
+      pinch = { d0: Math.hypot(two[0].x - two[1].x, two[0].y - two[1].y), k0: A.ST.view.k };
+      panning = null; drag = null;
+      return;
+    }
+    var w = world(ev), tool = A.ST.tool;
+
+    if (tool === 'draw') {
+      M.DRAW.pts.push(snapPoint(w, 20, 0));
+      A.UI.drawingHint(); M.draw();
+      return;
+    }
+    if (tool === 'split' || tool === 'del') {
+      var h0 = hitPipe(w, 18);
+      if (!h0) { A.toast('دوس على الماسورة نفسها'); return; }
+      if (tool === 'del') A.UI.deletePipe(h0.pipe);
+      else A.UI.splitPipe(h0.pipe, h0.seg, h0.x, h0.y);
+      return;
+    }
+    if (tool === 'vertex') {
+      var sp0 = selected();
+      var vi = hitVertex(sp0, w, 22);
+      if (vi >= 0) {
+        A.snap(); drag = { pipe: sp0, vi: vi }; M.UI.vert = vi; M.draw(); return;
+      }
+      var h = hitPipe(w, 16);
+      if (h) { M.UI.selected = h.pipe.id; M.UI.vert = -1; A.UI.panel(); M.draw(); return; }
+      panning = { x: ev.clientX, y: ev.clientY, cx: A.ST.view.cx, cy: A.ST.view.cy };
+      return;
+    }
+    var h2 = hitPipe(w, 16);
+    if (h2) { M.UI.selected = h2.pipe.id; M.UI.vert = -1; A.UI.panel(); M.draw(); return; }
+    M.UI.selected = null; A.UI.panel(); M.draw();
+    panning = { x: ev.clientX, y: ev.clientY, cx: A.ST.view.cx, cy: A.ST.view.cy };
+  }
+
+  function onMove(ev) {
+    if (pinch && pts.size === 2) {
+      pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      var two = Array.from(pts.values());
+      var d = Math.hypot(two[0].x - two[1].x, two[0].y - two[1].y);
+      if (d > 10) { A.ST.view.k = Math.max(0.002, Math.min(300, pinch.k0 * d / pinch.d0)); M.draw(); }
+      return;
+    }
+    if (drag) {
+      drag.pipe.pts[drag.vi] = snapPoint(world(ev), 16, drag.pipe.id);
+      A.UI.liveLen(drag.pipe); M.draw(); return;
+    }
+    if (panning) {
+      var v = A.ST.view;
+      var dx = ev.clientX - panning.x, dy = ev.clientY - panning.y;
+      var kx = A.isGeo() ? v.k * 111320 * Math.cos(v.cy * Math.PI / 180) : v.k;
+      var ky = A.isGeo() ? v.k * 110540 : v.k;
+      v.cx = panning.cx - dx / kx; v.cy = panning.cy + dy / ky;
+      M.draw();
+    }
+  }
+
+  function onUp(ev) {
+    pts.delete(ev.pointerId);
+    if (pts.size < 2) pinch = null;
+    if (drag) { drag = null; A.save(); A.UI.panel(); }
+    if (panning) { panning = null; A.save(); }
+  }
+
+  cv.addEventListener('pointerdown', onDown);
+  cv.addEventListener('pointermove', onMove);
+  cv.addEventListener('pointerup', onUp);
+  cv.addEventListener('pointercancel', onUp);
+  cv.addEventListener('dblclick', function () { if (A.ST.tool === 'draw' && M.DRAW.pts.length >= 2) A.UI.finishDraw(); });
+  cv.addEventListener('wheel', function (ev) {
+    ev.preventDefault();
+    var r = cv.getBoundingClientRect();
+    M.zoomAt(ev.deltaY < 0 ? 1.18 : 1 / 1.18, ev.clientX - r.left, ev.clientY - r.top);
+  }, { passive: false });
+
+  window.addEventListener('keydown', function (ev) {
+    var t = ev.target && ev.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    if (ev.key === 'Escape') { M.DRAW.pts = []; M.UI.selected = null; A.UI.panel(); M.draw(); }
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') { ev.preventDefault(); A.undo(); M.draw(); }
+    if (ev.key === 'Enter' && A.ST.tool === 'draw') A.UI.finishDraw();
+  });
+
+  window.INPUT = { selected: selected, hitPipe: hitPipe, snapPoint: snapPoint };
+})();
+
+</script>
+<script>
+/* ui.js */
+/* ui.js — لوحة الخصائص والأدوات والحالة */
+(function () {
+  'use strict';
+  var A = window.APP, G = window.GEO, M = window.MAP;
+  var $ = A.$;
+  var UI = {};
+
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  UI.esc = esc;
+
+  UI.refresh = function () {
+    var n = A.ST.pipes.length, tot = 0;
+    A.ST.pipes.forEach(function (p) { tot += A.meters(p.pts); });
+    $('status').textContent = n + ' ماسورة — ' + A.fmt(tot / 1000, 2) + ' كم';
+    $('projLine').textContent = A.ST.name + ' — ' + (A.isGeo() ? 'WGS84 (درجات)' : 'UTM ' + (A.ST.crs.zone || 36) + (A.ST.crs.south ? 'S' : 'N') + ' (متر)');
+    document.querySelectorAll('.tbtn[data-tool]').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-tool') === A.ST.tool);
+    });
+  };
+
+  UI.setTool = function (t) {
+    A.ST.tool = t;
+    M.DRAW.pts = [];
+    if (t !== 'vertex') M.UI.vert = -1;
+    UI.panel(); M.draw(); UI.refresh();
+  };
+
+  UI.drawingHint = function () {
+    var n = M.DRAW.pts.length;
+    if (A.ST.tool !== 'draw') return;
+    $('sheet').classList.remove('hidden');
+    $('sheetTitle').textContent = 'رسم ماسورة جديدة';
+    $('sheetBody').innerHTML = '<p>دوس على الخريطة تحط نقاط الماسورة. النقط بتبدأ من أول نقطة لحد آخر نقطة.</p>' +
+      '<p class="readout">عدد النقط: ' + n + ' — الطول: ' + A.fmt(A.meters(M.DRAW.pts), 2) + ' م</p>' +
+      '<div class="rowline"><button class="btn" id="dFinish">خلص الماسورة</button>' +
+      '<button class="btn ghost" id="dCancel">إلغاء</button></div>';
+    $('dFinish').onclick = UI.finishDraw;
+    $('dCancel').onclick = function () { M.DRAW.pts = []; $('sheet').classList.add('hidden'); M.draw(); };
+  };
+
+  UI.finishDraw = function () {
+    if (M.DRAW.pts.length < 2) { A.toast('محتاج نقطتين على الأقل'); return; }
+    A.snap();
+    var p = { id: A.uid(), pts: M.DRAW.pts.slice(), attrs: {} };
+    A.ST.schema.forEach(function (f) { p.attrs[f.name] = (f.type === 'C' ? '' : null); });
+    p.attrs.PIPE_ID = String(p.id);
+    p.attrs.LEN_M = Math.round(A.meters(p.pts) * 100) / 100;
+    p.attrs.KIND = 'جديد';
+    A.ST.pipes.push(p);
+    M.DRAW.pts = [];
+    M.UI.selected = p.id;
+    A.save(); UI.panel(); M.draw(); UI.refresh();
+    A.toast('اتضافت ماسورة — كمّل بياناتها');
+  };
+
+  UI.deletePipe = function (p) {
+    A.snap();
+    A.ST.pipes = A.ST.pipes.filter(function (q) { return q.id !== p.id; });
+    M.UI.selected = null;
+    A.save(); UI.panel(); M.draw(); UI.refresh();
+    A.toast('اتحذفت — تقدر ترجعها بزرار تراجع');
+  };
+
+  UI.splitPipe = function (p, seg, x, y) {
+    if (seg < 0) return;
+    A.snap();
+    var a = p.pts.slice(0, seg + 1), b = p.pts.slice(seg + 1);
+    a.push([x, y]); b.unshift([x, y]);
+    p.pts = a;
+    var q = A.clone(p);
+    q.id = A.uid(); q.pts = b;
+    A.ST.schema.forEach(function (f) { if (!(f.name in q.attrs)) q.attrs[f.name] = (f.type === 'C' ? '' : null); });
+    q.attrs.PIPE_ID = String(q.id);
+    p.attrs.PIPE_ID = p.attrs.PIPE_ID || String(p.id);
+    p.attrs.LEN_M = Math.round(A.meters(a) * 100) / 100;
+    q.attrs.LEN_M = Math.round(A.meters(b) * 100) / 100;
+    A.ST.pipes.push(q);
+    M.UI.selected = q.id;
+    A.save(); UI.panel(); M.draw(); UI.refresh();
+    A.toast('اتقسمت لماسورتين');
+  };
+
+  UI.liveLen = function (p) {
+    var el = $('lenLive');
+    if (el) el.textContent = 'الطول: ' + A.fmt(A.meters(p.pts), 2) + ' م';
+  };
+
+  function slopeOf(p) {
+    var a = p.attrs.INV_A, b = p.attrs.INV_B, L = A.meters(p.pts);
+    if (typeof a === 'number' && typeof b === 'number' && L > 0.1) return (a - b) / L;
+    return null;
+  }
+
+  UI.panel = function () {
+    var sheet = $('sheet');
+    var p = null;
+    A.ST.pipes.forEach(function (q) { if (q.id === M.UI.selected) p = q; });
+    if (!p) { sheet.classList.add('hidden'); return; }
+    sheet.classList.remove('hidden');
+    $('sheetTitle').innerHTML = 'ماسورة ' + esc(p.attrs.PIPE_ID || ('#' + p.id));
+    var L = A.meters(p.pts), sl = slopeOf(p);
+    var html = '<p class="readout" id="lenLive">الطول: ' + A.fmt(L, 2) + ' م — الميل: ' +
+      (sl === null ? '—' : A.fmt(sl * 1000, 2) + ' مم/م') + '</p>';
+
+    html += '<div class="frow">';
+    CANON_EDIT.forEach(function (f) { html += fieldHtml(f, p); });
+    html += '</div>';
+
+    var extras = A.ST.schema.filter(function (f) { return !CANON_EDIT.some(function (c) { return c.name === f.name; }); });
+    if (extras.length) {
+      html += '<div class="note">حقول جاية من الملف الأصلي (بتترجع زي ما هي في التصدير):</div><div class="frow">';
+      extras.forEach(function (f) { html += fieldHtml(f, p); });
+      html += '</div>';
+    }
+
+    html += '<div class="rowline">' +
+      '<button class="btn sm ghost" id="bRev">عكس الاتجاه</button>' +
+      '<button class="btn sm ghost" id="bAddV">إضافة نقطة في النص</button>' +
+      (M.UI.vert >= 0 ? '<button class="btn sm ghost" id="bDelV">حذف النقطة المحددة</button>' : '') +
+      '<button class="btn sm danger" id="bDel">حذف الماسورة</button>' +
+      '</div>';
+    $('sheetBody').innerHTML = html;
+
+    $('sheetBody').querySelectorAll('[data-f]').forEach(function (el) {
+      var name = el.getAttribute('data-f');
+      el.addEventListener('focus', function () { A.snap(); });
+      var handler = function () {
+        var f = A.schemaField(name);
+        var v = el.value;
+        if (f && f.type === 'N') { v = v === '' ? null : parseFloat(String(v).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })); if (v !== null && !isFinite(v)) v = null; }
+        p.attrs[name] = v;
+        A.save();
+        if (name === 'INV_A' || name === 'INV_B') { var s2 = slopeOf(p); if (s2 !== null) p.attrs.SLOPE = Math.round(s2 * 100000) / 100000; }
+        UI.panel();
+      };
+      el.addEventListener('change', handler);
+    });
+    $('bRev').onclick = function () { A.snap(); p.pts.reverse(); var t = p.attrs.MH_FROM; p.attrs.MH_FROM = p.attrs.MH_TO; p.attrs.MH_TO = t; var c = p.attrs.COV_A; p.attrs.COV_A = p.attrs.COV_B; p.attrs.COV_B = c; var i2 = p.attrs.INV_A; p.attrs.INV_A = p.attrs.INV_B; p.attrs.INV_B = i2; A.save(); M.draw(); UI.panel(); A.toast('اتعكس الاتجاه'); };
+    $('bAddV').onclick = function () {
+      A.snap();
+      var best = { d: Infinity, seg: 0 };
+      for (var i = 1; i < p.pts.length; i++) {
+        var m = [(p.pts[i - 1][0] + p.pts[i][0]) / 2, (p.pts[i - 1][1] + p.pts[i][1]) / 2];
+        var r = G.nearestOnLine(p.pts, m);
+        if (r.d < best.d) best = { d: r.d, seg: i - 1, x: r.x, y: r.y };
+      }
+      p.pts.splice(best.seg + 1, 0, [best.x, best.y]);
+      A.save(); M.draw(); UI.panel(); A.toast('اتضافت نقطة — اسحبها من أداة تعديل نقاط');
+    };
+    if ($('bDelV')) $('bDelV').onclick = function () {
+      if (p.pts.length <= 2) { A.toast('الماسورة لازم يبقى فيها نقطتين على الأقل'); return; }
+      A.snap(); p.pts.splice(M.UI.vert, 1); M.UI.vert = -1; A.save(); M.draw(); UI.panel();
+    };
+    $('bDel').onclick = function () { UI.deletePipe(p); };
+  };
+
+  var CANON_EDIT = [
+    { name: 'PIPE_ID', label: 'رقم الماسورة', type: 'C' },
+    { name: 'DIAM', label: 'القطر (مم)', type: 'N' },
+    { name: 'MAT', label: 'المادة', type: 'C' },
+    { name: 'KIND', label: 'النوع', type: 'C' },
+    { name: 'MH_FROM', label: 'من مطبق', type: 'C' },
+    { name: 'MH_TO', label: 'إلى مطبق', type: 'C' },
+    { name: 'COV_A', label: 'غطاء (من)', type: 'N' },
+    { name: 'COV_B', label: 'غطاء (إلى)', type: 'N' },
+    { name: 'INV_A', label: 'باطن (من)', type: 'N' },
+    { name: 'INV_B', label: 'باطن (إلى)', type: 'N' },
+    { name: 'LEN_M', label: 'الطول (م)', type: 'N' },
+    { name: 'SRC', label: 'المصدر', type: 'C' },
+    { name: 'NOTE', label: 'ملاحظات', type: 'C' }
+  ];
+  function fieldHtml(f, p) {
+    var v = p.attrs[f.name];
+    if (v === null || v === undefined) v = '';
+    var wide = (f.name === 'NOTE' || f.name === 'MAT');
+    return '<div class="field' + (wide ? ' one' : '') + '"' + (wide ? ' style="grid-column:1/-1"' : '') + '>' +
+      '<label>' + esc(f.label || f.name) + '</label>' +
+      '<input data-f="' + f.name + '" value="' + esc(v) + '" inputmode="' + (f.type === 'N' ? 'decimal' : 'text') + '">' +
+      '</div>';
+  }
+
+  UI.CANON_EDIT = CANON_EDIT;
+  A.UI = UI;
+  window.UIX = UI;
+})();
+
+</script>
+<script>
+/* io.js */
+/* io.js — استيراد وتصدير الملفات */
+(function () {
+  'use strict';
+  var A = window.APP, G = window.GEO, SFW = window.SFW, SFR = window.SFR;
+
+  function sanitizeName(n, used) {
+    var s = String(n || 'F').toUpperCase().replace(/[^A-Z0-9_]/g, '_').slice(0, 10) || 'F';
+    var base = s, i = 1;
+    while (used[s]) { s = base.slice(0, 8) + '_' + i; i++; }
+    used[s] = true;
+    return s;
+  }
+
+  function normAttrs(raw) {
+    var out = {}, up = {};
+    Object.keys(raw || {}).forEach(function (k) { up[k.toUpperCase()] = raw[k]; });
+    Object.keys(A.ALIAS).forEach(function (canon) {
+      var list = A.ALIAS[canon];
+      for (var i = 0; i < list.length; i++) {
+        var v = up[list[i].toUpperCase()];
+        if (v !== undefined && v !== null && v !== '') {
+          if (canon === 'DIAM' || canon.indexOf('COV') === 0 || canon.indexOf('INV') === 0 || canon === 'LEN_M') {
+            var n = parseFloat(String(v).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }));
+            out[canon] = isFinite(n) ? n : null;
+          } else out[canon] = String(v);
+          break;
+        }
+      }
+    });
+    return out;
+  }
+
+  function saneCrs(records, crs) {
+    var big = false, small = false;
+    records.forEach(function (r) {
+      (r.pts || []).forEach(function (q) {
+        var ax = Math.abs(q[0]), ay = Math.abs(q[1]);
+        if (ax > 1000 || ay > 1000) big = true;
+        if (ax <= 180 && ay <= 90) small = true;
+      });
+    });
+    if (big && small) { try { A.toast('في إحداثيات مختلطة في الملف (متر ودرجات مع بعض)', true); } catch (e) {} }
+    if (big && (!crs || crs.type === 'geo')) return { type: 'utm', zone: 36, south: false };
+    if (small && !big && crs && crs.type === 'utm') return { type: 'geo' };
+    return crs || { type: 'utm', zone: 36, south: false };
+  }
+
+  function addRecords(records, dbfFields, crs, replace) {
+    A.snap();
+    if (replace) { A.ST.pipes = []; A.ST.schema = []; }
+    if (dbfFields && dbfFields.length) {
+      var have = {};
+      A.ST.schema.forEach(function (f) { have[f.name.toUpperCase()] = true; });
+      dbfFields.forEach(function (f) {
+        if (!have[f.name.toUpperCase()]) {
+          A.ST.schema.push({ name: f.name, type: f.type === 'N' || f.type === 'F' ? 'N' : 'C', len: f.len, dec: f.dec || 0 });
+          have[f.name.toUpperCase()] = true;
+        }
+      });
+    }
+    /* الحقول اللي جاية في الملف نفسه (GeoJSON/CSV) تتضاف للمخطط عشان ترجع زي ما هي */
+    var have2 = {};
+    A.ST.schema.forEach(function (f) { have2[f.name.toUpperCase()] = true; });
+    var canonNames = {};
+    A.CANON.forEach(function (f) { canonNames[f.name] = true; });
+    records.forEach(function (r) {
+      Object.keys(r.attrs || {}).forEach(function (k) {
+        if (canonNames[k.toUpperCase()]) return;
+        if (!have2[k.toUpperCase()] && /^[A-Za-z_][A-Za-z0-9_]{0,20}$/.test(k)) {
+          A.ST.schema.push({ name: k, type: 'C', len: 60, dec: 0 });
+          have2[k.toUpperCase()] = true;
+        }
+      });
+    });
+    A.ensureSchema();
+    A.ST.crs = saneCrs(records, crs);
+    var added = 0;
+    records.forEach(function (r) {
+      var p = { id: A.uid(), pts: r.pts.map(function (q) { return [Number(q[0]), Number(q[1])]; }), attrs: {} };
+      A.ST.schema.forEach(function (f) { p.attrs[f.name] = (f.type === 'C' ? '' : null); });
+      var na = normAttrs(r.attrs);
+      Object.keys(r.attrs || {}).forEach(function (k) {
+        if (k in p.attrs) p.attrs[k] = r.attrs[k];
+      });
+      Object.keys(na).forEach(function (k) { p.attrs[k] = na[k]; });
+      if (!p.attrs.PIPE_ID) p.attrs.PIPE_ID = String(p.id);
+      p.attrs.LEN_M = Math.round(A.meters(p.pts) * 100) / 100;
+      A.ST.pipes.push(p);
+      added++;
+    });
+    A.save();
+    return added;
+  }
+
+  async function readFiles(fileList) {
+    var files = Array.from(fileList), byName = {}, zips = [];
+    files.forEach(function (f) {
+      var nm = f.name.toLowerCase();
+      if (nm.endsWith('.zip')) { zips.push(f); return; }
+      var base = f.name.replace(/\.[^.]+$/, '').toLowerCase();
+      var ext = nm.split('.').pop();
+      byName[base] = byName[base] || {};
+      byName[base][ext] = f;
+    });
+    var sets = [];
+    for (var base in byName) {
+      var g = byName[base];
+      if (g.shp) {
+        sets.push({
+          shp: new Uint8Array(await g.shp.arrayBuffer()),
+          dbf: g.dbf ? new Uint8Array(await g.dbf.arrayBuffer()) : null,
+          prj: g.prj ? await g.prj.text() : ''
+        });
+      } else if (g.geojson || g.json) {
+        var txt = await (g.geojson || g.json).text();
+        sets.push({ geojson: txt });
+      } else if (g.csv || g.txt) {
+        sets.push({ csv: await (g.csv || g.txt).text() });
+      }
+    }
+    for (var i = 0; i < zips.length; i++) {
+      var entries = await SFR.readZip(new Uint8Array(await zips[i].arrayBuffer()));
+      var names = Object.keys(entries), got = {};
+      names.forEach(function (n) {
+        var l = n.toLowerCase().split('/').pop();
+        var ext = l.split('.').pop();
+        if (['shp', 'dbf', 'prj'].indexOf(ext) >= 0) got[ext] = entries[n];
+        if (ext === 'geojson') sets.push({ geojson: new TextDecoder().decode(entries[n]) });
+      });
+      if (got.shp) sets.push({ shp: got.shp, dbf: got.dbf || null, prj: got.prj ? new TextDecoder().decode(got.prj) : '' });
+    }
+    return sets;
+  }
+
+  function parseCsv(txt) {
+    var lines = txt.replace(/^\uFEFF/, '').split(/\r?\n/).filter(function (l) { return l.trim() !== ''; });
+    if (!lines.length) return { fields: [], records: [] };
+    function split(l) {
+      var out = [], cur = '', q = false;
+      for (var i = 0; i < l.length; i++) {
+        var c = l[i];
+        if (c === '"') { if (q && l[i + 1] === '"') { cur += '"'; i++; } else q = !q; }
+        else if ((c === ',' || c === ';' || c === '\t') && !q) { out.push(cur); cur = ''; }
+        else cur += c;
+      }
+      out.push(cur);
+      return out.map(function (s) { return s.trim(); });
+    }
+    var head = split(lines[0]).map(function (h) { return h.replace(/^\uFEFF/, ''); });
+    var up = head.map(function (h) { return h.toUpperCase(); });
+    function idx(list) { for (var i = 0; i < list.length; i++) { var k = up.indexOf(list[i]); if (k >= 0) return k; } return -1; }
+    var iX1 = idx(['X1', 'E1', 'EAST1', 'START_X', 'FROM_X', 'X_A']), iY1 = idx(['Y1', 'N1', 'NORTH1', 'START_Y', 'FROM_Y', 'Y_A']);
+    var iX2 = idx(['X2', 'E2', 'EAST2', 'END_X', 'TO_X', 'X_B']), iY2 = idx(['Y2', 'N2', 'NORTH2', 'END_Y', 'TO_Y', 'Y_B']);
+    var iLon1 = idx(['LON1', 'LONG1', 'LON_A']), iLat1 = idx(['LAT1', 'LAT_A']);
+    var iLon2 = idx(['LON2', 'LONG2', 'LON_B']), iLat2 = idx(['LAT2', 'LAT_B']);
+    var recs = [], geo = (iLon1 >= 0 && iLat1 >= 0 && iLon2 >= 0 && iLat2 >= 0);
+    for (var r = 1; r < lines.length; r++) {
+      var c = split(lines[r]), attrs = {};
+      head.forEach(function (h, k) { attrs[h] = c[k]; });
+      var p1, p2;
+      if (iX1 >= 0 && iY1 >= 0 && iX2 >= 0 && iY2 >= 0) { p1 = [parseFloat(c[iX1]), parseFloat(c[iY1])]; p2 = [parseFloat(c[iX2]), parseFloat(c[iY2])]; }
+      else if (geo) { p1 = [parseFloat(c[iLon1]), parseFloat(c[iLat1])]; p2 = [parseFloat(c[iLon2]), parseFloat(c[iLat2])]; }
+      else continue;
+      if (!isFinite(p1[0]) || !isFinite(p1[1]) || !isFinite(p2[0]) || !isFinite(p2[1])) continue;
+      recs.push({ pts: [p1, p2], attrs: attrs });
+    }
+    var fields = head.map(function (h) { return { name: h, type: 'C', len: 40, dec: 0 }; });
+    return { fields: fields, records: recs, crs: geo ? { type: 'geo' } : null };
+  }
+
+  function download(data, filename, mime) {
+    var blob = data instanceof Blob ? data : new Blob([data], { type: mime || 'application/octet-stream' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename; a.rel = 'noopener';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+  }
+
+  function stamp() {
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
+  }
+  function safeName() {
+    var s = (A.ST.name || 'pipes').replace(/[\\/:*?"<>|\s]+/g, '_').replace(/[^\x20-\x7E]/g, '').replace(/_+/g, '_').replace(/^_|_$/g, '');
+    return s || 'pipes';
+  }
+
+  function exportFields() {
+    var used = {}, out = [];
+    A.ST.schema.forEach(function (f) {
+      out.push({ name: sanitizeName(f.name, used), type: f.type === 'N' ? 'N' : 'C', len: Math.max(1, Math.min(254, f.len || 40)), dec: f.dec || 0, src: f.name });
+    });
+    return out;
+  }
+
+  function exportShapefile() {
+    var fields = exportFields();
+    var recs = A.ST.pipes.map(function (p) {
+      var at = {};
+      fields.forEach(function (f) { at[f.name] = p.attrs[f.src]; });
+      return { pts: p.pts, attrs: at };
+    });
+    var shp = SFW.writeShp(recs, 3), dbf = SFW.writeDbf(fields, recs);
+    var base = safeName() + '_' + stamp();
+    var prj = SFW.prjFor(A.ST.crs);
+    var z = SFW.zip([
+      { name: base + '.shp', data: shp.shp },
+      { name: base + '.shx', data: shp.shx },
+      { name: base + '.dbf', data: dbf },
+      { name: base + '.prj', data: new TextEncoder().encode(prj) },
+      { name: base + '.cpg', data: new TextEncoder().encode('UTF-8') }
+    ]);
+    IO.download(z, base + '.zip', 'application/zip');
+    A.ST.lastExport = base + '.zip'; A.save();
+    return A.ST.pipes.length;
+  }
+
+  function exportGeoJSON() {
+    var feats = A.ST.pipes.map(function (p) {
+      var coords = p.pts.map(function (q) {
+        var ll = A.toLonLat(q);
+        return [Math.round(ll.lon * 1e7) / 1e7, Math.round(ll.lat * 1e7) / 1e7];
+      });
+      return { type: 'Feature', properties: p.attrs, geometry: { type: 'LineString', coordinates: coords } };
+    });
+    var gj = { type: 'FeatureCollection', name: safeName(), features: feats };
+    var gjName = safeName() + '_' + stamp() + '.geojson';
+    IO.download(new Blob([JSON.stringify(gj)], { type: 'application/geo+json' }), gjName, 'application/geo+json');
+    A.ST.lastExport = gjName; A.save();
+    return feats.length;
+  }
+
+  function exportCsv() {
+    var fields = A.ST.schema.map(function (f) { return f.name; });
+    var rows = [['WKT', 'X', 'Y'].concat(fields)];
+    A.ST.pipes.forEach(function (p) {
+      var wkt = 'LINESTRING (' + p.pts.map(function (q) { return (Math.round(q[0] * 1e6) / 1e6) + ' ' + (Math.round(q[1] * 1e6) / 1e6); }).join(', ') + ')';
+      var mid = p.pts[Math.floor(p.pts.length / 2)];
+      var row = [wkt, mid[0], mid[1]].concat(fields.map(function (f) { var v = p.attrs[f]; return v === null || v === undefined ? '' : v; }));
+      rows.push(row);
+    });
+    var csv = '\uFEFF' + rows.map(function (r) {
+      return r.map(function (v) { var s = String(v); return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',');
+    }).join('\r\n');
+    IO.download(new Blob([csv], { type: 'text/csv;charset=utf-8' }), safeName() + '_' + stamp() + '.csv', 'text/csv');
+    return A.ST.pipes.length;
+  }
+
+  function exportProject() {
+    var data = { name: A.ST.name, crs: A.ST.crs, schema: A.ST.schema, pipes: A.ST.pipes, nextId: A.ST.nextId, ts: Date.now() };
+    IO.download(new Blob([JSON.stringify(data)], { type: 'application/json' }), 'project_' + safeName() + '_' + stamp() + '.json', 'application/json');
+  }
+
+  var IO = { readFiles: readFiles, parseCsv: parseCsv, addRecords: addRecords, download: download,
+    exportShapefile: exportShapefile, exportGeoJSON: exportGeoJSON, exportCsv: exportCsv, exportProject: exportProject,
+    normAttrs: normAttrs, safeName: safeName };
+  window.IO = IO;
+})();
+
+</script>
+<script>
+/* bridge.js */
+/* bridge.js — مسار التحديث مع ArcGIS Pro: سكريبت arcpy جاهز + خطوات عربية */
+(function () {
+  'use strict';
+  var A = window.APP, IO = window.IO;
+  var $ = A.$;
+
+  function modal(title, html) {
+    $('modalTitle').textContent = title;
+    $('modalBody').innerHTML = html;
+    $('modal').classList.remove('hidden');
+    return $('modalBody');
+  }
+  function closeModal() { $('modal').classList.add('hidden'); }
+  function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function pyStr(s) { return '"' + String(s || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"'; }
+
+  function makeScript(o) {
+    return String.raw`# -*- coding: utf-8 -*-
+# تحديث طبقة المواسير في ArcGIS Pro من الملف المعدّل
+# شغّله من: Analysis > Python > Python Window (انسخ والصق) أو افتح الملف من Catalog > Run Script
+import arcpy, os, datetime
+
+LAYER_NAME = ${pyStr(o.layer)}          # اسم الطبقة زي ما هو مكتوب في Contents
+EDITED     = ${pyStr(o.path)}          # الملف اللي صدّرته من برنامج محرر المواسير
+KEY        = ${pyStr(o.key)}            # حقل المعرّف اللي بنطابق بيه
+MAP_NAME   = ${pyStr(o.map)}            # اسم الخريطة (سيبه فاضي لو عندك خريطة واحدة)
+DO_UPDATE  = ${o.upd ? 'True' : 'False'}             # تحديث الماسير الموجودة
+DO_INSERT  = ${o.ins ? 'True' : 'False'}             # إضافة الماسير الجديدة
+SKIP = ["OBJECTID", "OID", "FID", "SHAPE", "SHAPE_LENGTH", "SHAPE_AREA", "SHAPE_LENG", "SHAPE_LEN"]
+
+def find_layer(proj):
+    maps = proj.listMaps(MAP_NAME) if MAP_NAME else proj.listMaps()
+    for m in maps:
+        for l in m.listLayers():
+            if l.name == LAYER_NAME and l.isFeatureLayer:
+                return m, l
+    raise Exception("مش لاقي طبقة اسمها: " + LAYER_NAME)
+
+def main():
+    proj = arcpy.mp.ArcGISProject("CURRENT")
+    m, lyr = find_layer(proj)
+    desc = arcpy.Describe(lyr)
+    shape_name = desc.shapeFieldName
+    print("الطبقة: " + lyr.name + " | الشكل: " + desc.shapeType + " | الإحداثيات: " + desc.spatialReference.name)
+    if desc.shapeType != "Polyline":
+        raise Exception("الطبقة مش خطوط (Polyline) — السكريبت ده للمواسير بس")
+
+    # 1) نسخة احتياطية قبل أي تعديل
+    ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    backup = os.path.join(arcpy.env.scratchGDB, "BACKUP_PIPES_" + ts)
+    arcpy.management.CopyFeatures(lyr, backup)
+    print("نسخة احتياطية: " + backup)
+
+    # 2) قراءة الملف المعدّل وتحويله لنفس نظام إحداثيات الطبقة
+    arcpy.env.overwriteOutput = True
+    tmp = "in_memory\\edited_raw"
+    if EDITED.lower().endswith((".geojson", ".json")):
+        arcpy.conversion.JSONToFeatures(EDITED, tmp)
+    else:
+        tmp = EDITED
+    proj_fc = "in_memory\\edited_prj"
+    arcpy.management.Project(tmp, proj_fc, desc.spatialReference)
+
+    # 3) الحقول المشتركة
+    src_fields = [f.name for f in arcpy.ListFields(proj_fc)]
+    lyr_fields = [f.name for f in arcpy.ListFields(lyr)]
+    upper = {}
+    for f in lyr_fields:
+        upper[f.upper()] = f
+    mapping = {}
+    for sf in src_fields:
+        u = sf.upper()
+        if u in SKIP or u == KEY.upper():
+            continue
+        if u in upper and upper[u].upper() not in SKIP:
+            mapping[sf] = upper[u]
+    print("حقول هتتحدّث: " + ", ".join(mapping.values()))
+
+    # أنواع حقول الطبقة الأصلية عشان القيم تتحول للنوع الصح (نص/رقم عشري/صحيح)
+    types = {}
+    for f in arcpy.ListFields(lyr):
+        types[f.name.upper()] = f.type
+
+    def coerce(val, fname):
+        if val is None or val == "":
+            return None
+        t = types.get(fname.upper(), "String")
+        try:
+            if t in ("Integer", "SmallInteger", "BigInteger"):
+                return int(float(val))
+            if t in ("Double", "Single"):
+                return float(val)
+        except Exception:
+            return None
+        return str(val)
+
+    key_src = None
+    for sf in src_fields:
+        if sf.upper() == KEY.upper():
+            key_src = sf
+    if key_src is None:
+        raise Exception("مفيش حقل " + KEY + " في الملف المعدّل — صدّر الملف من البرنامج تاني")
+
+    data = {}
+    with arcpy.da.SearchCursor(proj_fc, [key_src, shape_name] + list(mapping.keys())) as cur:
+        for row in cur:
+            if row[0] in (None, "", 0):
+                continue
+            data[str(row[0])] = row
+    print("ماسير في الملف المعدّل: " + str(len(data)))
+
+    # 4) تحديث الموجود
+    upd = 0
+    miss = 0
+    key_lyr = upper.get(KEY.upper())
+    if DO_UPDATE and key_lyr:
+        fields = [key_lyr, shape_name] + list(mapping.values())
+        with arcpy.da.UpdateCursor(lyr, fields) as cur:
+            for row in cur:
+                k = str(row[0])
+                if k in data:
+                    src = data[k]
+                    row[1] = src[1]
+                    for i, sf in enumerate(mapping.keys()):
+                        row[2 + i] = coerce(src[2 + i], mapping[sf])
+                    cur.updateRow(row)
+                    upd += 1
+                    data.pop(k)
+                else:
+                    miss += 1
+        print("اتحدّثت: " + str(upd) + " | ماسير في الطبقة مش في الملف: " + str(miss))
+
+    # 5) إضافة الجديدة
+    ins = 0
+    if DO_INSERT and data:
+        fields = [shape_name] + list(mapping.values())
+        with arcpy.da.InsertCursor(lyr, fields) as cur:
+            for r in data.values():
+                cur.insertRow([r[1]] + [coerce(r[2 + i], list(mapping.values())[i]) for i in range(len(mapping))])
+                ins += 1
+    print("اتضافت: " + str(ins))
+
+    # 6) تحديث العرض
+    try:
+        arcpy.RefreshActiveView()
+        arcpy.RefreshTOC()
+    except Exception:
+        pass
+    print("خلص. النسخة الاحتياطية: " + backup)
+
+main()
+`;
+  }
+
+  function onlineScript(o) {
+    return String.raw`# اختياري — الطريق الأونلاين (ArcGIS Online / البوابة الداخلية)
+# ده مش بديل عن سكريبت التحديث؛ ده لو عايز الشغل يتشاف من مكان تاني.
+# 1) نزّل الملف المعدّل من البرنامج (Shapefile ZIP) وفك الضغط.
+# 2) من ArcGIS Pro: Map > Add Data (الملف) — بعدين Share > Web Layer > Publish Web Layer
+#    أو من Catalog: right click على الـ feature class > Share As > Web Layer.
+# 3) بعد ما ينشر، تحديث خدمة موجودة بالملف المعدّل:
+import arcpy
+SERVICE = "https://<البورتال>/server/rest/services/<اسم_الخدمة>/FeatureServer/0"
+arcpy.management.Append(${pyStr(o.path)}, SERVICE, "NO_TEST")
+# ملاحظة: لازم تكون مسجل دخول على البورتال اللي الشركة بتستخدمه، والطبقة تبقى Hosted Feature Layer.
+# سياسة الشركة: البيانات على ArcGIS Enterprise بالنسخ (Versioning) — خد رأي المهندسة قبل النشر.
+`;
+  }
+
+  function tabSteps() {
+    return '<ol>' +
+      '<li>في ArcGIS Pro: كليك يمين على طبقة المواسير ← <b>Data</b> ← <b>Export Features</b>، واختار <b>GeoJSON</b> (أو Shapefile). ده بيطلع نسخة للقراءة مش محتاجة تعديل على الطبقة المقفولة.</li>' +
+      '<li>ارفع الملف هنا من زرار <b>استيراد</b>. البرنامج بيسيب كل الحقول الأصلية زي ما هي، وبيحفظ <b>OBJECTID</b> في حقل <b>ORIG_OID</b>.</li>' +
+      '<li>عدّل المواسير (رسم، سحب نقاط، تقسيم، حذف، قطر ومناسيب) واضغط <b>فحص</b>.</li>' +
+      '<li>اضغط <b>تصدير</b> ← <b>GeoJSON</b> (أو Shapefile). خد بالك من اسم الملف اللي نزل.</li>' +
+      '<li>من تاب <b>تحديث الطبقة</b>: اكتب اسم الطبقة ومسار الملف، واضغط <b>اعمل السكريبت</b>، وانزل الـ .py.</li>' +
+      '<li>في Pro: <b>Analysis</b> ← <b>Python</b> ← <b>Python Window</b>، الصق السكريبت وEnter. السكريبت بياخد نسخة احتياطية الأول، بعدها بيحدّث الموجود ويضيف الجديد.</li>' +
+      '</ol>' +
+      '<div class="note">مفيش اتصال حي بين البرنامج وآرك برو — كل حاجة بتمشي بالملفات. السكريبت هو اللي بيرجّع الشغل على الطبقة الأصلية.</div>';
+  }
+
+  function panel() {
+    var last = A.ST.lastExport || 'pipes_edited.geojson';
+    var html =
+      '<div class="rowline" style="margin-bottom:10px">' +
+      '<button class="btn sm" id="tUpd">تحديث الطبقة</button>' +
+      '<button class="btn sm ghost" id="tSteps">الخطوات كاملة</button>' +
+      '<button class="btn sm ghost" id="tOnl">ArcGIS Online</button></div>' +
+      '<div id="bridgeBody"></div>';
+    var body = modal('مسار التحديث مع آرك برو', html);
+    function show(which) {
+      var b = document.getElementById('bridgeBody');
+      if (which === 'steps') { b.innerHTML = tabSteps(); return; }
+      if (which === 'online') {
+        b.innerHTML = '<p>ده طريق لاحق، مش مستخدم دلوقتي: تنشر الطبقة المعدّلة كـ Web Layer على البوابة وتحدّثها بـ Append.</p>' +
+          '<p>السكريبت ده جاهز للتجربة بعدين (مش بيشتغل لوحده):</p>' +
+          '<textarea id="onlTxt" rows="9" style="width:100%;font-family:monospace;direction:ltr;font-size:12px;background:#0b131f;color:#dff1ff;border:1px solid #26364d;border-radius:12px;padding:10px">' +
+          esc(onlineScript({ path: last })) + '</textarea>' +
+          '<button class="btn wide ghost" id="onlCopy">انسخ</button>' +
+          '<div class="note">قبل ما تنشر: بيانات الشركة على ArcGIS Enterprise بالنسخ — خد رأي المهندسة.</div>';
+        document.getElementById('onlCopy').onclick = function () {
+          var t = document.getElementById('onlTxt'); t.select(); document.execCommand('copy'); A.toast('اتنسخ');
+        };
+        return;
+      }
+      b.innerHTML =
+        '<div class="field one" style="margin-bottom:8px"><label>اسم الطبقة في Contents</label><input id="bLayer" value="' + esc(A.ST.layerName || 'خطوط_الصرف') + '"></div>' +
+        '<div class="field one" style="margin-bottom:8px"><label>مسار الملف المعدّل على الكمبيوتر</label><input id="bPath" dir="ltr" value="' + esc(A.ST.bridgePath || ('C:\\Users\\Public\\Downloads\\' + last)) + '"></div>' +
+        '<div class="field one" style="margin-bottom:8px"><label>حقل المعرّف</label><input id="bKey" dir="ltr" value="' + esc(A.ST.bridgeKey || 'ORIG_OID') + '"></div>' +
+        '<div class="field one" style="margin-bottom:8px"><label>اسم الخريطة (لو عندك أكتر من خريطة)</label><input id="bMap" value="' + esc(A.ST.bridgeMap || '') + '"></div>' +
+        '<div class="rowline" style="margin-bottom:10px">' +
+        '<label class="badge"><input type="checkbox" id="bUpd" checked> تحديث الموجود</label>' +
+        '<label class="badge"><input type="checkbox" id="bIns" checked> إضافة الجديد</label></div>' +
+        '<button class="btn wide" id="bGo">اعمل السكريبت</button>' +
+        '<div class="note">آخر ملف صدّرته: <b dir="ltr">' + esc(last) + '</b> — حطّه في المسار اللي فوق أو غيّر المسار.</div>' +
+        '<div id="bOut"></div>';
+
+      document.getElementById('bGo').onclick = function () {
+        var o = {
+          layer: document.getElementById('bLayer').value.trim(),
+          path: document.getElementById('bPath').value.trim(),
+          key: document.getElementById('bKey').value.trim() || 'ORIG_OID',
+          map: document.getElementById('bMap').value.trim(),
+          upd: document.getElementById('bUpd').checked,
+          ins: document.getElementById('bIns').checked
+        };
+        if (!o.layer) { A.toast('اكتب اسم الطبقة'); return; }
+        if (!o.path) { A.toast('اكتب مسار الملف'); return; }
+        A.ST.layerName = o.layer; A.ST.bridgePath = o.path; A.ST.bridgeKey = o.key; A.ST.bridgeMap = o.map; A.save();
+        var code = makeScript(o);
+        var out = document.getElementById('bOut');
+        out.innerHTML = '<textarea id="pyTxt" rows="14" style="width:100%;font-family:monospace;direction:ltr;font-size:12px;background:#0b131f;color:#dff1ff;border:1px solid #26364d;border-radius:12px;padding:10px;margin-top:8px">' +
+          esc(code) + '</textarea>' +
+          '<div class="rowline"><button class="btn sm" id="pyDl">نزّل السكريبت .py</button>' +
+          '<button class="btn sm ghost" id="pyCopy">انسخ</button></div>' +
+          '<div class="note">في Pro: Analysis ← Python ← Python Window ← الصق ← Enter. السكريبت بيطبع عدد الماسير اللي اتحدّثت واللي اتضافت.</div>';
+        document.getElementById('pyCopy').onclick = function () {
+          var t = document.getElementById('pyTxt'); t.select(); document.execCommand('copy'); A.toast('اتنسخ — الصقه في Python Window');
+        };
+        document.getElementById('pyDl').onclick = function () {
+          IO.download(new Blob([code], { type: 'text/x-python' }), 'update_pipes_pro.py', 'text/x-python');
+          A.toast('اتنزّل update_pipes_pro.py');
+        };
+      };
+    }
+    document.getElementById('tUpd').onclick = function () { show('upd'); };
+    document.getElementById('tSteps').onclick = function () { show('steps'); };
+    document.getElementById('tOnl').onclick = function () { show('online'); };
+    show('upd');
+  }
+
+  window.BRIDGE = { open: panel, script: makeScript };
+})();
+
+</script>
+<script>
+/* main.js */
+/* main.js — تشغيل البرنامج والنوافذ */
+(function () {
+  'use strict';
+  var A = window.APP, M = window.MAP, IO = window.IO, SFR = window.SFR, G = window.GEO;
+  var $ = A.$;
+
+  function modal(title, html) {
+    $('modalTitle').textContent = title;
+    $('modalBody').innerHTML = html;
+    $('modal').classList.remove('hidden');
+    return $('modalBody');
+  }
+  function closeModal() { $('modal').classList.add('hidden'); }
+  $('modalClose').onclick = closeModal;
+  $('modal').addEventListener('click', function (e) { if (e.target.id === 'modal') closeModal(); });
+  $('sheetClose').onclick = function () { M.UI.selected = null; M.UI.vert = -1; $('sheet').classList.add('hidden'); M.draw(); };
+
+  /* ---------- استيراد ---------- */
+  function importModal() {
+    var body = modal('استيراد ملف مواسير',
+      '<p>ارفع ملف من الملفات دي:</p>' +
+      '<ul><li><b>Shapefile</b> — اختار كل الملفات اللي بنفس الاسم مرة واحدة (.shp + .dbf + .prj)، أو ارفع الـ ZIP.</li>' +
+      '<li><b>GeoJSON</b> — ملف واحد (.geojson أو .json).</li>' +
+      '<li><b>CSV</b> — فيه أعمدة X1,Y1,X2,Y2 (أو LON1,LAT1,LON2,LAT2).</li></ul>' +
+      '<input type="file" id="fInput" multiple accept=".zip,.shp,.dbf,.prj,.shx,.cpg,.geojson,.json,.csv,.txt" style="width:100%;padding:10px;border:1px dashed #3d5680;border-radius:12px;background:#0b131f;color:#fff">' +
+      '<div class="note">لو الملفات على التليفون: نزّل الـ ZIP من الدرايف الأول، وبعدها اختاره من هنا.</div>' +
+      '<p style="color:#a9b8cc;font-size:14px">أو الزق نص GeoJSON هنا:</p>' +
+      '<textarea id="pasteBox" rows="4" style="width:100%;padding:10px;border-radius:12px;border:1px solid #26364d;background:#0b131f;color:#fff"></textarea>' +
+      '<button class="btn wide" id="pasteGo">استورد النص</button>');
+    $('fInput').onchange = async function (ev) {
+      try {
+        var sets = await IO.readFiles(ev.target.files);
+        if (!sets.length) { A.toast('مفيش ملف مفهوم في اللي اخترته', true); return; }
+        handleSets(sets);
+      } catch (e) { A.toast('مشكلة في قراءة الملف: ' + e.message, true); }
+    };
+    $('pasteGo').onclick = function () {
+      var t = $('pasteBox').value.trim();
+      if (!t) { A.toast('الصندوق فاضي'); return; }
+      try { handleSets([{ geojson: t }]); } catch (e) { A.toast('النص مش GeoJSON صحيح', true); }
+    };
+  }
+
+  function handleSets(sets) {
+    var all = [], fields = [], crs = null, notes = [];
+    sets.forEach(function (s) {
+      try {
+        if (s.shp) {
+          var r = SFR.readShapefileSet(s);
+          all = all.concat(r.records); fields = fields.concat(r.dbfFields || []); crs = r.crs;
+          notes.push(r.records.length + ' ماسورة من Shapefile');
+        } else if (s.geojson) {
+          var g = SFR.readGeoJSON(s.geojson);
+          all = all.concat(g.records); crs = crs || g.crs;
+          notes.push(g.records.length + ' ماسورة من GeoJSON');
+        } else if (s.csv !== undefined) {
+          var c = IO.parseCsv(s.csv);
+          all = all.concat(c.records); fields = fields.concat(c.fields); crs = crs || c.crs;
+          notes.push(c.records.length + ' ماسورة من CSV');
+        }
+      } catch (e) { notes.push('ملف مش مقروء: ' + e.message); }
+    });
+    if (!all.length) { A.toast('الملف مفيهوش خطوط مقروءة', true); return; }
+    var has = A.ST.pipes.length > 0;
+    var body = modal('الملف اتقرأ',
+      '<p>' + notes.join('<br>') + '</p>' +
+      '<p>نظام الإحداثيات: <span class="badge">' + (crs && crs.type === 'geo' ? 'WGS84 (درجات)' : 'UTM ' + ((crs && crs.zone) || 36) + ((crs && crs.south) ? 'S' : 'N') + ' (متر)') + '</span></p>' +
+      (has ? '<div class="note">عندك شغل مفتوح فيه ' + A.ST.pipes.length + ' ماسورة. تحب الملف الجديد يستبدله ولا يضاف عليه؟</div>' : '') +
+      '<button class="btn wide" id="mReplace">ابدأ بيه من جديد (يمسح القديم)</button>' +
+      (has ? '<button class="btn wide ghost" id="mAppend">ضيفه على الشغل الحالي</button>' : '') +
+      '<button class="btn wide ghost" id="mCancel">إلغاء</button>');
+    $('mReplace').onclick = function () {
+      var n = IO.addRecords(all, fields, crs, true);
+      finish(n);
+    };
+    if ($('mAppend')) $('mAppend').onclick = function () { var n = IO.addRecords(all, fields, crs, false); finish(n); };
+    $('mCancel').onclick = closeModal;
+
+    function finish(n) {
+      closeModal();
+      A.UI.refresh(); M.fit(); M.draw(); A.UI.panel();
+      A.toast('اتقرأ ' + n + ' ماسورة');
+    }
+  }
+
+  /* ---------- تصدير ---------- */
+  function exportModal() {
+    var n = A.ST.pipes.length;
+    if (!n) { A.toast('مفيش مواسير تتصدر', true); return; }
+    var body = modal('تصدير لـ ArcGIS Pro',
+      '<p>في المشروع <b>' + n + '</b> ماسورة. اختار الصيغة:</p>' +
+      '<button class="btn wide" id="xShp">Shapefile (ZIP) — الأفضل</button>' +
+      '<div class="note">ملفات .shp و.dbf و.prj و.cpg جوه ZIP واحد، بنفس نظام إحداثيات شغلك (UTM 36N بالمتر). في ArcGIS Pro: فك الضغط ثم Add Data واختار ملف الـ .shp.</div>' +
+      '<button class="btn wide ghost" id="xGj">GeoJSON — ملف واحد</button>' +
+      '<div class="note">أسهل في النقل من التليفون. ArcGIS Pro بيفتحه من Add Data برضه (بيتحول تلقائي لإحداثيات WGS84).</div>' +
+      '<button class="btn wide ghost" id="xCsv">CSV — جدول بالأطوال والإحداثيات</button>' +
+      '<div class="note">للأسف مفيش شكل هندسي في CSV، لكن فيه WKT وإحداثيات وسط كل ماسورة مع كل الخصائص.</div>' +
+      '<div class="note" style="border-color:#3d5680">لو هترجع الشغل على نفس الطبقة اللي مقفولة: صدّر Shapefile، وفي Pro استخدم <code>Append</code> على الطبقة بعد ما تفتح للتعديل، أو سلّم الملف للمهندسة.</div>');
+    $('xShp').onclick = function () { var k = IO.exportShapefile(); closeModal(); A.toast('اتصدّر ' + k + ' ماسورة Shapefile'); };
+    $('xGj').onclick = function () { var k = IO.exportGeoJSON(); closeModal(); A.toast('اتصدّر ' + k + ' ماسورة GeoJSON'); };
+    $('xCsv').onclick = function () { var k = IO.exportCsv(); closeModal(); A.toast('اتصدّر ' + k + ' ماسورة CSV'); };
+  }
+
+  /* ---------- فحص ---------- */
+  function checks() {
+    var out = [], seen = {};
+    A.ST.pipes.forEach(function (p) {
+      var L = A.meters(p.pts);
+      if (p.pts.length < 2) out.push({ p: p, msg: 'ماسورة بأقل من نقطتين' });
+      else if (L < 1) out.push({ p: p, msg: 'طولها أقل من متر' });
+      if (!p.attrs.DIAM) out.push({ p: p, msg: 'القطر فاضي' });
+      if (!p.attrs.MH_FROM || !p.attrs.MH_TO) out.push({ p: p, msg: 'اسم المطبق ناقص (من/إلى)' });
+      var id = (p.attrs.PIPE_ID || '').toString();
+      if (id) { if (seen[id]) out.push({ p: p, msg: 'رقم مكرر: ' + id }); seen[id] = 1; }
+      var a = p.attrs.INV_A, b = p.attrs.INV_B, ca = p.attrs.COV_A, cb = p.attrs.COV_B;
+      if (typeof a === 'number' && typeof b === 'number' && a < b) out.push({ p: p, msg: 'الميل عكس الاتجاه (باطن البداية أقل من النهاية)' });
+      if (typeof ca === 'number' && typeof a === 'number' && ca < a) out.push({ p: p, msg: 'الغطاء أقل من الباطن' });
+      if (typeof ca === 'number' && typeof a === 'number' && ca - a < 0.8) out.push({ p: p, msg: 'العمق أقل من 0.8 م' });
+      if (typeof ca === 'number' && typeof a === 'number' && ca - a > 5) out.push({ p: p, msg: 'العمق أكبر من 5 م' });
+    });
+    /* نهايات حرة */
+    var ends = {};
+    A.ST.pipes.forEach(function (p) {
+      [p.pts[0], p.pts[p.pts.length - 1]].forEach(function (q) {
+        var k = Math.round(q[0] * 100) + '_' + Math.round(q[1] * 100);
+        ends[k] = (ends[k] || 0) + 1;
+      });
+    });
+    var free = 0;
+    A.ST.pipes.forEach(function (p) {
+      [p.pts[0], p.pts[p.pts.length - 1]].forEach(function (q) {
+        var k = Math.round(q[0] * 100) + '_' + Math.round(q[1] * 100);
+        if (ends[k] === 1) free++;
+      });
+    });
+    var html = '<p>المواسير: <b>' + A.ST.pipes.length + '</b> — نهايات مفتوحة (مش متوصلة بماسورة تانية): <b>' + free + '</b></p>';
+    if (!out.length) html += '<p class="ok">مفيش مشاكل في البيانات. جاهز للتصدير.</p>';
+    else {
+      html += '<p class="bad">' + out.length + ' ملاحظة:</p><div class="list">';
+      out.slice(0, 80).forEach(function (o, i) {
+        html += '<div class="li" data-i="' + o.p.id + '"><div><div class="nm">' + A.UI.esc(o.p.attrs.PIPE_ID || ('#' + o.p.id)) + '</div><small>' + o.msg + '</small></div><span class="warn">›</span></div>';
+      });
+      html += '</div>';
+    }
+    var body = modal('فحص البيانات', html);
+    body.querySelectorAll('.li').forEach(function (el) {
+      el.onclick = function () {
+        M.UI.selected = parseInt(el.getAttribute('data-i'), 10);
+        closeModal(); A.UI.panel(); M.draw();
+        var p = null; A.ST.pipes.forEach(function (q) { if (q.id === M.UI.selected) p = q; });
+        if (p) { A.ST.view.cx = p.pts[0][0]; A.ST.view.cy = p.pts[0][1]; M.draw(); }
+      };
+    });
+  }
+
+  /* ---------- المزيد ---------- */
+  function menuModal() {
+    var body = modal('المشروع والإعدادات',
+      '<div class="field one"><label>اسم المشروع</label><input id="pName" value="' + A.UI.esc(A.ST.name) + '"></div>' +
+      '<div class="field one" style="margin-top:10px"><label>نظام الإحداثيات</label><select id="pZone">' +
+      '<option value="36">UTM Zone 36N — المنيا (الافتراضي)</option><option value="35">UTM Zone 35N</option><option value="37">UTM Zone 37N</option><option value="geo">WGS84 درجات (Lon/Lat)</option>' +
+      '</select></div>' +
+      '<div class="note">غيّر النظام بس لو الملف اللي عندك بنظام تاني. البرنامج بيكتب نفس النظام في ملف .prj وقت التصدير.</div>' +
+      '<button class="btn wide" id="mSave">حفظ الاسم والإعدادات</button>' +
+      '<button class="btn wide ghost" id="mBase">تشغيل/إطفاء صور القمر الصناعي</button>' +
+      '<button class="btn wide ghost" id="mBackup">نزّل نسخة احتياطية من المشروع (JSON)</button>' +
+      '<button class="btn wide ghost" id="mRestore">استرجع نسخة احتياطية</button>' +
+      '<button class="btn wide danger" id="mClear">تفريغ المشروع (بعد ما تاخد نسخة)</button>');
+    $('pZone').value = A.isGeo() ? 'geo' : String(A.ST.crs.zone || 36);
+    $('mSave').onclick = function () {
+      A.ST.name = $('pName').value.trim() || 'مشروع جديد';
+      var z = $('pZone').value;
+      A.ST.crs = (z === 'geo') ? { type: 'geo' } : { type: 'utm', zone: parseInt(z, 10), south: false };
+      A.save(); A.UI.refresh(); closeModal(); A.toast('اتحفظ');
+    };
+    $('mBase').onclick = function () { A.ST.base = !A.ST.base; A.save(); M.draw(); A.toast(A.ST.base ? 'الصور شغالة' : 'الصور مقفولة'); };
+    $('mBackup').onclick = function () { IO.exportProject(); A.toast('اتنزلت النسخة'); };
+    $('mRestore').onclick = function () {
+      var inp = document.createElement('input');
+      inp.type = 'file'; inp.accept = '.json';
+      inp.onchange = function () {
+        var f = inp.files[0]; if (!f) return;
+        var rd = new FileReader();
+        rd.onload = function () {
+          try {
+            var d = JSON.parse(rd.result);
+            A.snap();
+            A.ST.name = d.name || A.ST.name; A.ST.crs = d.crs || A.ST.crs;
+            A.ST.schema = d.schema || []; A.ST.pipes = d.pipes || []; A.ST.nextId = d.nextId || 1;
+            A.ensureSchema(); A.save(); closeModal(); A.UI.refresh(); M.fit(); M.draw();
+            A.toast('اتسترجع المشروع');
+          } catch (e) { A.toast('الملف مش نسخة صحيحة', true); }
+        };
+        rd.readAsText(f);
+      };
+      inp.click();
+    };
+    $('mClear').onclick = function () {
+      if (!confirm('هتمسح كل المواسير من البرنامج. متأكد؟')) return;
+      A.snap(); A.ST.pipes = []; A.ST.schema = []; A.ensureSchema(); A.ST.nextId = 1;
+      A.save(); closeModal(); A.UI.refresh(); M.draw(); A.UI.panel();
+      A.toast('اتفرغ — تقدر ترجع بزرار تراجع');
+    };
+  }
+
+  /* ---------- بيانات تجريبية ---------- */
+  function sample() {
+    var base = { x: 277880, y: 3109180 };
+    function P(dx, dy) { return [base.x + dx, base.y + dy]; }
+    var raw = [
+      { id: 1, pts: [P(0, 0), P(60, 8)], d: 250, from: '1', to: '2' },
+      { id: 2, pts: [P(60, 8), P(120, 10)], d: 250, from: '2', to: '3' },
+      { id: 3, pts: [P(120, 10), P(185, 22)], d: 315, from: '3', to: '4' },
+      { id: 4, pts: [P(185, 22), P(240, 20)], d: 315, from: '4', to: '5' },
+      { id: 5, pts: [P(60, 8), P(58, -48)], d: 200, from: '2', to: '6' },
+      { id: 6, pts: [P(58, -48), P(60, -105)], d: 200, from: '6', to: '7' },
+      { id: 7, pts: [P(120, 10), P(122, -40)], d: 200, from: '3', to: '8' },
+      { id: 8, pts: [P(122, -40), P(124, -95)], d: 200, from: '8', to: '9' },
+      { id: 9, pts: [P(60, -105), P(124, -95)], d: 250, from: '7', to: '9' },
+      { id: 10, pts: [P(185, 22), P(188, -30)], d: 200, from: '4', to: '10' },
+      { id: 11, pts: [P(188, -30), P(126, -95)], d: 250, from: '10', to: '9' },
+      { id: 12, pts: [P(240, 20), P(300, 18)], d: 400, from: '5', to: '11' }
+    ];
+    A.ST.pipes = raw.map(function (r) {
+      var inv0 = 12.4 - r.id * 0.02;
+      var p = { id: A.uid(), pts: r.pts, attrs: {} };
+      A.ensureSchema();
+      A.ST.schema.forEach(function (f) { p.attrs[f.name] = (f.type === 'C' ? '' : null); });
+      p.attrs.PIPE_ID = 'P-' + r.id;
+      p.attrs.DIAM = r.d;
+      p.attrs.MAT = 'خرسانة';
+      p.attrs.MH_FROM = r.from;
+      p.attrs.MH_TO = r.to;
+      p.attrs.COV_A = Math.round((inv0 + 1.6) * 1000) / 1000;
+      p.attrs.COV_B = Math.round((inv0 + 1.6 - 0.08) * 1000) / 1000;
+      p.attrs.INV_A = Math.round(inv0 * 1000) / 1000;
+      p.attrs.INV_B = Math.round((inv0 - 0.08) * 1000) / 1000;
+      p.attrs.SLOPE = 0.0013;
+      p.attrs.KIND = 'قائم';
+      p.attrs.SRC = 'ميداني';
+      p.attrs.NOTE = '';
+      p.attrs.LEN_M = Math.round(A.meters(r.pts) * 100) / 100;
+      return p;
+    });
+    A.ST.crs = { type: 'utm', zone: 36, south: false };
+    A.save(); A.UI.refresh(); M.fit(); M.draw();
+  }
+
+  /* ---------- ربط الأزرار ---------- */
+  document.querySelectorAll('.tbtn[data-tool]').forEach(function (b) {
+    b.onclick = function () {
+      A.UI.setTool(b.getAttribute('data-tool'));
+      if (A.ST.tool === 'draw') A.UI.drawingHint();
+    };
+  });
+  $('btnImport').onclick = importModal;
+  $('btnExport').onclick = exportModal;
+  $('btnMenu').onclick = menuModal;
+  $('btnUndo').onclick = function () { A.undo(); M.draw(); A.UI.refresh(); };
+  $('btnCheck').onclick = checks;
+  $('btnBridge').onclick = function () { window.BRIDGE.open(); };
+  $('btnBase').onclick = function () { A.ST.base = !A.ST.base; A.save(); M.draw(); A.toast(A.ST.base ? 'صور القمر الصناعي شغالة' : 'الصور مقفولة (أوفلاين)'); };
+  $('zin').onclick = function () { var s = [M.size ? 0 : 0, 0]; M.zoomAt(1.35, (window.innerWidth) / 2, (window.innerHeight) / 2); };
+  $('zout').onclick = function () { M.zoomAt(1 / 1.35, window.innerWidth / 2, window.innerHeight / 2); };
+  $('zfit').onclick = function () { M.fit(); };
+
+  window.addEventListener('resize', function () { M.resize(); });
+  if (window.ResizeObserver) { try { new ResizeObserver(function () { M.resize(); }).observe(document.getElementById('stage')); } catch (e) {} }
+
+  /* ---------- تشغيل ---------- */
+  var had = A.load();
+  A.ensureSchema();
+  A.UI.refresh();
+  M.resize();
+  if (/[?&]demo=1/.test(location.search)) { sample(); }
+  else if (had && A.ST.pipes.length) { M.fit(); }
+  else { M.draw(); }
+  A.UI.panel();
+  setTimeout(function () { if (!A.ST.pipes.length) A.toast('ابدأ باستيراد ملف، أو ارسم ماسورة من الزرار اللي فوق'); }, 700);
+})();
+
+</script>
+<script src="/sw-reg.js" defer></script>
+</body>
+</html>

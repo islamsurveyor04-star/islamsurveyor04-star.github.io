@@ -1,0 +1,129 @@
+<!doctype html><html lang="ar-EG" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf7f5">
+<title>حكاية جيم — حواديت أسامة</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;padding:0;overflow:hidden;background:#faf7f5}
+body{color:#3d3733;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.app{height:100dvh;height:100vh;display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:0 10px calc(8px + env(safe-area-inset-bottom))}
+.bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 2px 6px;min-height:38px}
+.bar a{color:#2f5f54;text-decoration:none;font-weight:800;font-size:14px}
+.cnt{font-size:14.5px;color:#6b635d;font-weight:700;margin-inline-start:auto}
+.mid{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:0;overflow:hidden}
+.stage{flex:0 0 auto;background:#faf7f5;border-radius:16px;overflow:hidden;line-height:0;box-shadow:0 2px 10px rgba(60,40,20,.07);max-height:42vh;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:center}
+.stage img{display:block;width:100%;height:100%;max-height:42vh;object-fit:contain}
+.txt{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:0 6px;overflow:hidden}
+.txt p{margin:0;font-size:19px;line-height:1.8;text-align:center;color:#332e2a;font-weight:600}
+.txt p.big{font-size:42px;font-weight:800;color:#b8561c;line-height:1.5;display:flex;flex-direction:column;align-items:center;gap:2px}
+.txt p.big .sub{font-size:15px;color:#6b635d;font-weight:700}
+.pane{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:4px 6px;overflow:hidden}
+.card{background:#fff;border:1px solid #eae7e4;border-radius:16px;padding:14px;overflow:auto}
+.card h2{font-size:17px;margin:0 0 8px;color:#0f766e}
+.card p{margin:0;font-size:17px;line-height:1.8}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.opt{min-height:56px;border:1.5px solid #d9d2cb;border-radius:14px;background:#fff;font:800 19px inherit;color:#3d3733;cursor:pointer;padding:8px 12px}
+.opt.ok{border-color:#0f766e;background:#e8f3ef;color:#0b3d33}
+.opt.no{border-color:#b8561c;background:#fbeae2;color:#7a2f0d}
+.fb{font-size:15px;line-height:1.7;color:#0b3d33;margin:10px 0 0;font-weight:700}
+.hud{flex:0 0 auto;display:flex;gap:8px;align-items:stretch;padding:2px 0}
+.hud button{flex:1 1 0;min-height:60px;border:0;border-radius:16px;font:800 17px inherit;cursor:pointer;background:#eee7e1;color:#4a423c}
+.hud button:disabled{opacity:.35}
+.hud .play{flex:1.3 1 0;background:#1d6a60;color:#fff;font-size:18px;white-space:nowrap}
+.hud .play.on{background:#b8561c}
+[hidden]{display:none !important}
+</style>
+</head><body>
+<div class="app">
+  <div class="bar"><a href="../">‹ الحروف</a><span class="cnt" id="cnt">مشهد ١</span></div>
+  <div class="mid" id="mid">
+    <div class="stage" id="stage"><img id="img" src="" alt="" decoding="async"></div>
+    <div class="txt" id="txt"><p id="line"></p></div>
+  </div>
+  <div class="pane" id="pane" hidden></div>
+  <div class="hud">
+    <button id="prev" type="button">‹ السابق</button>
+    <button id="play" class="play" type="button" hidden>▶ اسمع</button>
+    <button id="next" type="button">التالي ›</button>
+  </div>
+</div>
+<audio id="a" preload="auto" playsinline></audio>
+<script>
+(function(){
+var P=[{"t": "text", "text": "ده حرف جيم.", "img": "img/g.png", "alt": "حرف جيم", "audio": "audio/name.mp3"}, {"t": "text", "text": "بطن مفتوحة، وجواها نقطة واحدة.", "img": "img/g.png", "alt": "شكل حرف جيم", "audio": "audio/shape.mp3"}, {"t": "text", "text": "جَ — بالفتحة", "img": "img/g-fatha.png", "alt": "جيم بالفتحة", "audio": "audio/fatha.mp3"}, {"t": "text", "text": "جُ — بالضمة", "img": "img/g-damma.png", "alt": "جيم بالضمة", "audio": "audio/damma.mp3"}, {"t": "text", "text": "جِ — بالكسرة", "img": "img/g-kasra.png", "alt": "جيم بالكسرة", "audio": "audio/kasra.mp3"}, {"t": "text", "text": "🐪 جمل — أول حرف فيها جيم.", "img": "img/letter.webp", "alt": "جمل", "audio": "audio/word.mp3"}, {"t": "text", "text": "جمل كبير بيمشي في الصحرا. جمل بيبدأ بحرف الجيم.", "img": "img/letter.webp", "alt": "جمل", "audio": "audio/sent.mp3"}, {"t": "text", "text": "جبل", "big": true, "sub": "فيها حرف جيم", "audio": "audio/w1.mp3"}, {"t": "text", "text": "جزر", "big": true, "sub": "فيها حرف جيم", "audio": "audio/w2.mp3"}, {"t": "text", "text": "جرس", "big": true, "sub": "فيها حرف جيم", "audio": "audio/w3.mp3"}, {"t": "q", "q": "أي كلمة تبدأ بحرف جيم؟", "opts": "<button type='button' class='opt' data-a='audio/o1.mp3'>ظرف</button><button type='button' class='opt' data-a='audio/word.mp3'>جمل</button><button type='button' class='opt' data-a='audio/o2.mp3'>خروف</button>", "ans": 1, "right": "جمل — أول حرف فيها جيم."}];
+var N=P.length,i=0,playing=false,autoplay=true;
+var img=document.getElementById('img'),line=document.getElementById('line'),cnt=document.getElementById('cnt');
+var mid=document.getElementById('mid'),pane=document.getElementById('pane'),stage=document.getElementById('stage');
+var a=document.getElementById('a'),playBtn=document.getElementById('play'),prevBtn=document.getElementById('prev'),nextBtn=document.getElementById('next');
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function stop(){try{a.pause()}catch(e){}playing=false;playBtn.textContent='▶ اسمع';playBtn.className='play'}
+function label(){
+  var p=P[i];
+  if(!p.audio){playBtn.hidden=true;return}
+  playBtn.hidden=false;
+  playBtn.textContent=playing?'⏸ وقف':'▶ اسمع';
+  playBtn.className='play'+(playing?' on':'');
+}
+function bindQ(){
+  var p=P[i],opts=pane.querySelectorAll('.opt'),fb=pane.querySelector('.fb');
+  [].forEach.call(opts,function(b,k){
+    b.onclick=function(){
+      var src=b.getAttribute('data-a');
+      if(src){a.src=src;a.play().catch(function(){})}
+      [].forEach.call(opts,function(x,j){x.disabled=true;if(j===p.ans)x.className='opt ok'});
+      if(k!==p.ans)b.className='opt no';
+      if(fb)fb.textContent=(k===p.ans?'صح! ':'لأ. ')+p.right;
+    };
+  });
+}
+function render(){
+  var p=P[i];
+  cnt.textContent='مشهد '+ar(i+1)+' من '+ar(N);
+  prevBtn.disabled=(i===0);nextBtn.disabled=(i===N-1);
+  stop();
+  if(p.t==='q'){
+    mid.hidden=true;pane.hidden=false;
+    pane.innerHTML='<div class="card"><h2>اسأل نفسك:</h2><p>'+p.q+'</p><div class="opts">'+p.opts+'</div><p class="fb" aria-live="polite"></p></div>';
+    bindQ();
+  }else{
+    mid.hidden=false;pane.hidden=true;
+    if(p.img){stage.hidden=false;img.src=p.img;img.alt=p.alt||''}
+    else{stage.hidden=true;img.removeAttribute('src')}
+    line.className=p.big?'big':'';
+    line.innerHTML=p.big?(p.text+(p.sub?'<span class="sub">'+p.sub+'</span>':'')):p.text;
+    if(p.audio){
+      a.src=p.audio;
+      if(autoplay){
+        playing=true;label();
+        var pr=a.play();
+        if(pr&&pr.catch)pr.catch(function(){playing=false;label()});
+      }
+    }
+  }
+  label();
+}
+a.addEventListener('ended',function(){
+  playing=false;label();
+  if(autoplay&&i<N-1){setTimeout(function(){i++;render()},350)}
+});
+playBtn.onclick=function(){
+  var p=P[i];
+  if(!p.audio)return;
+  if(playing){a.pause();playing=false;label();return}
+  if(a.getAttribute('src')!==p.audio)a.src=p.audio;
+  playing=true;label();
+  var pr=a.play();if(pr&&pr.catch)pr.catch(function(){playing=false;label()});
+};
+prevBtn.onclick=function(){if(i>0){i--;render()}};
+nextBtn.onclick=function(){if(i<N-1){i++;render()}};
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft')nextBtn.click();
+  else if(e.key==='ArrowRight')prevBtn.click();
+});
+render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(function(){})}
+})();
+</script>
+</body></html>

@@ -1,0 +1,63 @@
+:root{
+  --bg:#e9eef2; --bar:#f7f9fb; --line:#c6d2da; --txt:#15202b; --dim:#5b6b78;
+  --acc:#e8912d; --acc2:#2f9be0; --panel:#10161b; --ptxt:#eef4f8; --pdim:#a9b8c4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--txt);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button{font-family:inherit;cursor:pointer}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+#titlebar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--bar);border-bottom:1px solid var(--line);padding:6px 10px}
+.tb-right{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:#0f6fb5;color:#fff;font-weight:900;font-size:18px}
+.fname{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-btn{background:#fff;border:1px solid var(--line);border-radius:9px;min-height:36px;padding:0 14px;font-size:14px;font-weight:800}
+.tb-btn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#toolbar{display:flex;gap:8px;align-items:center;background:#fff;border-bottom:1px solid var(--line);padding:8px 10px;overflow-x:auto}
+.tbtn{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:74px;min-height:58px;
+  border:1px solid var(--line);border-radius:12px;background:#f2f6f9;font-size:12.5px;font-weight:800;color:#1b2b38;padding:6px}
+.tbtn b{font-size:21px;line-height:1}
+.tbtn.active{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 0 0 3px rgba(232,145,45,.3)}
+.tbtn.hot{animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(47,155,224,0)}50%{box-shadow:0 0 0 5px rgba(47,155,224,.5)}}
+#mats{display:flex;gap:6px;margin-inline-start:auto}
+.mat{width:38px;height:38px;border-radius:10px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.mat.sel{box-shadow:0 0 0 3px var(--acc)}
+#stage{flex:1 1 auto;display:flex;min-height:0}
+#viewport{position:relative;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;background:#dfe7ec}
+#cv{flex:1 1 auto;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+#hud{position:absolute;top:8px;left:10px;display:flex;gap:10px;font-size:13px;font-weight:800;
+  color:#22323f;background:rgba(255,255,255,.82);padding:4px 10px;border-radius:9px;pointer-events:none}
+#cmdbar{display:flex;gap:8px;align-items:center;background:#fff;border-top:1px solid var(--line);padding:7px 12px;font-size:14px}
+#cmdbar .lbl{color:var(--acc);font-weight:900}
+#prompt{font-weight:700;color:#2b3b48}
+#panel{flex:0 0 380px;max-width:42vw;background:var(--panel);color:var(--ptxt);
+  display:flex;flex-direction:column;min-height:0;overflow-y:auto}
+#lessonhead{padding:12px 14px 6px}
+#lessonhead h2{margin:0 0 6px;font-size:19px;line-height:1.35}
+#lessonhead p{margin:0;font-size:14px;line-height:1.65;color:var(--pdim)}
+#stepbox{background:#182028;margin:8px 10px;border-radius:14px;padding:12px 14px;border:1px solid #263039}
+#stepmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#stepnum{font-size:14px;font-weight:900;color:var(--acc)}
+#lessonbadge{font-size:12px;color:#8fa2af;background:#0d1318;border-radius:8px;padding:3px 9px}
+#steptext{margin:0;font-size:17px;line-height:1.85;color:#f2f8fc}
+#progress{height:6px;background:#0c1116;margin:6px 12px;border-radius:6px;overflow:hidden}
+#progbar{height:100%;width:0;background:linear-gradient(90deg,#e8912d,#ffd257);transition:width .25s}
+#controls{display:flex;gap:8px;align-items:center;padding:8px 12px 4px;flex-wrap:wrap}
+#controls button{background:#222b33;color:#eaf2f8;border:1px solid #3f4a52;border-radius:12px;min-height:48px;min-width:48px;font-size:20px;font-weight:900}
+#controls #play{background:var(--acc);color:#20160a;border-color:var(--acc);min-width:64px}
+#controls #speed{font-size:15px;min-width:60px}
+#controls #replay{font-size:17px}
+#controls #replay.playing{background:#1f7a3d;color:#fff;border-color:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.35);min-width:104px;font-size:14px}
+#jump{width:74px;min-height:48px;text-align:center;font-size:17px;font-weight:900;background:#0e1317;color:#ffd257;border:1px solid #3f4a52;border-radius:12px}
+#lessons{display:flex;flex-direction:column;gap:8px;padding:10px 12px 16px}
+.lsn{text-align:right;background:#182028;border:1px solid #263039;border-radius:12px;padding:10px 12px;color:#dfe9f1;font-size:14px;font-weight:700;line-height:1.5}
+.lsn.on{background:#20303c;border-color:var(--acc);color:#fff}
+#practicehint{padding:10px 14px;font-size:14px;color:#ffd257;line-height:1.6}
+@media (max-width:900px){
+  #stage{flex-direction:column}
+  #panel{flex:0 0 auto;max-width:none;max-height:46vh}
+  #viewport{flex:1 1 54vh;min-height:44vh}
+  #steptext{font-size:16px}
+}

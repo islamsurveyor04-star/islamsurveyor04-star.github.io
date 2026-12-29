@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta name="color-scheme" content="only light"><style id="oaLightScheme">:root{color-scheme:only light!important}html{background:#f2f6fa}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>محاكي Leica TS11 بالعربي</title>
+<meta name="theme-color" content="#eef3f9">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+
+<style id="audcardcss">
+.ac{background:#fff;border:1px solid rgba(6,60,42,.14);border-radius:16px;padding:10px 12px;margin:0 0 12px}
+.ac h3{margin:0 0 8px;font-size:13.5px;font-weight:700;color:#0b4a33}
+.ac .row{display:flex;gap:8px;align-items:center}
+.ac button.big{flex:1 1 auto;min-height:52px;border:0;border-radius:14px;background:#0f9d58;color:#fff;
+font:800 16px/1.2 inherit;cursor:pointer;padding:0 14px}
+.ac button.big.on{background:#b8561c}
+.ac button.big:disabled{opacity:.6}
+.ac .t{font-size:12px;color:#3f6f5c;min-width:64px;text-align:center;font-weight:700}
+.ac .bar{height:6px;background:rgba(6,60,42,.10);border-radius:99px;margin-top:9px;overflow:hidden}
+.ac .bar i{display:block;height:100%;width:0;background:#0f9d58;border-radius:99px;transition:width .25s linear}
+</style>
+</head>
+<body>
+<header><h1>📐 محاكي Leica TS11 بالعربي</h1><button id="pwa-install" class="inst hidden" onclick="installApp()">⤓ ثبّت التطبيق</button><p>عرض تفاعلي كأن حد شغال على التوتال ستيشن. مفيش حاجة بتتنفذ على جهاز حقيقي، شرح بس. كل درس هنا خطوات مرقمة بصوت مصري وتشغيل تلقائي.</p></header>
+<div class="wrap">
+  <div id="home">
+<div class="ac" id="acbox"><h3>🎧 اسمع الشرح</h3>
+<div class="row"><button class="big" data-src="../../../files/audio/ts11-part1.mp3" data-dur="92">▶ اسمع (١:٣٢)</button><span class="t" data-t="0">١:٣٢</span></div>
+<div class="row"><button class="big" data-src="../../../files/audio/ts11-part2.mp3" data-dur="86">▶ اسمع (١:٢٦)</button><span class="t" data-t="1">١:٢٦</span></div>
+<div class="bar"><i id="acbar"></i></div></div>
+    <div class="card"><h2>الدروس</h2><p class="hint">دوس على أي درس يفتح لوحده. التشغيل بيمشي لوحده بعد أول لمسة، وفيه زرار سرعة.</p><div class="tasks" id="tlist"></div></div>
+  </div>
+  <div id="task" class="hidden">
+    <button class="btn g" onclick="showHome()">← كل الدروس</button>
+    <div class="card" id="tcard" style="margin-top:10px"><h2 id="tt"></h2><div id="tdesc"></div>
+      <div style="margin-top:10px"><button class="btn big" onclick="startSim()">▶ ابدأ العرض التفاعلي</button></div></div>
+    <div id="simbox" class="hidden">
+      <div id="col">
+        <div class="stagebox" id="sb"><div id="stage"></div></div>
+        <div class="ctl" id="ctl">
+          <button class="btn g" id="bprev" onclick="prev()">⏮</button>
+          <button class="btn" id="bplay" onclick="toggle()">⏸ إيقاف مؤقت</button>
+          <button class="btn g" onclick="replayCurrent()">🔊 اسمع تاني</button>
+          <button class="btn g" id="bnext" onclick="nextManual()">⏭</button>
+          <button class="btn g" id="bmute" onclick="toggleMute()">🔊 صوت</button>
+          <button class="btn g" onclick="restart()">↻ من الأول</button>
+          <div class="spd" id="spdbox" role="group" aria-label="سرعة العرض">
+            <button data-spd="0.75" onclick="setSpeed(0.75)">0.75×</button>
+            <button data-spd="1" class="on" onclick="setSpeed(1)">1×</button>
+            <button data-spd="1.25" onclick="setSpeed(1.25)">1.25×</button>
+            <button data-spd="1.5" onclick="setSpeed(1.5)">1.5×</button>
+          </div>
+          <button class="btn g" onclick="closeSim()" style="margin-left:auto">✕ خروج</button>
+        </div>
+      </div>
+      <div id="side">
+        <div id="planmini"></div>
+        <div class="bar"><i id="pb"></i></div>
+        <div id="playerStatus" role="status" aria-live="polite"></div>
+        <div id="autoGate" class="hidden"><span id="autoReason"></span><button class="btn" id="autoStart" onclick="resumePlayback()">ابدأ</button></div>
+        <div class="say" id="say"></div>
+        <details><summary>لو ظهر خطأ</summary><ul class="tips" id="tips"></ul></details>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+<script src="../../packimport.js" defer></script>
+<script src="/sw-reg.js" defer></script>
+
+<script id="audcardjs">
+(function(){
+var box=document.getElementById('acbox'); if(!box) return;
+var a=document.getElementById('acAudio')||new Audio();
+a.id='acAudio'; a.preload='none'; a.setAttribute('playsinline','');
+var bar=document.getElementById('acbar');
+var btns=[].slice.call(box.querySelectorAll('button.big'));
+var cur=null;
+function paint(){
+  btns.forEach(function(b,i){
+    var on=(cur===b);
+    b.className='big'+(on&&!a.paused?' on':'');
+    var d=parseInt(b.getAttribute('data-dur'),10);
+    var lab=on? (a.paused?'▶ كمّل ('+fmt(Math.max(0,d-a.currentTime))+')':'⏸ وقف'): '▶ اسمع ('+fmt(d)+')';
+    b.textContent=lab;
+  });
+}
+function fmt(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60),r=('0'+Math.round(s%60)).slice(-2);return (m+':'+r).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+btns.forEach(function(b){
+  b.addEventListener('click',function(){
+    var src=b.getAttribute('data-src');
+    if(cur===b && !a.paused){a.pause();paint();return}
+    if(cur!==b || !a.getAttribute('src') || a.getAttribute('src').indexOf(src)<0){
+      cur=b; a.src=src; bar.style.width='0%';
+    }
+    a.play().then(paint).catch(function(){paint()});
+  });
+});
+a.addEventListener('timeupdate',function(){
+  var d=a.duration||parseFloat(cur&&cur.getAttribute('data-dur'))||1;
+  bar.style.width=Math.min(100,(a.currentTime/d)*100)+'%';
+  paint();
+});
+a.addEventListener('ended',function(){bar.style.width='0%';paint()});
+a.addEventListener('pause',paint); a.addEventListener('play',paint);
+window.__acAudio=a;
+})();
+</script>
+</body>
+</html>

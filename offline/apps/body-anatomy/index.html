@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><style id="oaLightScheme">:root{color-scheme:only light!important}html{background:#f2f6fa}@media (prefers-color-scheme:dark){:root{color-scheme:only light!important}}</style><meta name="color-scheme" content="only light">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>جسم الإنسان التفاعلي</title>
+<meta name="theme-color" content="#070b16"/>
+<meta name="description" content="برنامج تفاعلي لتشريح جسم الإنسان: أعضاء، عظام، عضلات، شرايين، أوردة، أعصاب، غدد، مناعة، وخلايا ودورة كريبس، بشرح صوتي بالعامية المصرية."/>
+<link rel="stylesheet" href="app.css"/>
+<script src="../../../install.js"></script></head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.6-4.7-7.6-10.2A4.4 4.4 0 0 1 12 8.2a4.4 4.4 0 0 1 7.6 2.6C19.6 16.3 12 21 12 21z"/></svg></div>
+      <div>
+        <div class="t1">جسم الإنسان</div>
+        <div class="t2">فصّص الجسم حتة حتة</div>
+      </div>
+    </div>
+    <div class="acts">
+      <button id="btnSearch" class="ib" aria-label="ابحث">🔍</button>
+      <button id="btnSound" class="ib on" aria-label="الصوت" aria-pressed="true">🔊</button>
+    </div>
+  </header>
+
+  <nav class="sysbar" id="sysbar" aria-label="أجهزة الجسم"></nav>
+  <nav class="partbar" id="partbar" aria-label="أجزاء الجهاز"></nav>
+
+  <main class="stage" id="stage">
+    <svg id="scene" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="zoombar">
+      <button id="btnZoomReset" class="ib small" aria-label="رجّع الجسم كله">⤢</button>
+    </div>
+    <div class="hint" id="hint">اضغط على أي نقطة في الصورة</div>
+    <div class="imgcredit" id="imgcredit"></div>
+  </main>
+
+  <section class="sheet" id="sheet" aria-live="polite">
+    <div class="sheethead">
+      <div class="titles">
+        <h2 id="partTitle">يلا نبدأ</h2>
+        <div id="partEn" class="en"></div>
+      </div>
+      <button id="btnClose" class="ib small" aria-label="اقفل">✕</button>
+    </div>
+    <div class="sheetbody" id="partBody">
+      <div class="short" id="partShort"></div>
+      <p id="partText"></p>
+      <ul id="partList"></ul>
+    </div>
+    <div class="sheetcredit" id="sheetcredit"></div>
+    <div class="sheetfoot">
+      <button id="btnSay" class="primary">🔊 اسمع الشرح</button>
+      <button id="btnDissect" class="ghost">🧩 فصّصني حتة حتة</button>
+    </div>
+  </section>
+
+  <div class="dissectbar hidden" id="dissectbar">
+    <button id="dPrev" class="ib">السابق</button>
+    <div class="dinfo">
+      <span id="dCount">١ / ١٨</span>
+      <div class="dprog"><i id="dProg"></i></div>
+    </div>
+    <button id="dNext" class="ib">التالي</button>
+    <button id="dSay" class="ib" aria-label="أعد الشرح">🔊</button>
+    <button id="dStop" class="ib stop" aria-label="اقفل التفصيص">✕</button>
+  </div>
+
+  <div class="overlay hidden" id="overlay">
+    <div class="ovcard">
+      <div class="ovhead">
+        <input id="q" placeholder="ابحث: قلب، كبد، كريبس، أنسولين..." autocomplete="off"/>
+        <button id="btnSearchClose" class="ib small" aria-label="اقفل البحث">✕</button>
+      </div>
+      <div id="qres" class="qres"></div>
+    </div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script src="media.js"></script>
+<script src="app.js"></script>
+<script src="../../player.js"></script><script src="../../packimport.js" defer></script>
+<script>try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}</script>
+</body>
+</html>

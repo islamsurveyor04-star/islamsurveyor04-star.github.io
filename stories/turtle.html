@@ -1,0 +1,96 @@
+<!doctype html><html lang="ar-EG" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf7f5">
+<title>السلحفاة اللي رجعت لنفس الشاطئ — قصص أسامة</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<div class="app">
+  <div class="bar"><a href="index.html">‹ القصص</a><span class="cnt" id="cnt"></span></div>
+  <div class="mid" id="mid">
+    <div class="stage" id="stage"><img id="img" src="" alt=""></div>
+    <div class="txt" id="txt"><p id="line"></p></div>
+  </div>
+  <div class="pane" id="pane" hidden></div>
+  <div class="hud">
+    <button id="prev" type="button">‹ السابق</button>
+    <button id="play" class="play" type="button" hidden>▶ اسمع</button>
+    <button id="next" type="button">التالي ›</button>
+  </div>
+</div>
+<audio id="a" preload="none" playsinline></audio>
+<script>
+(function(){
+var P=[{"t": "text", "text": "أسامة كان بيبص مع باباه على فيديو لسلاحف صغيرة بتطلع من البيض على الرمل.", "img": "assets/img/turtle-1.webp", "alt": "أسامة وباباه بيبصوا على فيديو سلاحف على الموبايل", "a": "audio/turtle/1.mp3"}, {"t": "text", "text": "أسامة: السلاحف دي بتروح فين؟", "img": "assets/img/turtle-2.webp", "alt": "أسامة بيسأل باباه", "a": "audio/turtle/2.mp3"}, {"t": "text", "text": "باباه: بتنزل البحر وتعوم سنين.", "img": "assets/img/turtle-3.webp", "alt": "باباه بيشرح لأسامة", "a": "audio/turtle/3.mp3"}, {"t": "text", "text": "أسامة: وبعدين؟", "img": "assets/img/turtle-4.webp", "alt": "أسامة بيبص لباباه", "a": "audio/turtle/4.mp3"}, {"t": "text", "text": "باباه: بترجع تبيض على نفس الشاطئ اللي اتولدت فيه، وممكن يكون بعيد آلاف الكيلومترات.", "img": "assets/img/turtle-5.webp", "alt": "باباه بيرسم مسافة طويلة بإيديه", "a": "audio/turtle/5.mp3"}, {"t": "text", "text": "أسامة: ومحدش علّمها الطريق؟", "img": "assets/img/turtle-6.webp", "alt": "أسامة مستغرب", "a": "audio/turtle/6.mp3"}, {"t": "text", "text": "باباه: بتحس بالمجال المغناطيسي بتاع الأرض، وبتستخدمه زي بوصلة وخريطة.", "img": "assets/img/turtle-7.webp", "alt": "باباه بيشرح فكرة البوصلة", "a": "audio/turtle/7.mp3"}, {"t": "text", "text": "أسامة جاب بوصلة من الدرج وحطها في إيده: زي دي؟", "img": "assets/img/turtle-8.webp", "alt": "أسامة ماسك بوصلة في إيده", "a": "audio/turtle/8.mp3"}, {"t": "fact", "html": "<div class=\"card fact\"><h2>الحقيقة</h2><p>السلحفاة البحرية بترجع تبيض على نفس الشاطئ اللي فقست فيه بعد سنين، وممكن يكون بعيد آلاف الكيلومترات. التجارب على فراخ السلاحف ورّت إنها بتحس بالمجال المغناطيسي للأرض وبتستخدمه زي بوصلة وخريطة.</p></div>", "a": "audio/turtle/9.mp3"}, {"t": "q", "html": "<div class=\"card\"><h2>اسأل نفسك:</h2><p>السلحفاة بتعرف ترجع لشاطئها إزاي؟</p><div class=\"opts\"><button type=\"button\" class=\"opt\">بتسأل سمكة</button><button type=\"button\" class=\"opt\">بتتبع الشمس بس</button><button type=\"button\" class=\"opt\">بتحس بالمجال المغناطيسي للأرض</button></div><p class=\"fb\" aria-live=\"polite\"></p></div>", "ans": 2, "right": "بتحس بالمجال المغناطيسي، وكل شاطئ له بصمة مختلفة، وهي عارفة بصمة شاطئها.", "a": "audio/turtle/10.mp3"}, {"t": "src", "html": "<div class=\"card srcs\"><h2>المصادر</h2><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8918461/\" target=\"_blank\" rel=\"noopener\">https://pmc.ncbi.nlm.nih.gov/articles/PMC8918461/</a><a href=\"https://www.pnas.org/doi/full/10.1073/pnas.0801859105\" target=\"_blank\" rel=\"noopener\">https://www.pnas.org/doi/full/10.1073/pnas.0801859105</a><p class=\"credit\">الصور توضيحية لأسامة، معمولة من صوره. الحقيقة والمصادر من الروابط تحت.</p></div>"}];
+window.NEXTSTORY="bread.html";
+var N=P.length,i=0,playing=false;
+var img=document.getElementById('img'),line=document.getElementById('line'),cnt=document.getElementById('cnt');
+var mid=document.getElementById('mid'),pane=document.getElementById('pane');
+var a=document.getElementById('a'),playBtn=document.getElementById('play'),prevBtn=document.getElementById('prev'),nextBtn=document.getElementById('next');
+var AC={};
+var AUTO=true,userPaused=false;
+function startAudio(){
+  var p=P[i];if(!p||!p.a){autoNext();return;}
+  playing=true;playBtn.textContent='⏸ وقف';playBtn.className='play on';
+  var pr=a.play();if(pr&&pr.catch)pr.catch(function(){playing=false;playBtn.textContent='▶ اسمع';playBtn.className='play';});
+}
+function autoNext(){
+  if(i<N-1){i++;render();if(P[i]&&P[i].a)startAudio();else autoNext();}
+}
+var autoBtn=document.createElement('button');
+autoBtn.type='button';
+autoBtn.style.cssText='display:block;width:100%;margin:0 0 10px;min-height:38px;padding:0 12px;border:1px solid #eae9ea;border-radius:8px;font:inherit;font-size:13px';
+function syncAuto(){autoBtn.textContent='التشغيل التلقائي: '+(AUTO?'شغال':'متوقف');autoBtn.style.background=AUTO?'#73a89a':'#fff';autoBtn.style.color=AUTO?'#fff':'#251f21';autoBtn.style.borderColor=AUTO?'#73a89a':'#eae9ea';}
+autoBtn.onclick=function(){AUTO=!AUTO;syncAuto();};
+syncAuto();
+(function(){var hud=document.querySelector('.hud');if(hud&&hud.parentNode)hud.parentNode.insertBefore(autoBtn,hud);})();
+function probe(path,idx){
+  function apply(ok){ if(i!==idx)return; playBtn.hidden=!ok; }
+  if(path in AC){apply(AC[path]);return;}
+  fetch(path,{method:'HEAD'}).then(function(r){AC[path]=r.ok;apply(r.ok);}).catch(function(){AC[path]=false;apply(false);});
+}
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function hasAudio(){return P.some(function(p){return p.a})}
+function render(){
+  var p=P[i];
+  cnt.textContent='مشهد '+ar(i+1)+' من '+ar(N);
+  prevBtn.disabled=(i===0);nextBtn.disabled=(i===N-1)&&!window.NEXTSTORY;nextBtn.textContent=(i===N-1&&window.NEXTSTORY)?'القصة اللي بعدها ›':'التالي ›';
+  playBtn.hidden=true;playBtn.textContent='▶ اسمع';playBtn.className='play';
+  if(playing){a.pause();playing=false;}
+  if(p.a){a.src=p.a;}else{a.removeAttribute('src');try{a.load()}catch(e){}}
+  if(p.a){probe(p.a,i);}
+  if(p.t==='text'){
+    mid.hidden=false;pane.hidden=true;
+    img.src=p.img;img.alt=p.alt;line.textContent=p.text;
+  }else{
+    mid.hidden=true;pane.hidden=false;
+    pane.innerHTML=p.html;
+    if(p.t==='q'){bindQ();}
+  }
+}
+function bindQ(){
+  var ans=P[i].ans,right=P[i].right,opts=pane.querySelectorAll('.opt'),fb=pane.querySelector('.fb');
+  [].forEach.call(opts,function(b,k){
+    b.onclick=function(){
+      [].forEach.call(opts,function(x,j){x.disabled=true;if(j===ans)x.className='opt ok';});
+      if(k!==ans)b.className='opt no';
+      if(fb)fb.textContent=(k===ans?'صح! ':'لأ. ')+right;
+    };
+  });
+}
+playBtn.onclick=function(){
+  if(playing){a.pause();playing=false;userPaused=true;playBtn.textContent='▶ اسمع';playBtn.className='play';return;}
+  userPaused=false;playing=true;playBtn.textContent='⏸ وقف';playBtn.className='play on';
+  var p=a.play();if(p&&p.catch)p.catch(function(){playing=false;playBtn.textContent='▶ اسمع';playBtn.className='play';});
+};
+a.addEventListener('ended',function(){playing=false;playBtn.textContent='▶ اسمع';playBtn.className='play';if(AUTO&&!userPaused)autoNext();});
+prevBtn.onclick=function(){if(i>0){i--;render()}};
+nextBtn.onclick=function(){if(i<N-1){i++;render()}else if(window.NEXTSTORY){location.href=window.NEXTSTORY;}};
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft')nextBtn.click();
+  else if(e.key==='ArrowRight')prevBtn.click();
+});
+render();
+})();
+</script>
+</body></html>

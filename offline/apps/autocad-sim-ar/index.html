@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>محاكي أوتوكاد بالعربي</title>
+<meta name="theme-color" content="#1d2329">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="titlebar">
+    <div class="tb-right">
+      <span class="logo">A</span>
+      <span class="fname">AutoCAD 2024 — Drawing1.dwg</span>
+    </div>
+    <div class="tb-left"><a class="tb-btn" id="libhome" href="../../../" title="المكتبة">🏠 المكتبة</a><button class="tb-btn" id="backbtn" type="button" title="رجوع">‹ رجوع</button>
+      <button id="btn-help" class="tb-btn" type="button" title="الشرح">؟</button>
+      <button id="btn-mode" class="tb-btn wide" type="button">جرّب بنفسك</button>
+    </div>
+  </header>
+
+  <nav id="tabs">
+    <div class="tab on">Home</div><div class="tab">Insert</div><div class="tab">Annotate</div><div class="tab">Modify</div><div class="tab">Layers</div><div class="tab">View</div><div class="tab">Output</div>
+  </nav>
+
+  <div id="ribbon">
+    <div class="panel">
+      <div class="btns">
+        <button class="rbtn" id="btn-line" data-cmd="LINE" type="button"><b>╱</b><span>Line</span></button>
+        <button class="rbtn" id="btn-rect" data-cmd="RECTANG" type="button"><b>▭</b><span>Rectangle</span></button>
+        <button class="rbtn" id="btn-circle" data-cmd="CIRCLE" type="button"><b>◯</b><span>Circle</span></button>
+        <button class="rbtn" id="btn-text" data-cmd="TEXT" type="button"><b>A</b><span>Text</span></button>
+        <button class="rbtn" id="btn-hatch" data-cmd="HATCH" type="button"><b>▨</b><span>Hatch</span></button>
+      </div>
+      <div class="ptitle">Draw</div>
+    </div>
+    <div class="panel" id="ribbon-modify">
+      <div class="btns">
+        <button class="rbtn" id="btn-move" data-cmd="MOVE" type="button"><b>✥</b><span>Move</span></button>
+        <button class="rbtn" id="btn-copy" data-cmd="COPY" type="button"><b>⧉</b><span>Copy</span></button>
+        <button class="rbtn" id="btn-offset" data-cmd="OFFSET" type="button"><b>⇉</b><span>Offset</span></button>
+        <button class="rbtn" id="btn-trim" data-cmd="TRIM" type="button"><b>✂</b><span>Trim</span></button>
+        <button class="rbtn" id="btn-fillet" data-cmd="FILLET" type="button"><b>◜</b><span>Fillet</span></button>
+        <button class="rbtn" id="btn-mirror" data-cmd="MIRROR" type="button"><b>⇋</b><span>Mirror</span></button>
+        <button class="rbtn" id="btn-array" data-cmd="ARRAY" type="button"><b>▦</b><span>Array</span></button>
+        <button class="rbtn" id="btn-erase" data-cmd="ERASE" type="button"><b>⌫</b><span>Erase</span></button>
+      </div>
+      <div class="ptitle">Modify</div>
+    </div>
+    <div class="panel" id="layers">
+      <div class="btns">
+        <button class="rbtn" id="btn-layer" data-cmd="LAYER" type="button"><b>▤</b><span>Layer</span></button>
+        <select id="layersel" aria-label="الطبقة الحالية"></select>
+      </div>
+      <div class="ptitle">Layers</div>
+    </div>
+    <div class="panel">
+      <div class="btns">
+        <button class="rbtn" id="btn-dim" data-cmd="DIMLINEAR" type="button"><b>↔</b><span>Dimension</span></button>
+      </div>
+      <div class="ptitle">Annotate</div>
+    </div>
+    <div class="panel">
+      <div class="btns">
+        <button class="rbtn" id="btn-block" data-cmd="BLOCK" type="button"><b>▣</b><span>Block</span></button>
+        <button class="rbtn" id="btn-insert" data-cmd="INSERT" type="button"><b>⊕</b><span>Insert</span></button>
+      </div>
+      <div class="ptitle">Block</div>
+    </div>
+    <div class="panel">
+      <div class="btns">
+        <button class="rbtn" id="btn-dxf" type="button"><b>⤓</b><span>DXF</span></button>
+        <button class="rbtn" id="btn-save" data-cmd="SAVE" type="button"><b>💾</b><span>Save</span></button>
+        <button class="rbtn" id="btn-plot" data-cmd="PLOT" type="button"><b>🖨</b><span>Plot</span></button>
+      </div>
+      <div class="ptitle">File</div>
+    </div>
+  </div>
+
+  <main id="stage">
+    <div id="viewport">
+      <canvas id="cv"></canvas>
+      <div id="ucs"><span>WCS</span><span id="coords">0,0</span></div>
+      <div id="cmdbar"><span class="lbl">Command:</span><span id="prompt">Command:</span><input id="cmdin" type="text" autocomplete="off" spellcheck="false" aria-label="سطر الأوامر" placeholder="اكتب الأمر هنا (L, C, REC, O, TR, CO, M, E)"></div>
+      <div id="statusbar"><span>SNAP 100</span><span>GRID</span><span>OSNAP</span><span>ORTHO</span><span id="layerstat">Layer: 0</span></div>
+    </div>
+    <aside id="panel">
+      <div id="lessonhead">
+        <h2 id="ltitle">—</h2>
+        <p id="ltask"></p>
+      </div>
+      <div id="stepbox">
+        <div id="stepmeta"><span id="stepnum">خطوة ١ من ١</span><span id="lessonbadge">الدرس ١</span></div>
+        <p id="steptext">…</p>
+      </div>
+      <div id="progress"><div id="progbar"></div></div>
+      <div id="controls">
+        <button id="prev" type="button" aria-label="السابق">‹</button>
+        <button id="play" type="button" aria-label="تشغيل">▶</button>
+        <button id="next" type="button" aria-label="التالي">›</button>
+        <input id="jump" type="number" min="1" value="1" aria-label="رقم الخطوة">
+        <button id="speed" type="button" title="سرعة الشرح">×1</button>
+        <button id="replay" type="button" title="أعد الصوت">🔊</button>
+      </div>
+      <div id="lessons"></div>
+      <div id="practicehint" hidden>
+        <p>وضع التجربة: اختار أمر من الشريط فوق وبعدها اضغط على الرسمة. الدوس على زرار الأمر تاني بيلغي الأمر.</p>
+      </div>
+    </aside>
+  </main>
+</div>
+<div id="dialog" hidden><div class="dlg"><h3 id="dlgtitle"></h3><p id="dlgtext"></p><button id="dlgok" type="button">تمام</button></div></div>
+<script src="config.js"></script>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var bb=document.getElementById('backbtn');
+  if(!bb) return;
+  bb.onclick=function(){
+    var same=false;
+    try{ same = !!(document.referrer && document.referrer.indexOf(location.host)>-1); }catch(e){}
+    if(same && history.length>1){ history.back(); } else { location.href='../../../'; }
+  };
+})();
+</script>
+<script src="/sw-reg.js" defer></script>
+</body>
+</html>

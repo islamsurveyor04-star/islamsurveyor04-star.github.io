@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fa">
+<meta name="color-scheme" content="only light">
+<title>الموسوعة — دليل الكتب والمكتبة الصوتية</title>
+<meta name="description" content="موسوعة الكتب: شجرة تصنيفات لحد الكتب، كل كتاب بنبذة وزرار واحد يحوّله للمكتبة الصوتية اللي تسمع شرح كل صفحة.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الموسوعة">
+<link rel="stylesheet" href="app.css">
+<script>try{document.documentElement.dataset.theme="light"}catch(e){}</script>
+<script src="../../../install.js" defer></script>
+</head>
+<body>
+
+<div class="libbar" id="libbar" hidden>
+  <a class="libback" id="libback" href="../../?lib=1">→ المكتبة</a>
+  <span class="libttl">الموسوعة</span>
+  <button class="libinst" id="installBtn" type="button" hidden>تثبيت</button>
+</div>
+
+<header class="top">
+  <div class="top-row">
+    <div class="logo" aria-hidden="true">📚</div>
+    <div class="ttl"><h1>الموسوعة</h1></div>
+  </div>
+  <div class="top-actions">
+  </div>
+  <p class="sub">دليل الكتب + المكتبة الصوتية</p>
+  <label class="search">
+    <span class="s-ico" aria-hidden="true">🔍</span>
+    <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="ابحث باسم الكتاب أو المؤلف" autocomplete="off" aria-label="بحث">
+  </label>
+</header>
+
+<main id="view" class="page"></main>
+
+<nav class="tabs" id="tabs" role="tablist">
+  <button class="tab on" data-nav="guide" role="tab">دليل الكتب</button>
+  <button class="tab" data-nav="audio" role="tab">المكتبة الصوتية <span class="badge" id="audioBadge" hidden></span></button>
+</nav>
+
+<div class="toast" id="toast" hidden></div>
+<audio id="au" preload="none"></audio>
+
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body>
+</html>

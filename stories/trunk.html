@@ -1,0 +1,71 @@
+<!doctype html><html lang="ar-EG" dir="rtl"><head>
+<style id="oaLightScheme">:root{color-scheme:only light!important}html{background:#faf7f5}@media (prefers-color-scheme:dark){:root{color-scheme:only light!important}}</style><meta name="color-scheme" content="only light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf7f5">
+<title>الخرطوم — قصص أسامة</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+<style>
+  :root{--ink:#20191a;--ink2:#5d5354;--line:#e8ded9;--red:#a83a2c;--amber:#b57612}
+  *{box-sizing:border-box}
+  body{margin:0;background:#faf7f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8}
+  .app{max-width:640px;margin:0 auto;padding:12px 14px 120px}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 14px}
+  .bar a{min-height:48px;display:inline-flex;align-items:center;padding:0 16px;border:3px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-weight:900;text-decoration:none;font-size:16px}
+  .cnt{font-size:15px;font-weight:900;color:var(--ink2)}
+  h1{font-size:26px;margin:6px 0 4px}
+  .stage{background:#fff;border:3px solid var(--line);border-radius:22px;min-height:44vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 16px;text-align:center;gap:12px}
+  .big{font-size:64px;line-height:1}
+  .page{font-size:19px;font-weight:900;color:var(--red)}
+  .note{font-size:15px;font-weight:800;color:#5a4210;background:#fff3d6;border:3px dashed var(--amber);border-radius:14px;padding:10px 12px;margin-top:8px}
+  .hud{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:3px solid var(--line);display:flex;gap:8px;padding:10px 12px;justify-content:center;align-items:center}
+  .hud button{min-height:56px;border:3px solid var(--red);background:#fff;color:var(--red);border-radius:16px;font-size:18px;font-weight:900;padding:0 18px;cursor:pointer}
+  .hud button.play{background:var(--red);color:#fff;min-width:150px}
+  .hud button:disabled{opacity:.45}
+</style>
+</head><body>
+<div class="app">
+  <div class="bar"><a href="index.html">‹ القصص</a><span class="cnt" id="cnt">صفحة ١ من 7</span></div>
+  <h1>الخرطوم</h1>
+  <div class="stage">
+    <div class="big">🐘</div>
+    <div class="page" id="pg"></div>
+    <div class="note">الصوت جاهز — دوس «اسمع». النص والصور لسه بيتجهزوا.</div>
+  </div>
+</div>
+<div class="hud">
+  <button id="prev" type="button">‹ السابق</button>
+  <button id="play" class="play" type="button">▶ اسمع</button>
+  <button id="next" type="button">التالي ›</button>
+</div>
+<audio id="a" preload="none" playsinline></audio>
+<script>
+(function(){
+  var SLUG='trunk', TOTAL=7;
+  var a=document.getElementById('a'), pg=document.getElementById('pg'), cnt=document.getElementById('cnt');
+  var play=document.getElementById('play'), prev=document.getElementById('prev'), next=document.getElementById('next');
+  var cur=1, playing=false;
+  function ar(n){ return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];}); }
+  function src(n){ return 'audio/'+SLUG+'/'+n+'.mp3'; }
+  function render(){
+    pg.textContent='صفحة '+ar(cur);
+    cnt.textContent='صفحة '+ar(cur)+' من '+ar(TOTAL);
+    prev.disabled=(cur<=1); next.disabled=(cur>=TOTAL);
+    play.textContent=playing?'⏸ وقف':'▶ اسمع';
+  }
+  function load(n){ cur=Math.min(TOTAL,Math.max(1,n)); a.src=src(cur); render(); }
+  function stop(){ playing=false; a.pause(); render(); }
+  play.onclick=function(){
+    if(playing){ stop(); return; }
+    playing=true;
+    if(!a.src || !a.src.endsWith('/'+cur+'.mp3')) a.src=src(cur);
+    a.play().catch(function(){ playing=false; render(); });
+    render();
+  };
+  a.onended=function(){ if(cur<TOTAL){ cur++; a.src=src(cur); a.play().catch(function(){playing=false;render();}); render(); } else { playing=false; render(); } };
+  prev.onclick=function(){ var was=playing; load(cur-1); if(was){ a.play().catch(function(){}); } };
+  next.onclick=function(){ var was=playing; load(cur+1); if(was){ a.play().catch(function(){}); } };
+  load(1);
+})();
+</script>
+</body></html>

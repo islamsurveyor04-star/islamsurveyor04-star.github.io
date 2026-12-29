@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<style id="oaLightScheme">:root{color-scheme:only light!important}html{background:#f7f3ea}@media (prefers-color-scheme:dark){:root{color-scheme:only light!important}}</style><meta name="color-scheme" content="only light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>محاكي أجهزة المساحة</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128752;</text></svg>">
+<style>
+  :root{--ink:#14211f;--ink2:#4b5a57;--line:#e3ded2;--teal:#0f6b5c;--amber:#b57612;--red:#b3261e;--green:#0b6b3a}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f7f3ea;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8}
+  .wrap{max-width:700px;margin:0 auto;padding:14px 14px 60px}
+  h1{font-size:24px;margin:10px 0 6px}
+  .lead{font-size:16px;font-weight:700;color:var(--ink2);margin:0 0 14px}
+  .card{background:#fff;border:3px solid var(--line);border-radius:20px;padding:14px 16px;margin:12px 0}
+  h2{font-size:18px;margin:0 0 8px}
+  .devs{display:grid;gap:10px}
+  .dev{display:flex;gap:10px;align-items:center;background:#fff;border:3px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:900;font-size:17px;cursor:pointer}
+  .dev.on{border-color:var(--teal);background:#e7f6ef}
+  .dev small{display:block;font-size:14px;font-weight:700;color:var(--ink2)}
+  ol{padding-inline-start:22px;margin:8px 0}
+  li{font-size:16px;font-weight:700;margin:8px 0}
+  .note{background:#fff3d6;border:3px dashed var(--amber);color:#5a4210;border-radius:16px;padding:12px 14px;font-weight:800;margin:12px 0}
+  .muted{font-size:14px;color:var(--ink2);font-weight:700}
+  button.primary{width:100%;min-height:54px;border:0;border-radius:16px;background:var(--teal);color:#fff;font-size:18px;font-weight:900;margin-top:10px;cursor:pointer}
+  .rep{display:none;margin-top:12px;background:#fdecea;border:3px solid var(--red);color:#7a1a14;border-radius:16px;padding:12px 14px;font-weight:800}
+  .rep.on{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>&#128752; محاكي أجهزة المساحة</h1>
+  <p class="lead">تلات أجهزة: GNSS، ميزان، ثيودوليت — خطوات بتتحقق وتقرير أخطاء في الآخر.</p>
+  <div class="note">الهيكل جاهز والمحتوى فاضي: خطوات كل جهاز وقياساتها بتتكتب من الشرح الحقيقي. مفيش أرقام أو خطوات مخترعة هنا.</div>
+  <div class="card">
+    <h2>اختار الجهاز</h2>
+    <div class="devs">
+      <div class="dev on" data-d="level">&#128207; الميزان (Level)<small>جاهز للخطوات — ٥ خطوات</small></div>
+      <div class="dev" data-d="gnss">&#128752; GNSS<small>الهيكل جاهز — الخطوات لسه</small></div>
+      <div class="dev" data-d="theo">&#128207; ثيودوليت<small>الهيكل جاهز — الخطوات لسه</small></div>
+    </div>
+  </div>
+  <div class="card" id="steps">
+    <h2>خطوات الميزان</h2>
+    <ol>
+      <li>تثبيت الجهاز والضبط الأفقي — <b>الخطوة لسه</b></li>
+      <li>ضبط التلسكوب والشعرة الوسطى — <b>الخطوة لسه</b></li>
+      <li>قراءة الشعرة الخلفية (Backsight) — <b>الخطوة لسه</b></li>
+      <li>قراءة الشعرة الأمامية (Foresight) — <b>الخطوة لسه</b></li>
+      <li>حساب فرق المناسيب والتسجيل — <b>الخطوة لسه</b></li>
+    </ol>
+    <button class="primary" id="check">افحص الخطوات</button>
+    <div class="rep" id="rep"></div>
+  </div>
+  <p class="muted">لما تبعتلي خطوات الجهاز الحقيقية (بالترتيب والقياسات)، بتتحط هنا والفحص يبقى بيقول لك فين الغلط بالظبط.</p>
+</div>
+<script>
+document.querySelectorAll('.dev').forEach(function(d){
+  d.onclick=function(){
+    document.querySelectorAll('.dev').forEach(function(x){x.classList.remove('on');});
+    d.classList.add('on');
+    var rep=document.getElementById('rep'); rep.classList.remove('on');
+    var t={level:'الميزان',gnss:'GNSS',theo:'الثيودوليت'}[d.dataset.d];
+    document.querySelector('#steps h2').textContent='خطوات '+t;
+  };
+});
+document.getElementById('check').onclick=function(){
+  var rep=document.getElementById('rep');
+  rep.classList.add('on');
+  rep.textContent='مفيش خطوات متسجلة لسه، فمفيش حاجة تتفحص. أول ما الخطوات تتكتب، الفحص هيقول لك الخطوة الغلط وليه.';
+};
+</script>
+</body>
+</html>

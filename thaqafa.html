@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><style id="oaLightScheme">:root{color-scheme:only light!important}html{background:#f2f6fa}@media (prefers-color-scheme:dark){:root{color-scheme:only light!important}}</style><meta name="color-scheme" content="only light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>الثقافة</title>
+<meta name="theme-color" content="#eefaf3">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>.install{display:none;align-items:center;gap:7px;font-family:inherit;font-size:12.5px;font-weight:700;
+color:#0b4a33;background:#ffffff;border:1px solid rgba(6,60,42,.16);border-radius:999px;padding:8px 14px;
+cursor:pointer;box-shadow:0 4px 12px rgba(6,60,42,.10);line-height:1}
+.install.show{display:inline-flex}
+.install svg{width:15px;height:15px;flex:0 0 auto}
+.instrow{display:flex;margin:0 0 10px}
+.toprow{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.toprow .back{margin:0}
+
+:root{--bg1:#eefaf3;--bg2:#dcf5e8;--card:#ffffff;--card2:#f2fdf7;--line:rgba(6,60,42,.12);
+--txt:#07281d;--muted:#3f6f5c;--accent:#0f9d58;--accent2:#0b7c45;--gold:#b8860b;--red:#c0392b;--dim:rgba(7,40,29,.45)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif;
+background:radial-gradient(1200px 700px at 50% -10%,var(--bg2),var(--bg1) 70%);color:var(--txt);
+min-height:100vh;line-height:1.6;padding-bottom:calc(28px + env(safe-area-inset-bottom));font-size:15px}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px 0}
+a.back{display:inline-block;font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);
+padding:5px 10px;border-radius:999px;margin-bottom:10px}
+h1{font-size:19px;margin:2px 0 4px}
+.lead{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+.tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;font-size:12.5px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);
+background:rgba(6,60,42,.04);color:var(--muted);cursor:pointer}
+.tab.on{background:rgba(15,157,88,.16);border-color:rgba(15,157,88,.45);color:var(--txt);font-weight:600}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+border-radius:16px;padding:13px;margin:0 0 12px}
+.card h3{margin:0 0 9px;font-size:14px;font-weight:600}
+.card h3 span{color:var(--muted);font-weight:400;font-size:12px}
+.row{display:flex;gap:8px;margin:0 0 9px}
+.row>*{flex:1;min-width:0}
+label{display:block;font-size:11.5px;color:var(--muted);margin:0 0 4px}
+input,select,textarea,button{font-family:inherit;font-size:14px;color:var(--txt)}
+input,select,textarea{width:100%;background:rgba(6,60,42,.05);border:1px solid var(--line);border-radius:11px;
+padding:10px 11px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:rgba(15,157,88,.5)}
+input[type=number]{font-size:17px;font-weight:700;letter-spacing:.5px}
+.btn{background:linear-gradient(180deg,var(--accent),var(--accent2));color:#ffffff;border:0;border-radius:12px;
+padding:11px 16px;font-weight:700;cursor:pointer;width:100%}
+.btn:active{transform:scale(.99)}
+.btn2{background:rgba(15,157,88,.14);border:1px solid rgba(15,157,88,.4);color:var(--txt);
+border-radius:11px;padding:9px 12px;font-size:12.5px;cursor:pointer;font-weight:600}
+.chip{font-size:12px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);
+background:rgba(6,60,42,.04);color:var(--muted);cursor:pointer}
+.chip.on{background:rgba(15,157,88,.18);border-color:rgba(15,157,88,.5);color:var(--txt);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 9px}
+.tot{display:flex;gap:8px;margin:0 0 10px}
+.tot>div{flex:1;background:rgba(6,60,42,.045);border:1px solid var(--line);border-radius:13px;padding:9px 10px}
+.tot b{display:block;font-size:17px;letter-spacing:.4px}
+.tot span{font-size:11px;color:var(--muted)}
+.day{font-size:11.5px;color:var(--muted);margin:12px 0 5px}
+.item{display:flex;align-items:center;gap:9px;background:rgba(6,60,42,.04);border:1px solid var(--line);
+border-radius:12px;padding:9px 11px;margin:0 0 7px}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;font-size:13.5px;font-weight:600}
+.item .t i{font-style:normal;font-size:11px;color:var(--muted)}
+.item .amt{font-weight:700;font-size:14px;white-space:nowrap}
+.item .amt.in{color:var(--accent)}
+.del{background:none;border:0;color:var(--dim);font-size:17px;cursor:pointer;padding:2px 4px;line-height:1}
+.empty{color:var(--dim);font-size:12.5px;text-align:center;padding:16px 0}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(120,255,196,.13);font-size:13px}
+.kv:last-child{border:0}
+.kv b{font-weight:700}
+.bar{height:7px;border-radius:99px;background:rgba(6,60,42,.08);overflow:hidden;border:1px solid var(--line);margin:5px 0 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.hint{font-size:11.5px;color:var(--dim);margin:6px 0 0}
+.gold{color:var(--gold)}
+.red{color:var(--red)}
+.big{font-size:26px;font-weight:700;letter-spacing:.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.chk{display:flex;align-items:center;gap:9px;background:rgba(6,60,42,.04);border:1px solid var(--line);
+border-radius:12px;padding:10px 11px;margin:0 0 7px;cursor:pointer;font-size:13.5px}
+.chk .box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);flex:0 0 auto;
+display:flex;align-items:center;justify-content:center;font-size:12px;color:#ffffff}
+.chk.on .box{background:var(--accent);border-color:var(--accent)}
+.chk.on .lbl{color:var(--muted)}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));inset-inline:0;margin:auto;width:max-content;max-width:80%;background:rgba(15,157,88,.95);color:#ffffff;font-weight:700;font-size:13px;padding:9px 16px;border-radius:999px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:50}
+#toast.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="toprow"><a class="back" href="vision.html">رجوع للورقة</a><button class="install" id="installBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="m8 9 4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>ثبّت التطبيق</button></div>
+<h1>الثقافة</h1>
+<p class="lead">١٥ دقيقة درس، كورس يخلص، وشرح لحد.</p>
+<div class="tabs"><button class="tab" data-t="lesson">الدرس</button><button class="tab" data-t="courses">الكورسات</button><button class="tab" data-t="explain">الشرح</button><button class="tab" data-t="skills">المهارات</button></div>
+<section class="pane" id="p-lesson">
+<div class="card">
+  <h3>١٥ دقيقة درس <span>درس واحد بس</span></h3>
+  <div style="display:flex;align-items:baseline;gap:6px;margin:4px 0 10px">
+    <span class="big" id="tm">١٥</span><span style="color:var(--muted)">:</span><span class="big" id="ts">٠٠</span>
+  </div>
+  <button class="btn" id="tbtn">ابدأ</button>
+  <div class="kv" style="margin-top:8px"><span>الأسبوع ده</span><b id="lWeek">٠ من ٥</b></div>
+  <div class="kv"><span>إجمالي الدروس</span><b id="lCount">٠</b></div>
+</div>
+<div class="card">
+  <h3>سجّل درس خلصته</h3>
+  <div class="row"><div><label>الكورس</label><input id="lCourse" placeholder="Civil 3D" list="cs"></div></div>
+  <datalist id="cs"><option>Civil 3D</option><option>Arc Pro</option><option>TS06</option></datalist>
+  <div class="row"><div><label>الدرس</label><input id="lNote" placeholder="اسم الدرس أو ملاحظة"></div></div>
+  <button class="btn" id="addLesson">سجّل</button>
+  <p class="hint">لكل درس ملاحظة، حتى لو سطر.</p>
+</div>
+<div class="card"><h3>آخر الدروس</h3><div id="lessons"></div></div>
+</section><section class="pane" id="p-courses">
+<div class="card">
+  <h3>كورسات المكتبة</h3>
+  <div id="courses"></div>
+  <p class="hint">الكورس بيتخلص من أول درس لآخر درس، مش متفرقات.</p>
+</div>
+</section><section class="pane" id="p-explain">
+<div class="card">
+  <h3>اشرحه لحد</h3>
+  <div class="row"><div><label>اللي اتعلمته</label><input id="exWhat" placeholder="حاجة فهمتها"></div></div>
+  <div class="row"><div><label>شرحتها لمين</label><input id="exWho" placeholder="صاحبك / فيديو"></div></div>
+  <button class="btn" id="addExp">سجّل</button>
+  <div style="margin-top:10px" id="exp"></div>
+</div>
+</section><section class="pane" id="p-skills">
+<div class="card">
+  <h3>مهارة كل ٣ شهور</h3>
+  <div id="sk"></div>
+  <div class="row" style="margin-top:10px"><div><label>مهارة جديدة</label><input id="skName" placeholder="اسم المهارة"></div></div>
+  <button class="btn" id="addSkill">ضيف</button>
+</div>
+</section>
+</div>
+<script>
+
+(function(){
+  var btn=document.getElementById('installBtn'); if(!btn) return;
+  var deferred=null;
+  function standalone(){ try{ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true; }catch(e){ return false; } }
+  function hide(){ btn.className='install'; }
+  function show(){ if(!standalone()) btn.className='install show'; }
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred=e; show(); });
+  btn.addEventListener('click', function(){
+    if(!deferred){ hide(); return; }
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred=null; hide(); })['catch'](function(){ hide(); });
+  });
+  window.addEventListener('appinstalled', function(){ hide(); });
+  if(standalone()) hide();
+})();
+if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js')['catch'](function(){}); }); }
+
+var ARD="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return ARD[+d]})}
+function num(n){return ar(Number(n||0).toLocaleString("en-US"))}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function addDays(iso,n){var d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);
+return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function dayName(iso){var d=new Date(iso+"T12:00:00");
+return ["الأحد","الاتنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"][d.getDay()]}
+function dayLabel(iso){var t=today();
+if(iso===t)return "النهاردة";
+if(iso===addDays(t,-1))return "امبارح";
+var p=iso.split("-");return dayName(iso)+" "+ar(+p[2])+"/"+ar(+p[1])}
+function monthKey(iso){return iso.slice(0,7)}
+function thisMonth(){return today().slice(0,7)}
+function toast(m){var d=document.getElementById("toast");if(!d){d=document.createElement("div");d.id="toast";document.body.appendChild(d)}
+d.textContent=m;d.className="on";clearTimeout(window.__tt);window.__tt=setTimeout(function(){d.className=""},1600)}
+function h(html){var d=document.createElement("div");d.innerHTML=html;return d.firstChild}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function tabsGo(id,btns){document.querySelectorAll(".pane").forEach(function(p){p.style.display=p.id==="p-"+id?"":"none"});
+document.querySelectorAll(".tab").forEach(function(b){b.className="tab"+(b.dataset.t===id?" on":"")})}
+function initTabs(){document.querySelectorAll(".tab").forEach(function(b){
+b.onclick=function(){tabsGo(b.dataset.t);history.replaceState(null,"","#"+b.dataset.t)};
+});var want=(location.hash||"").replace("#","");
+var all=[].slice.call(document.querySelectorAll(".tab"));
+var hit=all.filter(function(b){return b.dataset.t===want})[0];
+tabsGo((hit||all[0]).dataset.t)}
+
+
+var K="ms.thaqafa.v1";
+var D=load(K,{lessons:[],courses:[{name:"Civil 3D",done:0,total:0},{name:"Arc Pro",done:0,total:0},{name:"TS06",done:0,total:0}],explain:[],skills:[]});
+function renderTimer(){
+  var left=900,t=null;
+  var btn=document.getElementById("tbtn");
+  function show(){var m=Math.floor(left/60),s=left%60;
+    document.getElementById("tm").textContent=ar(m);
+    document.getElementById("ts").textContent=ar(("0"+s).slice(-2))}
+  show();
+  btn.onclick=function(){
+    if(t){clearInterval(t);t=null;btn.textContent="كمّل";return}
+    btn.textContent="وقّف";
+    t=setInterval(function(){left--;show();if(left<=0){clearInterval(t);t=null;btn.textContent="خلصت ١٥ دقيقة"}},1000);
+  };
+}
+function renderLessons(){
+  var box=document.getElementById("lessons"); box.innerHTML="";
+  document.getElementById("lCount").textContent=ar(D.lessons.length);
+  var wk=D.lessons.filter(function(l){return l.d>=addDays(today(),-6)}).length;
+  document.getElementById("lWeek").textContent=ar(wk)+" من ٥";
+  if(!D.lessons.length){box.appendChild(h('<div class="empty">سجّل أول درس</div>'));return}
+  D.lessons.slice().reverse().slice(0,8).forEach(function(l){
+    box.appendChild(h('<div class="kv"><span>'+esc(l.course)+' — '+esc(l.note||"درس")+'</span><b style="font-size:11px;color:var(--muted)">'+dayLabel(l.d)+'</b></div>'));
+  });
+}
+function renderCourses(){
+  var box=document.getElementById("courses"); box.innerHTML="";
+  D.courses.forEach(function(c){
+    var p=c.total?Math.min(100,Math.round(c.done/c.total*100)):0;
+    var card=h('<div style="margin:0 0 12px"><div class="kv"><span>'+esc(c.name)+'</span><b>'+ar(c.done)+(c.total?" / "+ar(c.total):"")+'</b></div>'+
+      '<div class="bar"><i style="width:'+p+'%"></i></div>'+
+      '<div class="chips" style="margin:7px 0 0"><button class="chip plus">+ درس</button><button class="chip tot">حدد الإجمالي</button></div></div>');
+    card.querySelector(".plus").onclick=function(){c.done++;save(K,D);renderCourses()};
+    card.querySelector(".tot").onclick=function(){var v=prompt("عدد دروس الكورس؟",c.total||"");if(v!=null){c.total=parseInt(v)||0;save(K,D);renderCourses()}};
+    box.appendChild(card);
+  });
+}
+function renderExplain(){
+  var box=document.getElementById("exp"); box.innerHTML="";
+  if(!D.explain.length){box.appendChild(h('<div class="empty">سجّل أول مرة شرحت فيها لحد</div>'));return}
+  D.explain.slice().reverse().slice(0,6).forEach(function(e){
+    box.appendChild(h('<div class="kv"><span>'+esc(e.what)+' — '+esc(e.who||"حد")+'</span><b style="font-size:11px;color:var(--muted)">'+dayLabel(e.d)+'</b></div>'));
+  });
+}
+function renderSkills(){
+  var box=document.getElementById("sk"); box.innerHTML="";
+  if(!D.skills.length){box.appendChild(h('<div class="empty">مهارة كل ٣ شهور — ضيف أول واحدة</div>'));return}
+  D.skills.forEach(function(s){
+    box.appendChild(h('<div class="kv"><span>'+esc(s.name)+'</span><b style="font-size:11.5px;color:'+(s.done?"var(--accent)":"var(--muted)")+'">'+(s.done?"خلصتها":"شغال عليها")+'</b></div>'));
+  });
+}
+function render(){renderLessons();renderCourses();renderExplain();renderSkills()}
+document.getElementById("addLesson").onclick=function(){
+  var c=document.getElementById("lCourse").value.trim()||"كورس";
+  D.lessons.push({course:c,note:document.getElementById("lNote").value.trim(),d:today()});
+  save(K,D);document.getElementById("lNote").value="";render();
+};
+document.getElementById("addExp").onclick=function(){
+  var w=document.getElementById("exWhat").value.trim(); if(!w)return;
+  D.explain.push({what:w,who:document.getElementById("exWho").value.trim(),d:today()});
+  save(K,D);document.getElementById("exWhat").value="";document.getElementById("exWho").value="";render();
+};
+document.getElementById("addSkill").onclick=function(){
+  var n=document.getElementById("skName").value.trim(); if(!n)return;
+  D.skills.push({name:n,done:false});save(K,D);document.getElementById("skName").value="";renderSkills();
+};
+renderTimer();render();
+
+</script>
+</body>
+</html>

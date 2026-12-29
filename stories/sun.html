@@ -1,0 +1,96 @@
+<!doctype html><html lang="ar-EG" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf7f5">
+<title>الشمس نجم — قصص أسامة</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<div class="app">
+  <div class="bar"><a href="index.html">‹ القصص</a><span class="cnt" id="cnt"></span></div>
+  <div class="mid" id="mid">
+    <div class="stage" id="stage"><img id="img" src="" alt=""></div>
+    <div class="txt" id="txt"><p id="line"></p></div>
+  </div>
+  <div class="pane" id="pane" hidden></div>
+  <div class="hud">
+    <button id="prev" type="button">‹ السابق</button>
+    <button id="play" class="play" type="button" hidden>▶ اسمع</button>
+    <button id="next" type="button">التالي ›</button>
+  </div>
+</div>
+<audio id="a" preload="none" playsinline></audio>
+<script>
+(function(){
+var P=[{"t": "text", "text": "في نص النهار، أسامة وقف في الفناء وبص على الشمس، وحطّ إيده على عينه.", "img": "assets/img/sun-1.webp", "alt": "أسامة واقف في الفناء وحاطط إيده على عينه من الشمس", "a": "audio/sun/1.mp3"}, {"t": "text", "text": "سأل باباه: الشمس دي إيه؟", "img": "assets/img/sun-2.webp", "alt": "أسامة بيسأل باباه", "a": "audio/sun/2.mp3"}, {"t": "text", "text": "باباه: الشمس نجم.", "img": "assets/img/sun-3.webp", "alt": "باباه بيشرح لأسامة", "a": "audio/sun/3.mp3"}, {"t": "text", "text": "أسامة: نجم؟! النجوم بتطلع بالليل بس!", "img": "assets/img/sun-4.webp", "alt": "أسامة مستغرب", "a": "audio/sun/4.mp3"}, {"t": "text", "text": "باباه: النجوم موجودة في النهار كمان، بس نور الشمس قوي فبيغطّي عليها. بالليل الشمس بتغيب، فبنشوف الباقي.", "img": "assets/img/sun-5.webp", "alt": "باباه بيشرح وأسامة بيسمع", "a": "audio/sun/5.mp3"}, {"t": "text", "text": "أسامة: والشمس دي بعيدة؟", "img": "assets/img/sun-6.webp", "alt": "أسامة بيسأل", "a": "audio/sun/6.mp3"}, {"t": "text", "text": "باباه: بعيدة جدًا، بس هي أقرب نجم لينا. وجذبها هو اللي ماسك الكواكب حوالينها.", "img": "assets/img/sun-7.webp", "alt": "باباه وأسامة واقفين في الفناء", "a": "audio/sun/7.mp3"}, {"t": "fact", "html": "<div class=\"card fact\"><h2>الحقيقة</h2><p>الشمس نجم، زي النجوم اللي بنشوفها بالليل، بس هي أقرب نجم لينا. وجذبها هو اللي ماسك الكواكب حوالينها في مكانها.</p></div>", "a": "audio/sun/8.mp3"}, {"t": "q", "html": "<div class=\"card\"><h2>اسأل نفسك:</h2><p>الشمس إيه بالظبط؟</p><div class=\"opts\"><button type=\"button\" class=\"opt\">كوكب زي الأرض</button><button type=\"button\" class=\"opt\">نجم، زي النجوم اللي في الليل</button><button type=\"button\" class=\"opt\">قمر</button></div><p class=\"fb\" aria-live=\"polite\"></p></div>", "ans": 1, "right": "الشمس نجم، زي النجوم اللي بنشوفها بالليل، بس قريبة مننا، وجذبها ماسك الكواكب حوالينها.", "a": "audio/sun/9.mp3"}, {"t": "src", "html": "<div class=\"card srcs\"><h2>المصادر</h2><a href=\"https://science.nasa.gov/sun/\" target=\"_blank\" rel=\"noopener\">https://science.nasa.gov/sun/</a><p class=\"credit\">الصور توضيحية لأسامة، معمولة من صوره. الحقيقة والمصادر من الروابط تحت.</p></div>"}];
+window.NEXTSTORY="tides.html";
+var N=P.length,i=0,playing=false;
+var img=document.getElementById('img'),line=document.getElementById('line'),cnt=document.getElementById('cnt');
+var mid=document.getElementById('mid'),pane=document.getElementById('pane');
+var a=document.getElementById('a'),playBtn=document.getElementById('play'),prevBtn=document.getElementById('prev'),nextBtn=document.getElementById('next');
+var AC={};
+var AUTO=true,userPaused=false;
+function startAudio(){
+  var p=P[i];if(!p||!p.a){autoNext();return;}
+  playing=true;playBtn.textContent='⏸ وقف';playBtn.className='play on';
+  var pr=a.play();if(pr&&pr.catch)pr.catch(function(){playing=false;playBtn.textContent='▶ اسمع';playBtn.className='play';});
+}
+function autoNext(){
+  if(i<N-1){i++;render();if(P[i]&&P[i].a)startAudio();else autoNext();}
+}
+var autoBtn=document.createElement('button');
+autoBtn.type='button';
+autoBtn.style.cssText='display:block;width:100%;margin:0 0 10px;min-height:38px;padding:0 12px;border:1px solid #eae9ea;border-radius:8px;font:inherit;font-size:13px';
+function syncAuto(){autoBtn.textContent='التشغيل التلقائي: '+(AUTO?'شغال':'متوقف');autoBtn.style.background=AUTO?'#73a89a':'#fff';autoBtn.style.color=AUTO?'#fff':'#251f21';autoBtn.style.borderColor=AUTO?'#73a89a':'#eae9ea';}
+autoBtn.onclick=function(){AUTO=!AUTO;syncAuto();};
+syncAuto();
+(function(){var hud=document.querySelector('.hud');if(hud&&hud.parentNode)hud.parentNode.insertBefore(autoBtn,hud);})();
+function probe(path,idx){
+  function apply(ok){ if(i!==idx)return; playBtn.hidden=!ok; }
+  if(path in AC){apply(AC[path]);return;}
+  fetch(path,{method:'HEAD'}).then(function(r){AC[path]=r.ok;apply(r.ok);}).catch(function(){AC[path]=false;apply(false);});
+}
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function hasAudio(){return P.some(function(p){return p.a})}
+function render(){
+  var p=P[i];
+  cnt.textContent='مشهد '+ar(i+1)+' من '+ar(N);
+  prevBtn.disabled=(i===0);nextBtn.disabled=(i===N-1)&&!window.NEXTSTORY;nextBtn.textContent=(i===N-1&&window.NEXTSTORY)?'القصة اللي بعدها ›':'التالي ›';
+  playBtn.hidden=true;playBtn.textContent='▶ اسمع';playBtn.className='play';
+  if(playing){a.pause();playing=false;}
+  if(p.a){a.src=p.a;}else{a.removeAttribute('src');try{a.load()}catch(e){}}
+  if(p.a){probe(p.a,i);}
+  if(p.t==='text'){
+    mid.hidden=false;pane.hidden=true;
+    img.src=p.img;img.alt=p.alt;line.textContent=p.text;
+  }else{
+    mid.hidden=true;pane.hidden=false;
+    pane.innerHTML=p.html;
+    if(p.t==='q'){bindQ();}
+  }
+}
+function bindQ(){
+  var ans=P[i].ans,right=P[i].right,opts=pane.querySelectorAll('.opt'),fb=pane.querySelector('.fb');
+  [].forEach.call(opts,function(b,k){
+    b.onclick=function(){
+      [].forEach.call(opts,function(x,j){x.disabled=true;if(j===ans)x.className='opt ok';});
+      if(k!==ans)b.className='opt no';
+      if(fb)fb.textContent=(k===ans?'صح! ':'لأ. ')+right;
+    };
+  });
+}
+playBtn.onclick=function(){
+  if(playing){a.pause();playing=false;userPaused=true;playBtn.textContent='▶ اسمع';playBtn.className='play';return;}
+  userPaused=false;playing=true;playBtn.textContent='⏸ وقف';playBtn.className='play on';
+  var p=a.play();if(p&&p.catch)p.catch(function(){playing=false;playBtn.textContent='▶ اسمع';playBtn.className='play';});
+};
+a.addEventListener('ended',function(){playing=false;playBtn.textContent='▶ اسمع';playBtn.className='play';if(AUTO&&!userPaused)autoNext();});
+prevBtn.onclick=function(){if(i>0){i--;render()}};
+nextBtn.onclick=function(){if(i<N-1){i++;render()}else if(window.NEXTSTORY){location.href=window.NEXTSTORY;}};
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft')nextBtn.click();
+  else if(e.key==='ArrowRight')prevBtn.click();
+});
+render();
+})();
+</script>
+</body></html>
