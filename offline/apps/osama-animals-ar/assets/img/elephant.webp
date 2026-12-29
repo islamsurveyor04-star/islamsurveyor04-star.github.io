@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أسامة: حيواناتي وجسمي ومشاعري</title>
+<meta name="theme-color" content="#ff8c42">
+<meta name="description" content="لعبة تعليمية لأسامة: الحيوانات وأجزاء الجسم والمشاعر بالعربي">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Segoe UI", "Noto Kufi Arabic", Tahoma, Arial, sans-serif;
+    background: linear-gradient(160deg, #fff3d6 0%, #ffe1ec 45%, #d9f0ff 100%);
+    color: #3a2b1a;
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #app { min-height: 100dvh; display: flex; flex-direction: column; padding-bottom: 150px; }
+
+  /* ---------- loader ---------- */
+  #loader {
+    position: fixed; inset: 0; z-index: 90;
+    background: linear-gradient(160deg, #fff3d6, #ffe1ec);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    transition: opacity .4s;
+  }
+  #loader.hide { opacity: 0; pointer-events: none; }
+  #loader img { width: 130px; animation: bounce 1s infinite; }
+  #loader p { font-size: 1.5rem; font-weight: 800; color: #b3541e; }
+
+  /* ---------- error banner ---------- */
+  #errbar {
+    position: fixed; top: 0; right: 0; left: 0; z-index: 95;
+    background: #d64545; color: #fff; font-weight: 700; text-align: center;
+    padding: 10px 14px; font-size: 1rem; display: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  }
+
+  /* ---------- header ---------- */
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px; gap: 8px;
+  }
+  #starsBar {
+    background: #fff; border-radius: 999px; padding: 6px 16px;
+    font-size: 1.25rem; font-weight: 800; color: #e8930c;
+    box-shadow: 0 3px 8px rgba(0,0,0,.08);
+  }
+  .backBtn, .miniBtn {
+    background: #fff; border: none; border-radius: 999px; padding: 8px 18px;
+    font-size: 1.15rem; font-weight: 800; color: #7a4a12; cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0,0,0,.10); font-family: inherit;
+  }
+  .backBtn:active, .miniBtn:active, .bigBtn:active, .card:active, .choiceCard:active { transform: scale(.95); }
+
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 4px 16px; width: 100%; max-width: 620px; margin: 0 auto; }
+
+  h1.screenTitle { font-size: 1.7rem; color: #b3541e; margin: 6px 0 12px; text-align: center; }
+
+  /* ---------- splash / home ---------- */
+  .splash { text-align: center; margin-top: 8px; }
+  .splash h1 { font-size: 2.1rem; color: #b3541e; margin: 10px 0 4px; }
+  .splash p.sub { font-size: 1.2rem; color: #7a5b3a; margin-bottom: 18px; }
+  .bigBtn {
+    display: block; width: 100%; max-width: 340px; margin: 12px auto;
+    background: linear-gradient(180deg, #ffb84d, #ff8c42); color: #fff;
+    border: none; border-radius: 24px; padding: 18px 20px;
+    font-size: 1.5rem; font-weight: 900; cursor: pointer; font-family: inherit;
+    box-shadow: 0 6px 0 #d96f2b, 0 10px 16px rgba(0,0,0,.12);
+    transition: transform .1s;
+  }
+  .bigBtn.green { background: linear-gradient(180deg, #7ed957, #38b24a); box-shadow: 0 6px 0 #2a8c38, 0 10px 16px rgba(0,0,0,.12); }
+  .bigBtn.blue { background: linear-gradient(180deg, #5db9ff, #2b8fe0); box-shadow: 0 6px 0 #1f6db0, 0 10px 16px rgba(0,0,0,.12); }
+  .bigBtn.pink { background: linear-gradient(180deg, #ff8fb3, #ef5a8a); box-shadow: 0 6px 0 #c2446c, 0 10px 16px rgba(0,0,0,.12); }
+
+  .sectionBtn { display: flex; align-items: center; gap: 14px; text-align: right; }
+  .sectionBtn img { width: 64px; height: 64px; }
+  .sectionBtn .meta { display: flex; flex-direction: column; align-items: flex-start; }
+  .sectionBtn .meta small { font-size: .95rem; font-weight: 700; opacity: .9; }
+
+  /* ---------- learn ---------- */
+  .learnWrap { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+  .navArrow {
+    background: #fff; border: none; border-radius: 50%; width: 52px; height: 52px;
+    font-size: 1.6rem; font-weight: 900; color: #b3541e; cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0,0,0,.12); flex: 0 0 auto;
+  }
+  .card {
+    background: #fff; border-radius: 28px; padding: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    cursor: pointer; flex: 1 1 auto; max-width: 340px;
+    animation: pop .25s ease;
+  }
+  .card img { width: min(58vw, 260px); height: min(58vw, 260px); object-fit: contain; }
+  .card .label { font-size: 2rem; font-weight: 900; color: #b3541e; }
+  .learnBtns { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+
+  /* ---------- quiz ---------- */
+  .promptBar {
+    background: #fff; border-radius: 20px; padding: 12px 16px; margin: 4px 0 14px;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.10); width: 100%;
+  }
+  .promptBar .qtext { font-size: 1.5rem; font-weight: 900; color: #7a3dbb; }
+  .promptBar .rep { background: #f3e8ff; border: none; border-radius: 50%; width: 46px; height: 46px; font-size: 1.3rem; cursor: pointer; }
+  .choices { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; width: 100%; }
+  .choiceCard {
+    background: #fff; border-radius: 22px; padding: 12px; cursor: pointer;
+    box-shadow: 0 5px 14px rgba(0,0,0,.10); border: 4px solid transparent;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    animation: pop .25s ease; width: 30%; min-width: 100px;
+  }
+  .choiceCard img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+  .choiceCard .clabel { font-size: 1.15rem; font-weight: 800; color: #5b4326; }
+  .choiceCard.good { border-color: #38b24a; background: #eaffea; animation: pulseGood .5s; }
+  .choiceCard.bad { border-color: #d64545; animation: shake .4s; }
+  .progressDots { display: flex; gap: 6px; margin-top: 14px; }
+  .progressDots span { width: 14px; height: 14px; border-radius: 50%; background: #e6d8c4; }
+  .progressDots span.done { background: #e8930c; }
+
+  /* ---------- win overlay ---------- */
+  #winOverlay {
+    position: fixed; inset: 0; z-index: 80; display: none;
+    background: rgba(255, 243, 214, .97);
+    flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center;
+  }
+  #winOverlay.show { display: flex; }
+  #winOverlay .bigStars { font-size: 4rem; animation: bounce 1s infinite; }
+  #winOverlay h2 { font-size: 2rem; color: #b3541e; margin: 8px 0; }
+  #winOverlay p { font-size: 1.2rem; color: #7a5b3a; margin-bottom: 10px; }
+
+  /* ---------- mascot ---------- */
+  #mascot {
+    position: fixed; bottom: 8px; right: 12px; z-index: 60;
+    display: flex; align-items: flex-end; gap: 8px; pointer-events: none;
+  }
+  #mascotImg { width: 92px; height: 92px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.2)); animation: bob 3s infinite ease-in-out; }
+  #mascot.talking #mascotImg { animation: talk .35s infinite alternate; }
+  #bubble {
+    background: #fff; border-radius: 18px 18px 4px 18px;
+    padding: 10px 14px; max-width: 56vw; min-height: 20px;
+    font-size: 1.05rem; font-weight: 700; color: #5b4326;
+    box-shadow: 0 4px 12px rgba(0,0,0,.14); margin-bottom: 54px;
+    display: none; pointer-events: none;
+  }
+  #bubble.show { display: block; animation: pop .2s ease; }
+
+  /* ---------- confetti stars ---------- */
+  .starBit { position: fixed; z-index: 85; font-size: 1.6rem; pointer-events: none; animation: burst .9s ease-out forwards; }
+
+  @keyframes bounce { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-16px);} }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg);} 50% { transform: translateY(-8px) rotate(3deg);} }
+  @keyframes talk { from { transform: scale(1) rotate(-4deg);} to { transform: scale(1.08) rotate(4deg);} }
+  @keyframes pop { from { transform: scale(.6); opacity: 0;} to { transform: scale(1); opacity: 1;} }
+  @keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-8px);} 75%{transform:translateX(8px);} }
+  @keyframes pulseGood { 0%{transform:scale(1);} 50%{transform:scale(1.12);} 100%{transform:scale(1);} }
+  @keyframes burst {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(.4); opacity: 0; }
+  }
+  .wiggle { animation: shake .5s; }
+</style>
+<style id="d3v1">
+.bigBtn{min-height:80px;font-size:1.6rem}
+.bigBtn.green{box-shadow:inset 0 3px 0 #ffffff73,inset 0 -8px 12px #00000029,0 7px 0 #2a8c38,0 14px 22px #141e3233}
+.bigBtn.blue{box-shadow:inset 0 3px 0 #ffffff73,inset 0 -8px 12px #00000029,0 7px 0 #1f6db0,0 14px 22px #141e3233}
+.bigBtn.pink{box-shadow:inset 0 3px 0 #ffffff73,inset 0 -8px 12px #00000029,0 7px 0 #c2446c,0 14px 22px #141e3233}
+.bigBtn:active{transform:translateY(5px);box-shadow:inset 0 2px 0 #ffffff59,0 2px 0 #00000033}
+.sectionBtn{min-height:96px;border-radius:24px;box-shadow:inset 0 3px 0 #ffffff59,inset 0 -8px 12px #00000024,0 7px 0 #00000029,0 14px 22px #141e322e}
+.sectionBtn:active{transform:translateY(4px);box-shadow:inset 0 2px 0 #ffffff40,0 2px 0 #00000029}
+.miniBtn,.backBtn{min-height:52px;font-size:1.3rem;box-shadow:inset 0 2px 0 #fff,0 4px 0 #e3ddd0,0 8px 14px #141e3226}
+.navArrow{width:64px!important;height:64px!important;font-size:1.8rem;box-shadow:inset 0 2px 0 #fff,0 5px 0 #e3ddd0,0 10px 16px #141e3229}
+.card{box-shadow:inset 0 3px 0 #fff,0 10px 0 #efe9dc,0 20px 30px #00000024}
+.choiceCard{box-shadow:inset 0 2px 0 #fff,0 5px 0 #eee7d8,0 10px 16px #141e3224}
+</style><style id="d3v2">
+.sectionBtn .meta small{font-size:1.15rem!important}
+.miniBtn,.backBtn{font-size:1.45rem;min-height:58px}
+</style></head>
+<body>
+
+<div id="loader">
+  <img src="assets/img/mascot.webp" alt="كتكوت">
+  <p>جاري التحميل…</p>
+</div>
+<div id="errbar"></div>
+
+<div id="app" style="visibility:hidden">
+  <header>
+    <button class="backBtn" id="homeBtn" style="visibility:hidden">🏠 الرئيسية</button>
+    <div id="starsBar">⭐ <span id="totalStars">0</span></div>
+  </header>
+  <main id="screen"></main>
+</div>
+
+<div id="mascot">
+  <div id="bubble"></div>
+  <img id="mascotImg" src="assets/img/mascot.webp" alt="كتكوت">
+</div>
+
+<div id="winOverlay">
+  <div class="bigStars">⭐⭐⭐</div>
+  <h2>مبروك يا أسامة!</h2>
+  <p id="winText">كسبت كل النجوم!</p>
+  <button class="bigBtn green" id="againBtn">🎮 العب تاني</button>
+  <button class="bigBtn blue" id="winHomeBtn">🏠 الرئيسية</button>
+</div>
+
+<script>
+"use strict";
+
+/* ================= DATA ================= */
+const SECTIONS = {
+  animals: {
+    title: "الحيوانات", icon: "lion", btnClass: "",
+    intro: "intro_animals", quizIntro: "quiz_animals",
+    learnHint: "دوس على الحيوان عشان تسمع اسمه",
+    items: [
+      ["cat","قطة"],["dog","كلب"],["lion","أسد"],["elephant","فيل"],["monkey","قرد"],
+      ["horse","حصان"],["cow","بقرة"],["duck","بطة"],["rabbit","أرنب"],["bear","دب"],
+      ["giraffe","زرافة"],["fish","سمكة"],["chicken","فرخة"],["camel","جمل"],["sheep","خروف"]
+    ]
+  },
+  body: {
+    title: "جسمي", icon: "hand", btnClass: "green",
+    intro: "intro_body", quizIntro: "quiz_body",
+    learnHint: "دوس على الصورة عشان تسمع اسمها",
+    items: [
+      ["eye","عيني"],["ear","وداني"],["nose","مناخيري"],["mouth","بُقي"],["tongue","لساني"],
+      ["hand","إيدي"],["leg","رجلي"],["foot","قدمي"],["tooth","سناني"],["head","راسي"]
+    ]
+  },
+  feelings: {
+    title: "مشاعري", icon: "happy", btnClass: "pink",
+    intro: "intro_feelings", quizIntro: "quiz_feelings",
+    learnHint: "دوس على الوش عشان تعرف بيحس بإيه",
+    items: [
+      ["happy","مبسوط"],["sad","زعلان"],["angry","غضبان"],["scared","خايف"],
+      ["sleepy","نعسان"],["surprised","متفاجئ"],["sick","عيان"],["tired","تعبان"]
+    ]
+  }
+};
+const FIXED_AUDIO = ["intro_home","intro_animals","intro_body","intro_feelings",
+  "quiz_animals","quiz_body","quiz_feelings","win","round_done",
+  "praise1","praise2","praise3","praise4","praise5","praise6",
+  "wrong1","wrong2","wrong3",
+  "char_hi","char_repeat","char_yousaid","char_tap","char_letsgo","char_watch","char_yourturn"];
+
+/* ================= STATE ================= */
+const $ = s => document.querySelector(s);
+const screen = $("#screen");
+const app = $("#app");
+let stars = {};
+try { stars = JSON.parse(localStorage.getItem("osamaAnimalsStars") || "{}"); } catch(e) { stars = {}; }
+let currentSection = null;
+let learnIndex = 0;
+let idleTimer = null;
+let idleAlt = false;
+let speechLock = Promise.resolve();
+
+/* ================= AUDIO ================= */
+const AU = new Audio();
+AU.preload = "auto";
+
+function bubble(text) {
+  const b = $("#bubble");
+  if (!text) { b.classList.remove("show"); return; }
+  b.textContent = text;
+  b.classList.remove("show"); void b.offsetWidth; b.classList.add("show");
+}
+
+function speak(key, text) {
+  speechLock = speechLock.then(() => new Promise(res => {
+    bubble(text || "");
+    $("#mascot").classList.add("talking");
+    const done = () => { $("#mascot").classList.remove("talking"); res(); };
+    AU.onended = done;
+    AU.onerror = () => { showErr("الصوت مش راضي يشتغل. اتأكد من النت وافتح التطبيق تاني."); done(); };
+    AU.src = "assets/audio/" + key + ".mp3";
+    const p = AU.play();
+    if (p) p.catch(() => done());
+    setTimeout(done, 15000); // safety
+  }));
+  return speechLock;
+}
+
+function randOf(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function praise() { return speak("praise" + (1 + Math.floor(Math.random()*6)), randOf(["برافو عليك!","أحسنت!","عاش يا بطل!","ممتاز!","رااائع!","أنت شاطر جداً!"])); }
+function oops()   { return speak("wrong" + (1 + Math.floor(Math.random()*3)), randOf(["لأ يا حبيبي، حاول تاني","مش دي، جرب مرة تانية","قريب! حاول تاني"])); }
+
+/* ================= STARS ================= */
+function saveStars() { try { localStorage.setItem("osamaAnimalsStars", JSON.stringify(stars)); } catch(e){} }
+function addStar(sec) { stars[sec] = (stars[sec] || 0) + 1; saveStars(); renderStars(); }
+function renderStars() {
+  let t = 0; for (const k in stars) t += stars[k];
+  $("#totalStars").textContent = t;
+}
+function confetti(x, y, n) {
+  n = n || 10;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("span");
+    s.className = "starBit";
+    s.textContent = randOf(["⭐","🌟","✨","🎉"]);
+    s.style.left = x + "px"; s.style.top = y + "px";
+    s.style.setProperty("--dx", (Math.random()*240 - 120) + "px");
+    s.style.setProperty("--dy", (-(40 + Math.random()*180)) + "px");
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 950);
+  }
+}
+
+/* ================= IDLE (re-engage) ================= */
+function resetIdle() {
+  if (idleTimer) clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => {
+    idleAlt = !idleAlt;
+    speak(idleAlt ? "char_tap" : "char_yourturn", idleAlt ? "دوس على الصورة عشان تسمع" : "دورك يا بطل!");
+    resetIdle();
+  }, 12000);
+}
+document.addEventListener("pointerdown", resetIdle, { passive: true });
+
+/* ================= ERROR BANNER ================= */
+let errShown = false;
+function showErr(msg) {
+  if (errShown) return; errShown = true;
+  const e = $("#errbar"); e.textContent = msg; e.style.display = "block";
+  setTimeout(() => { e.style.display = "none"; errShown = false; }, 6000);
+}
+window.addEventListener("error", ev => {
+  if (ev && ev.target && (ev.target.tagName === "IMG" || ev.target.tagName === "SOURCE")) {
+    showErr("في صورة مش راضية تفتح. اتأكد من النت أول مرة.");
+  }
+}, true);
+
+/* ================= NAV ================= */
+function goHome() { currentSection = null; $("#homeBtn").style.visibility = "hidden"; renderHome(); }
+$("#homeBtn").addEventListener("click", () => { AU.pause(); goHome(); });
+$("#winHomeBtn").addEventListener("click", () => { $("#winOverlay").classList.remove("show"); goHome(); });
+$("#againBtn").addEventListener("click", () => { $("#winOverlay").classList.remove("show"); if (currentSection) startQuiz(currentSection); });
+
+/* ================= SCREENS ================= */
+function renderSplash() {
+  $("#homeBtn").style.visibility = "hidden";
+  screen.innerHTML = `
+    <div class="splash">
+      <h1>أهلاً يا أسامة! 👋</h1>
+      <p class="sub">أنا كتكوت، وهنلعب ونتعلم مع بعض</p>
+      <button class="bigBtn" id="startBtn">يلا نبدأ! 🎈</button>
+    </div>`;
+  $("#startBtn").addEventListener("click", () => {
+    resetIdle();
+    speak("char_letsgo", "يلا بينا نبدأ!");
+    speak("char_hi", "أنا كتكوت! تعالى نلعب ونتعلم مع بعض يا أسامة");
+    renderHome();
+  }, { once: true });
+}
+
+function renderHome() {
+  $("#homeBtn").style.visibility = "hidden";
+  let html = `<h1 class="screenTitle">عايز تتعلم إيه النهاردة؟</h1>`;
+  for (const key of Object.keys(SECTIONS)) {
+    const s = SECTIONS[key];
+    const st = stars[key] || 0;
+    html += `
+      <button class="bigBtn ${s.btnClass} sectionBtn" data-sec="${key}">
+        <img src="assets/img/${s.icon}.webp" alt="">
+        <span class="meta"><span>${s.title}</span><small>⭐ ${st} نجمة</small></span>
+      </button>`;
+  }
+  screen.innerHTML = html;
+  screen.querySelectorAll(".sectionBtn").forEach(b =>
+    b.addEventListener("click", () => openSection(b.dataset.sec)));
+}
+
+function openSection(key) {
+  currentSection = key;
+  learnIndex = 0;
+  const s = SECTIONS[key];
+  speak(s.intro, "يلا نتعلم " + s.title + "!");
+  renderLearn(key, true);
+}
+
+function renderLearn(secKey, first) {
+  $("#homeBtn").style.visibility = "visible";
+  const s = SECTIONS[secKey];
+  const [key, label] = s.items[learnIndex];
+  screen.innerHTML = `
+    <h1 class="screenTitle">${s.title}</h1>
+    <div class="learnWrap">
+      <button class="navArrow" id="prevBtn" aria-label="اللي قبله">‹</button>
+      <div class="card" id="learnCard">
+        <img id="learnImg" src="assets/img/${key}.webp" alt="${label}">
+        <div class="label">${label}</div>
+      </div>
+      <button class="navArrow" id="nextBtn" aria-label="اللي بعده">›</button>
+    </div>
+    <div class="learnBtns">
+      <button class="miniBtn" id="hearBtn">🔊 اسمع تاني</button>
+      <button class="miniBtn" id="repeatBtn">🎤 قول ورايا</button>
+      <button class="miniBtn" id="playBtn">🎮 يلا نلعب</button>
+    </div>`;
+  const [k2, l2] = s.items[learnIndex];
+  speak("name_" + k2, l2);
+  $("#learnCard").addEventListener("click", ev => {
+    const r = $("#learnCard").getBoundingClientRect();
+    confetti(r.left + r.width/2, r.top + r.height/2, 4);
+    speak("name_" + k2, l2);
+  });
+  $("#hearBtn").addEventListener("click", () => speak("name_" + k2, l2));
+  $("#repeatBtn").addEventListener("click", () => {
+    speak("char_repeat", "دلوقتي دورك! قول ورايا!");
+    speak("name_" + k2, l2).then(() => new Promise(r => setTimeout(r, 2600)))
+      .then(() => { speak("char_yousaid", "جامد! انت قلتها صح!"); addStar(secKey); });
+  });
+  $("#playBtn").addEventListener("click", () => startQuiz(secKey));
+  $("#nextBtn").addEventListener("click", () => { learnIndex = (learnIndex + 1) % s.items.length; renderLearn(secKey); });
+  $("#prevBtn").addEventListener("click", () => { learnIndex = (learnIndex - 1 + s.items.length) % s.items.length; renderLearn(secKey); });
+}
+
+/* ================= QUIZ ================= */
+const QUESTIONS_PER_ROUND = 5;
+let quiz = null;
+
+function startQuiz(secKey) {
+  const s = SECTIONS[secKey];
+  const pool = s.items.slice();
+  // pick questions
+  const order = pool.map((_, i) => i).sort(() => Math.random() - .5).slice(0, Math.min(QUESTIONS_PER_ROUND, pool.length));
+  quiz = { secKey, order, q: 0, correct: 0 };
+  speak(s.quizIntro, "يلا نلعب! هسألك وتدور على الصح");
+  setTimeout(() => renderQuestion(), 300);
+}
+
+function renderQuestion() {
+  const s = SECTIONS[quiz.secKey];
+  const itemIdx = quiz.order[quiz.q];
+  const [key, label] = s.items[itemIdx];
+  // distractors
+  const others = s.items.map((_, i) => i).filter(i => i !== itemIdx).sort(() => Math.random() - .5).slice(0, 2);
+  const opts = [itemIdx, ...others].sort(() => Math.random() - .5);
+  let dots = "";
+  for (let i = 0; i < quiz.order.length; i++) dots += `<span class="${i < quiz.q ? "done" : ""}"></span>`;
+  screen.innerHTML = `
+    <h1 class="screenTitle">${s.title}: سؤال ${quiz.q + 1} من ${quiz.order.length}</h1>
+    <div class="promptBar">
+      <span class="qtext" id="qText">اسمع السؤال…</span>
+      <button class="rep" id="repBtn" aria-label="اسمع السؤال تاني">🔊</button>
+    </div>
+    <div class="choices">
+      ${opts.map(i => `
+        <div class="choiceCard" data-i="${i}">
+          <img src="assets/img/${s.items[i][0]}.webp" alt="${s.items[i][1]}">
+          <div class="clabel">${s.items[i][1]}</div>
+        </div>`).join("")}
+    </div>
+    <div class="progressDots">${dots}</div>`;
+  const askText = askLabel(s, itemIdx);
+  $("#qText").textContent = askText;
+  speak("ask_" + key, askText);
+  $("#repBtn").addEventListener("click", () => speak("ask_" + key, askText));
+  screen.querySelectorAll(".choiceCard").forEach(c => {
+    c.addEventListener("click", () => {
+      const picked = +c.dataset.i;
+      if (picked === itemIdx) {
+        c.classList.add("good");
+        const r = c.getBoundingClientRect();
+        confetti(r.left + r.width/2, r.top + r.height/2, 12);
+        addStar(quiz.secKey);
+        quiz.correct++;
+        praise().then(() => nextQuestion());
+      } else {
+        c.classList.add("bad");
+        oops().then(() => c.classList.remove("bad"));
+      }
+    }, { once: false });
+  });
+}
+
+function askLabel(s, idx) {
+  const [key, label] = s.items[idx];
+  if (s === SECTIONS.feelings) {
+    const m = { happy:"فين اللي مبسوط؟", sad:"فين اللي زعلان؟", angry:"فين اللي غضبان؟", scared:"فين اللي خايف؟",
+                sleepy:"فين اللي نعسان؟", surprised:"فين اللي متفاجئ؟", sick:"فين اللي عيان؟", tired:"فين اللي تعبان؟" };
+    return m[key] || ("فين " + label + "؟");
+  }
+  const flat = { eye:"عينك", ear:"ودانك", nose:"مناخيرك", mouth:"بُقك", tongue:"لسانك", hand:"إيدك",
+                 leg:"رجلك", foot:"قدمك", tooth:"سنانك", head:"راسك" };
+  if (s === SECTIONS.body && flat[key]) return "فين " + flat[key] + "؟";
+  const definite = { cat:"القطة", dog:"الكلب", lion:"الأسد", elephant:"الفيل", monkey:"القرد", horse:"الحصان",
+                     cow:"البقرة", duck:"البطة", rabbit:"الأرنب", bear:"الدب", giraffe:"الزرافة", fish:"السمكة",
+                     chicken:"الفرخة", camel:"الجمل", sheep:"الخروف" };
+  return "فين " + (definite[key] || label) + "؟";
+}
+
+function nextQuestion() {
+  quiz.q++;
+  if (quiz.q >= quiz.order.length) endRound();
+  else renderQuestion();
+}
+
+function endRound() {
+  $("#winText").textContent = "جاوبت " + quiz.correct + " من " + quiz.order.length + " صح!";
+  $("#winOverlay").classList.add("show");
+  speak("round_done", "خلصت الجولة! شاطر أوي يا أسامة!");
+  speak("win", "مبروووك! أنت بطل!");
+  const w = $("#winOverlay").getBoundingClientRect();
+  confetti(w.width/2, w.height/2, 24);
+}
+
+/* ================= BACKGROUND ASSET CACHING ================= */
+function assetList() {
+  const list = ["assets/img/mascot.webp", "icons/icon-192.png", "icons/icon-512.png"];
+  for (const secKey of Object.keys(SECTIONS)) {
+    for (const [key] of SECTIONS[secKey].items) {
+      list.push("assets/img/" + key + ".webp");
+      list.push("assets/audio/name_" + key + ".mp3");
+      list.push("assets/audio/ask_" + key + ".mp3");
+    }
+    list.push("assets/img/" + SECTIONS[secKey].icon + ".webp");
+  }
+  for (const f of FIXED_AUDIO) list.push("assets/audio/" + f + ".mp3");
+  return list;
+}
+function warmCache() {
+  // fetch through the service worker so everything works offline after first load
+  const list = assetList();
+  let i = 0;
+  const step = () => {
+    if (i >= list.length) return;
+    const batch = list.slice(i, i + 4); i += 4;
+    Promise.all(batch.map(u => fetch(u).catch(() => null))).then(() => setTimeout(step, 120));
+  };
+  step();
+}
+
+/* ================= SW + BOOT ================= */
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => showErr("التخزين للأوفلاين مش متاح، بس التطبيق شغال بالنت."));
+}
+function bootScreen() {
+  renderStars();
+  if (location.hash === "#home") renderHome();
+  else if (location.hash === "#learn") { currentSection = "animals"; $("#homeBtn").style.visibility = "visible"; renderLearn("animals"); }
+  else if (location.hash === "#quiz") { currentSection = "animals"; startQuiz("animals"); }
+  else renderSplash();
+}
+window.addEventListener("load", () => {
+  bootScreen();
+  app.style.visibility = "visible";
+  setTimeout(() => { $("#loader").classList.add("hide"); warmCache(); }, 400);
+});
+setTimeout(() => { // loader safety
+  $("#loader").classList.add("hide");
+  app.style.visibility = "visible";
+  if (!screen.innerHTML) bootScreen();
+}, 6000);
+</script>
+<a href="assets/credits.html" style="display:block;text-align:center;font-size:12px;opacity:.6;padding:8px">حقوق الصور</a><script id="d3fit">(function(){var MIN=17,TAP=48,Q=0,SKIP='.leaflet-container,.leaflet-container *,script,style,svg,svg *,canvas,code,pre';
+function fix(root){try{var els=(root||document.body).querySelectorAll('*');for(var i=0;i<els.length;i++){var e=els[i];if(e.closest&&e.closest(SKIP)&&!e.closest('#sh,#ml,#cs,#ls,#ex,#bar,#panel,#topbar'))continue;
+var hasText=false;for(var n=e.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&n.nodeValue.trim()){hasText=true;break}}
+if(hasText){var fs=parseFloat(getComputedStyle(e).fontSize);if(fs&&fs<MIN){e.style.setProperty('font-size',MIN+'px','important')}}
+var t=e.tagName;if(t==='BUTTON'||t==='SELECT'||(t==='INPUT'&&e.type!=='checkbox'&&e.type!=='radio'&&e.type!=='range'&&e.type!=='hidden')||e.getAttribute('role')==='button'){var h=e.getBoundingClientRect().height;if(h>0&&h<TAP&&!e.closest('.leaflet-control')){e.style.setProperty('min-height',TAP+'px','important')}}}}catch(x){}}
+function sched(){if(Q)return;Q=1;requestAnimationFrame(function(){Q=0;fix()})}
+function start(){fix();try{new MutationObserver(sched).observe(document.body,{childList:true,subtree:true})}catch(x){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();window.addEventListener('resize',sched)})();
+</script></body>
+</html>

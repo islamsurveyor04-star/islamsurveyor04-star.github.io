@@ -1,0 +1,11 @@
+{
+ "name": "برنامج المواسير الخفيف",
+ "description": "برنامج خفيف لشبكات المواسير: استيراد من ArcGIS Pro وتعديل وتصدير Shapefile بنفس الإحداثيات والأكواد.",
+ "size_kb": 39.3,
+ "url": "https://pipes-ar.surge.sh",
+ "offline": true,
+ "files": [
+  "index.html",
+  "sw.js"
+ ]
+}

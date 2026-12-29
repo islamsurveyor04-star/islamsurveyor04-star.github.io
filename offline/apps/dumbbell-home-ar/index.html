@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تمرين البيت بالدمبل</title>
+<meta name="theme-color" content="#f2f6fb">
+<meta name="description" content="برنامج تمرين منزلي بالدمبل: 3 أيام في الأسبوع، مؤقت راحة، وتسجيل للأوزان على جهازك.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-ico" aria-hidden="true">🏋️</span><span>تمرين البيت بالدمبل</span></div>
+  <button type="button" id="installBtn" class="install" hidden>تثبيت كتطبيق</button>
+</header>
+
+<main id="app" class="app"></main>
+
+<nav class="tabs" id="tabs">
+  <button type="button" class="tab is-on" data-tab="today"><span class="tab-ico">📅</span><span>النهاردة</span></button>
+  <button type="button" class="tab" data-tab="plan"><span class="tab-ico">📋</span><span>البرنامج</span></button>
+  <button type="button" class="tab" data-tab="log"><span class="tab-ico">📈</span><span>السجل</span></button>
+  <button type="button" class="tab" data-tab="settings"><span class="tab-ico">⚙️</span><span>الإعدادات</span></button>
+</nav>
+
+<div class="rest" id="rest" hidden>
+  <div class="rest-box">
+    <div class="rest-label">راحة</div>
+    <div class="rest-time" id="restTime">01:15</div>
+    <div class="rest-bar"><div class="rest-fill" id="restFill"></div></div>
+    <div class="rest-next" id="restNext"></div>
+    <div class="rest-btns">
+      <button type="button" class="btn btn-ghost" id="restMinus">−15 ث</button>
+      <button type="button" class="btn btn-primary" id="restSkip">تخطي الراحة</button>
+      <button type="button" class="btn btn-ghost" id="restPlus">+15 ث</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

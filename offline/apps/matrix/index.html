@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المصفوفة — سبع مجالات</title>
+<meta name="theme-color" content="#eefaf3">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<style>
+:root{color-scheme:only light;
+  --bg1:#eefaf3; --bg2:#dcf5e8; --card:#ffffff; --card2:#f2fdf7;
+  --line:rgba(6,60,42,.12); --txt:#07281d; --muted:#3f6f5c;
+  --accent:#0f9d58; --accent2:#0b7c45; --gold:#b8860b; --shadow:0 10px 24px rgba(6,60,42,.14);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{color-scheme:only light;background:#eefaf3}
+body{
+  font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif;
+  background:radial-gradient(1200px 700px at 50% -10%, var(--bg2), var(--bg1) 70%);
+  color:var(--txt); min-height:100vh; padding:14px 12px 34px; line-height:1.6;
+}
+.wrap{max-width:620px;margin:0 auto}
+header.top{display:flex;align-items:center;gap:12px;margin:4px 2px 14px}
+.logo{
+  width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+  font-size:26px;font-weight:800;color:#04160f;
+  background:linear-gradient(160deg,var(--accent),var(--accent2));
+  box-shadow:0 8px 18px rgba(15,157,88,.35), inset 0 -3px 0 rgba(0,0,0,.18);
+}
+header h1{font-size:23px;margin:0;font-weight:800;letter-spacing:.2px}
+header p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.icon-btn{
+  margin-inline-start:auto;width:48px;height:48px;border-radius:14px;font-size:20px;
+  background:var(--card);color:var(--txt);border:1px solid var(--line);cursor:pointer;
+  box-shadow:var(--shadow)
+}
+.progress-card{
+  display:flex;align-items:center;gap:14px;background:linear-gradient(150deg,var(--card2),var(--card));
+  border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow);margin-bottom:14px;
+}
+.ring{
+  --p:0; flex:0 0 auto;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--accent) calc(var(--p)*1%), rgba(6,60,42,.10) 0);
+  position:relative;
+}
+.ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--card)}
+.ring b{position:relative;font-size:26px;font-weight:800}
+.ring small{position:relative;display:block;font-size:11px;color:var(--muted);margin-top:-4px;text-align:center}
+.progress-info{flex:1;min-width:0}
+.progress-info h2{margin:0 0 8px;font-size:17px;font-weight:800}
+.bar{height:14px;border-radius:9px;background:rgba(6,60,42,.10);overflow:hidden}
+.fill{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .35s ease}
+.progress-info p{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.sect-title{display:flex;align-items:center;gap:8px;margin:18px 4px 9px}
+.sect-title h2{margin:0;font-size:17px;font-weight:800}
+.sect-title span{font-size:12px;color:var(--muted);margin-inline-start:auto}
+.card{
+  background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow);
+}
+.card.is-done{border-color:rgba(15,157,88,.55)}
+.card-head{display:flex;align-items:flex-start;gap:11px}
+.emoji{
+  width:48px;height:48px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;font-size:24px;
+  background:rgba(15,157,88,.12);border:1px solid var(--line)
+}
+.titles{flex:1;min-width:0}
+.titles h3{margin:0;font-size:18px;font-weight:800}
+.titles .min{margin:3px 0 0;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:11px 0 10px}
+.chip{
+  font-size:13px;padding:6px 11px;border-radius:11px;background:rgba(15,157,88,.10);
+  border:1px solid var(--line);color:var(--txt)
+}
+.chip b{color:var(--accent)}
+.note{margin:0 0 10px;font-size:13px;color:var(--muted);border-inline-start:3px solid var(--line);padding-inline-start:9px}
+.done{
+  width:100%;height:54px;border-radius:16px;border:1px solid var(--line);cursor:pointer;
+  font-family:inherit;font-size:17px;font-weight:800;color:var(--txt);background:rgba(6,60,42,.05);
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);transition:.15s
+}
+.done:active{transform:translateY(2px)}
+.card.is-done .done{background:linear-gradient(160deg,var(--accent),var(--accent2));color:#04160f;border-color:transparent}
+.pri{padding:0;overflow:hidden}
+.pri-item{display:flex;align-items:center;gap:11px;padding:13px 14px;border-bottom:1px solid var(--line)}
+.pri-item:last-child{border-bottom:0}
+.pri-num{
+  width:34px;height:34px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;
+  font-size:15px;font-weight:800;background:rgba(15,157,88,.14);border:1px solid var(--line);color:var(--accent)
+}
+.pri-txt{flex:1;font-size:15px;font-weight:700}
+.pri-check{
+  width:44px;height:44px;flex:0 0 auto;border-radius:12px;border:1px solid var(--line);
+  background:transparent;color:var(--txt);font-size:19px;cursor:pointer
+}
+.pri-item.on .pri-txt{text-decoration:line-through;color:var(--muted)}
+.pri-item.on .pri-check{background:linear-gradient(160deg,var(--accent),var(--accent2));color:#04160f;border-color:transparent}
+.log-item{display:flex;gap:10px;padding:11px 2px;border-bottom:1px dashed var(--line);font-size:14px}
+.log-item:last-child{border-bottom:0}
+.log-time{flex:0 0 auto;font-size:12px;color:var(--gold);font-weight:800;padding-top:2px;min-width:58px}
+.week{margin-top:16px;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow)}
+.week h3{margin:0 0 10px;font-size:16px}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{border-radius:13px;padding:8px 2px;text-align:center;border:1px solid var(--line);background:rgba(6,60,42,.05)}
+.day span{display:block;font-size:11px;color:var(--muted)}
+.day b{font-size:15px;font-weight:800}
+.day.full{background:linear-gradient(160deg,var(--accent),var(--accent2));border-color:transparent;color:#04160f}
+.day.full span{color:rgba(4,22,15,.75)}
+.day.today{outline:2px solid var(--gold);outline-offset:1px}
+footer{margin:18px 4px 0;font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
+footer b{color:var(--accent)}
+
+.plan{padding:14px}
+.plan-top{display:flex;align-items:center;gap:12px}
+.plan-day{flex:0 0 auto;width:76px;height:76px;border-radius:20px;display:grid;place-items:center;background:rgba(15,157,88,.14);border:1px solid var(--line);line-height:1.1;text-align:center}
+.plan-day b{font-size:26px;font-weight:800;color:var(--accent)}
+.plan-day small{font-size:11px;color:var(--muted)}
+.plan-mid{flex:1;min-width:0}
+.plan-mid h3{margin:0;font-size:16px;font-weight:800}
+.plan-mid p{margin:5px 0 0;font-size:13.5px;color:var(--muted)}
+.plan-nums{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.plan-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:12px 0 4px}
+.pg{border-radius:7px;text-align:center;font-size:11px;padding:6px 0;border:1px solid var(--line);color:var(--muted);background:rgba(6,60,42,.04)}
+.pg.mid{background:rgba(255,209,102,.20);color:var(--txt)}
+.pg.good{background:rgba(15,157,88,.24);color:var(--txt)}
+.pg.full{background:linear-gradient(160deg,var(--accent),var(--accent2));color:#04160f;font-weight:800;border-color:transparent}
+.pg.today{outline:2px solid var(--gold);outline-offset:1px}
+.pg.future{opacity:.32}
+.plan-legend{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.plan-weeks{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.plan-weeks summary{cursor:pointer;font-size:14px;font-weight:800;color:var(--accent)}
+.pw{padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.pw:last-child{border-bottom:0}
+.pw b{color:var(--accent)}
+.pw.now{background:rgba(15,157,88,.09);border-radius:12px;padding:9px 10px}
+.pw .d{color:var(--muted);font-size:12px}
+.plan-foot{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.95}
+.plan-foot a{color:var(--accent);font-weight:800;text-decoration:none}
+.plan-restart{background:none;border:0;color:var(--accent);font:inherit;font-weight:800;padding:0;cursor:pointer;text-decoration:underline}
+.install{display:none;align-items:center;gap:7px;font-family:inherit;font-size:12.5px;font-weight:700;
+color:#0b4a33;background:#ffffff;border:1px solid rgba(6,60,42,.16);border-radius:999px;padding:8px 14px;
+cursor:pointer;box-shadow:0 4px 12px rgba(6,60,42,.10);line-height:1}
+.install.show{display:inline-flex}
+.install svg{width:15px;height:15px;flex:0 0 auto}
+header.top .install{margin-inline-start:auto}
+/* HARD-LIGHT */
+html,body{background-color:#eefaf3;color:#07281d}
+.card,.progress-card,.week{background-color:#ffffff}
+.plan-day{background-color:#eaf8f0}
+.chip,.pg,.day{background-color:#f1faf6}
+
+/* المشاريع */
+.proj{padding:0}
+.proj .p-row{display:flex;flex-direction:column;gap:7px;padding:14px;border-bottom:1px solid var(--line);background-color:#ffffff}
+.proj .p-row:last-child{border-bottom:0}
+.proj .p-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.proj .p-name{font-size:15.5px;font-weight:800;line-height:1.4}
+.proj .p-pill{margin-inline-start:auto;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background-color:#eaf8f0;color:var(--accent2);border:1px solid rgba(15,157,88,.24);white-space:nowrap}
+.proj .p-line{display:flex;align-items:baseline;gap:7px;font-size:13.5px;line-height:1.55}
+.proj .p-k{flex:0 0 auto;white-space:nowrap;color:var(--muted);font-weight:700}
+.proj .p-v{flex:1;min-width:0;font-weight:600}
+.proj .p-empty{padding:16px 14px;color:var(--muted);font-size:13.5px;line-height:1.75}
+@media(max-width:420px){.proj .p-k{font-size:12.5px}.proj .p-v{font-size:13px}}
+
+.proj-more{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:12px 14px;border-radius:16px;background-color:#ffffff;border:1px solid var(--line);color:var(--accent2);font-weight:800;font-size:13.5px;text-decoration:none;box-shadow:0 6px 14px rgba(6,60,42,.07)}
+.proj-more svg{width:18px;height:18px;flex:0 0 18px}
+.proj-more .hint{margin-inline-start:auto;font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.proj-rest{padding:0;margin-top:10px}
+.proj-rest>summary{list-style:none;cursor:pointer;padding:14px;font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.proj-rest>summary::-webkit-details-marker{display:none}
+.proj-rest>summary .arw{width:18px;height:18px;flex:0 0 18px;transition:transform .2s;color:var(--accent2)}
+.proj-rest[open]>summary .arw{transform:rotate(180deg)}
+.proj-rest>summary .cnt{margin-inline-start:auto;font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+.p-group{border-top:1px solid var(--line);padding:4px 14px 8px}
+.p-group h4{margin:10px 0 2px;font-size:12.5px;color:var(--accent2);font-weight:800}
+.p-mini{padding:8px 0;border-bottom:1px solid var(--line)}
+.p-mini:last-child{border-bottom:0}
+.p-mini b{display:block;font-size:13.5px;line-height:1.45}
+.p-mini small{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin-top:2px}
+.parked{padding:0}
+.parked details{border-bottom:1px solid var(--line)}
+.parked details:last-child{border-bottom:0}
+.parked summary{list-style:none;cursor:pointer;padding:13px 14px;font-weight:800;font-size:13.5px;display:flex;align-items:center;gap:8px;line-height:1.45}
+.parked summary::-webkit-details-marker{display:none}
+.parked summary .tag{margin-inline-start:auto;font-size:11px;font-weight:700;color:#8a5a00;background-color:#fdf3dd;border:1px solid #f0dcae;border-radius:999px;padding:2px 9px;white-space:nowrap;flex:0 0 auto}
+.parked summary .ch{width:16px;height:16px;flex:0 0 16px;color:var(--muted);transition:transform .2s}
+.parked details[open] summary .ch{transform:rotate(180deg)}
+.parked .p-body{padding:0 14px 13px}
+.parked .p-line{display:flex;gap:7px;font-size:12.5px;line-height:1.6;margin-top:4px}
+.parked .p-k{flex:0 0 auto;white-space:nowrap;color:var(--muted);font-weight:700}
+.parked .p-v{flex:1;min-width:0}
+@media(max-width:420px){.proj-more{font-size:12.5px}.proj-more .hint{font-size:11px}.parked .p-k{font-size:11.5px}.parked .p-v{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">٧</div>
+    <div>
+      <h1>المصفوفة</h1>
+      <p id="todayLabel">—</p>
+    </div>
+    <button class="install" id="installBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="m8 9 4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>ثبّت التطبيق</button>
+  </header>
+
+  <section class="progress-card">
+    <div class="ring" id="ring"><div><b id="ringNum">٠</b><small>من ٧</small></div></div>
+    <div class="progress-info">
+      <h2>النهاردة كام من ٧</h2>
+      <div class="bar"><div class="fill" id="barFill"></div></div>
+      <p id="note">ابدأ بواحد بس.</p>
+    </div>
+  </section>
+
+  <div class="sect-title"><h2>خطة ٣٠ يوم</h2><span id="planWhen">—</span></div>
+  <section class="card plan" id="planCard">
+    <div class="plan-top">
+      <div class="plan-day"><b id="planDay">١</b><small>من ٣٠</small></div>
+      <div class="plan-mid">
+        <h3 id="planWeekTitle">—</h3>
+        <p id="planRaise">—</p>
+      </div>
+    </div>
+    <div class="plan-nums" id="planNums"></div>
+    <div class="plan-grid" id="planGrid"></div>
+    <p class="plan-legend">كل مربع يوم، والرقم اللي جواه = كام مجال خلصت فيه من ٧. الحد الأدنى في الكروت تحت بيتغيّر لوحده مع الأسبوع.</p>
+    <details class="plan-weeks"><summary>الأسابيع الأربعة وإيه اللي بيتغيّر فيها</summary><div id="planWeeksList"></div></details>
+    <p class="plan-foot">الورقة الكاملة: أفضل نسخة من حياتي · <span id="planStartWrap">لو الخطة لسه ما بدأتش: <button class="plan-restart" data-start="1">ابدأ من النهاردة</button></span></p>
+  </section>
+
+  <div class="sect-title"><h2>أولويات النهاردة</h2><span id="priDate"></span></div>
+  <section class="card pri" id="priList"></section>
+
+  <div class="sect-title"><h2>السبع مجالات</h2><span>حد أدنى يومي</span></div>
+  <main id="list"></main>
+
+  <div class="sect-title"><h2>المشاريع</h2><span>شغل وفلوس · الموجة الأولى</span></div>
+  <a class="proj-more" href="https://files.instinct.com/07f9z073on1p" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M21 3 11 13"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>
+    <span class="lbl">لوحة المشاريع الكاملة</span><span class="hint">٤٠ مشروع بالتفاصيل</span>
+  </a>
+  <section class="card proj" id="projList"></section>
+
+  <details class="card proj-rest" id="projRest">
+    <summary>
+      <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      باقي المشاريع<span class="cnt"></span>
+    </summary>
+    <div id="projRestBody"></div>
+  </details>
+
+  <div class="sect-title"><h2>مركون</h2><span>متوقف بسبب · وشرط الرجوع</span></div>
+  <section class="card proj parked" id="projParked"></section>
+
+  <div class="sect-title"><h2>سجل «بتعمل إيه دلوقتي؟»</h2><span id="logUpd"></span></div>
+  <section class="card" id="logList"></section>
+
+  <div class="sect-title"><h2>المقارنة بالخطة</h2><span>من السجل</span></div>
+  <section class="card" id="cmp"></section>
+
+  <section class="week">
+    <h3>آخر ٧ أيام</h3>
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <footer>
+    اللوحة دي بتتغذى من <b>إنستنكت</b> مش منك: الأولويات وحالة كل مجال والرقم بيتحدثوا مني أنا.<br>
+    اللي بتعمله انت حاجة واحدة بس: تدوس «تم» على اللي خلصته، وده بيتحفظ على جهازك.<br>
+    الحد الأدنى بيترفع لوحده أسبوع بأسبوع على خطة الـ٣٠ يوم.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var ASPECTS = [
+    {id:'din',     icon:'🕌', name:'الدين',         min:'الفروض الخمسة في وقتها + ورد قرآن ٥ دقايق', num:'٥ فروض + ٥ دقايق'},
+    {id:'sihha',   icon:'💪', name:'الصحة',         min:'نظام الأكل والصيام زي ما هو + تمرين ٣ مرات في الأسبوع', num:'٣ تمرينات/أسبوع'},
+    {id:'shoghl',  icon:'🛠️', name:'الشغل والفلوس', min:'ساعة كل يوم على التشطيبات أو الورشة', num:'٦٠ دقيقة'},
+    {id:'social',  icon:'🤝', name:'الاجتماعي',     min:'٣ ردود حقيقية على أصحابك', num:'٣ ردود'},
+    {id:'shakl',   icon:'✨', name:'الشكل',         min:'عناية ٥ دقايق', num:'٥ دقايق'},
+    {id:'thaqafa', icon:'📚', name:'الثقافة',       min:'١٠ دقايق قراءة أو سماع', num:'١٠ دقايق'},
+    {id:'nafsi',   icon:'🧘', name:'النفسي',        min:'٥ دقايق لوحدك من غير موبايل', num:'٥ دقايق'}
+  ];
+  var PLAN_START = '2026-12-09';
+  var PLAN_DAYS = 30;
+  var PLAN_WEEKS = [
+    { n:1, days:'يوم ١–٧', dates:'٩–١٥ ديسمبر', title:'تثبيت الحد الأدنى',
+      raise:'مفيش رفعة الأسبوع ده. الهدف إن السبعة يتمّوا ٥ أيام من ٧.',
+      mins:{
+        din:{min:'صلاة واحدة في وقتها + صفحة قرآن', num:'١ صلاة + صفحة'},
+        shoghl:{min:'٣٠ دقيقة شغل بيجيب فلوس (طلبية أو عرض سعر أو بوست)', num:'٣٠ دقيقة'},
+        social:{min:'رسالة أو مكالمة واحدة لحد بيحبك', num:'١ رسالة'},
+        sihha:{min:'أكل البيت بس من ٧ لـ ٥ + مشي ٢٠ دقيقة', num:'٢٠ دقيقة مشي'},
+        shakl:{min:'١٠ دقايق اهتمام بالشكل قبل ما تنزل', num:'١٠ دقايق'},
+        thaqafa:{min:'١٥ دقيقة تعلّم (أوتوكاد أو إنجليزي)', num:'١٥ دقيقة'},
+        nafsi:{min:'٥ دقايق مراجعة بالليل + نوم قبل ١٢', num:'٥ دقايق + نوم ١٢'}
+      }},
+    { n:2, days:'يوم ٨–١٤', dates:'١٦–٢٢ ديسمبر', title:'رفعة الفلوس',
+      raise:'شغل الفلوس من ٣٠ لـ ٤٥ دقيقة، والـ٤٥ دقيقة لازم يكون فيهم حاجة مكتوبة: عرض سعر أو طلبية أو بوست. الباقي زي ما هو.',
+      mins:{ shoghl:{min:'٤٥ دقيقة شغل بيجيب فلوس، وفيها حاجة مكتوبة (عرض سعر أو طلبية أو بوست)', num:'٤٥ دقيقة'} }},
+    { n:3, days:'يوم ١٥–٢١', dates:'٢٣–٢٩ ديسمبر', title:'رفعة الدين',
+      raise:'صلاة تانية في وقتها، يعني ٢ بدل ١، والورد زي ما هو. الباقي زي ما هو.',
+      mins:{ din:{min:'صلاة ٢ في وقتهم + صفحة قرآن', num:'٢ صلاة + صفحة'} }},
+    { n:4, days:'يوم ٢٢–٢٨', dates:'٣٠ ديسمبر – ٥ يناير', title:'رفعة الصحة',
+      raise:'المشي من ٢٠ لـ ٣٠ دقيقة، وتمرين مقاومة مرة في الأسبوع. الباقي زي ما هو.',
+      mins:{ sihha:{min:'أكل البيت ٧–٥ + مشي ٣٠ دقيقة + تمرين مقاومة مرة', num:'٣٠ دقيقة + تمرين'} }},
+    { n:5, days:'يوم ٢٩–٣٠', dates:'٦ يناير', title:'المراجعة',
+      raise:'نقفل الأرقام: كام يوم من ٣٠، وإيه اللي اتظبط، وإيه اللي نرفعه في الشهر التاني.',
+      mins:{} }
+  ];
+  var WEEK_NAMES = ['الأول','التاني','التالت','الرابع','الأخير'];
+
+  function planStartKey(){ return state.start || PLAN_START; }
+  function parseK(k){ var p=String(k).split('-'); return new Date(+p[0], (+p[1])-1, +p[2]); }
+  function planDayNum(){
+    var s=parseK(planStartKey()), t=parseK(todayK);
+    return Math.floor((t.getTime()-s.getTime())/86400000)+1;
+  }
+  function planWeekIdx(n){
+    if(n<1) return 0;
+    if(n<=7) return 0; if(n<=14) return 1; if(n<=21) return 2; if(n<=28) return 3;
+    return 4;
+  }
+  function planMins(wi){
+    var out={};
+    for(var i=0;i<=wi && i<PLAN_WEEKS.length;i++){
+      var m=PLAN_WEEKS[i].mins||{};
+      for(var k in m){ if(Object.prototype.hasOwnProperty.call(m,k)) out[k]=m[k]; }
+    }
+    return out;
+  }
+  function planDayKeyAt(i){
+    var s=parseK(planStartKey());
+    return key(new Date(s.getFullYear(), s.getMonth(), s.getDate()+i));
+  }
+  var KEY = 'matrix7.v2';
+  var state = {days:{}, mins:{}, pri:{}, theme:'light', start:null};
+  var PROJECTS = [{"num":1,"name":"تنظيف وتجهيز بيانات GIS بالبايثون","category":"خدمات رقمية على منصات","wave":1,"metric":"عدد الطلبات على خمسات","decision":"الاثنين ١٤ ديسمبر","first_step":"افتح خمسات واكتب خدمة تنظيف وتجهيز بيانات GIS بـ ١٠ دولار، وارفع ٣ صور قبل وبعد من شغلك.","test":"خدمة واحدة على خمسات بـ ١٠ دولار، و٣ نماذج قبل وبعد، ورسالة عرض لـ ٥ مكاتب مساحة","cost":"صفر","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":2,"name":"خرائط ولوحات جاهزة للتقارير","category":"خدمات رقمية على منصات","wave":1,"metric":"عدد طلبات اللوحات","decision":"الاثنين ١٤ ديسمبر","first_step":"اعمل خدمة لوحة خرائط جاهزة للتقارير بـ ٥ دولار، وحط ٣ لوحات من شغلك في معرض الخدمة.","test":"خدمة لوحات بـ ٥ دولار، و٣ لوحات من شغلك في معرض الخدمة","cost":"صفر","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":3,"name":"تحويل رسومات AutoCAD إلى GIS","category":"خدمات رقمية على منصات","wave":1,"metric":"عدد طلبات تحويل الملفات","decision":"الاثنين ١٤ ديسمبر","first_step":"اعمل خدمة تحويل رسومات AutoCAD إلى GIS، وحط ملف واحد قبل وبعد.","test":"خدمة تحويل DXF إلى GIS، وملف تجريبي واحد قبل وبعد","cost":"صفر","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":4,"name":"حساب كميات (BOQ) من الرسومات","category":"خدمات رقمية على منصات","wave":1,"metric":"عدد عروض الأسعار المطلوبة","decision":"الاثنين ١٤ ديسمبر","first_step":"اعمل نموذج BOQ لغرفة على شيت واحد، وابعته لـ ٣ مقاولين على واتساب.","test":"نموذج BOQ لغرفة أو سور، وعرضه على ٣ مقاولين","cost":"صفر","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":5,"name":"تطبيق ويب صغير لمحل أو ورشة","category":"خدمات رقمية على منصات","wave":1,"metric":"عدد طلبات عرض السعر","decision":"الاثنين ١٤ ديسمبر","first_step":"افتح المتجر والورشة كدليل شغل، وابعت اللينك لـ ٣ محلات.","test":"فتح المتجر والورشة كدليل شغل، وعرضه على ٣ محلات","cost":"صفر","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":6,"name":"شيتات Excel وGoogle Sheets بأتمتة","category":"خدمات رقمية على منصات","wave":2,"metric":"عدد الشيتات المبيعة","decision":"الأحد ٢٧ ديسمبر","first_step":"نضّف شيت متابعة الإجازات اللي عملته، وابعته لـ ٣ زمايل بسعر ٣٠٠ جنيه.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":7,"name":"إدخال وتفريغ بيانات","category":"خدمات رقمية على منصات","wave":3,"metric":"عدد الطلبات","decision":"قرار الموجة التانية الأول","first_step":"سجل على خمسات وقدّم على ٥ طلبات تفريغ بيانات.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":8,"name":"لوجو وهوية بسيطة بأدوات مجانية","category":"خدمات رقمية على منصات","wave":3,"metric":"عدد اللوجوهات المطلوبة","decision":"قرار الموجة التانية الأول","first_step":"اعمل ٣ نماذج لوجو، واعرضهم على ٣ محلات جديدة بسعر ٣٠٠ جنيه.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":9,"name":"مونتاج فيديو قصير للمحلات","category":"خدمات رقمية على منصات","wave":3,"metric":"عدد الفيديوهات المطلوبة","decision":"قرار الموجة التانية الأول","first_step":"اعمل ريل واحد من شغل الورشة، واعرضه على محلين كعينة.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":10,"name":"تجهيز صور منتجات للمحلات","category":"خدمات رقمية على منصات","wave":3,"metric":"عدد المحلات اللي وافقت","decision":"قرار الموجة التانية الأول","first_step":"صوّر ٥ قطع من الورشة، وظبط خلفيتها، واعرض الخدمة على محلين.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":11,"name":"إدارة صفحة فيسبوك لمحل محلي","category":"خدمات رقمية على منصات","wave":0,"metric":"—","decision":"—","first_step":"","test":"","cost":"","stop_reason":"خطر على حسابك الشخصي: النشر والردود المتكررة من حسابك بتجيب حظر","return_condition":"ترجع لو النشر بقى من حساب أدمن تاني أو من صفحة العميل بحسابه","area":"شغل وفلوس"},{"num":12,"name":"ترجمة تقارير فنية عربي إنجليزي","category":"خدمات رقمية على منصات","wave":3,"metric":"عدد الطلبات","decision":"قرار الموجة التانية الأول","first_step":"اعمل خدمة ترجمة ٥٠٠ كلمة بـ ٥ دولار على خمسات.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":13,"name":"كتابة أوصاف منتجات وإعلانات","category":"خدمات رقمية على منصات","wave":3,"metric":"عدد الطلبات","decision":"قرار الموجة التانية الأول","first_step":"اكتب ٣ منشورات لصفحة الورشة كعينة، واعرضهم على محل.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":14,"name":"بروفايل شركة وعرض PowerPoint","category":"خدمات رقمية على منصات","wave":3,"metric":"عدد العروض المطلوبة","decision":"قرار الموجة التانية الأول","first_step":"اعمل بروفايل الورشة في ٦ سلايدات، واعرضه على مقاول.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":15,"name":"كورس مسجل GIS وArcGIS للمساحين","category":"منتجات رقمية","wave":2,"metric":"عدد المشتركين المدفوعين","decision":"الأحد ٢٧ ديسمبر","first_step":"سجل حلقة أولى ١٠ دقايق من شغلك، ونزّلها على يوتيوب.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":16,"name":"قوالب شيتات جاهزة للبيع","category":"منتجات رقمية","wave":2,"metric":"عدد القوالب المبيعة","decision":"الأحد ٢٧ ديسمبر","first_step":"جهّز ٣ قوالب شيتات من شغلك، وحطهم في درايف بسعر ١٥٠ جنيه للقالب.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":17,"name":"ملفات تصميم أثاث بمقاسات وقائمة قطع","category":"منتجات رقمية","wave":2,"metric":"عدد الملفات المبيعة","decision":"الأحد ٢٧ ديسمبر","first_step":"حوّل قطعة من الورشة لملف مقاسات وقائمة قطع، وبيعها بـ ٢٠٠ جنيه.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":18,"name":"باكيدج تصميم غرفة للعملاء","category":"منتجات رقمية","wave":1,"metric":"عدد الغرف المتفق عليها","decision":"الاثنين ١٤ ديسمبر","first_step":"طلّع نموذج تصميم غرفة ٤ في ٤ PDF، وابعته لـ ٣ عملاء ورشة.","test":"نموذج غرفة ٤ في ٤ PDF، واتفاق مكتوب مع الشريك، وعرضه على ٣ عملاء","cost":"صفر","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":19,"name":"دليل PDF مدفوع عن المساحة بالذكاء الاصطناعي","category":"منتجات رقمية","wave":3,"metric":"عدد النسخ المبيعة","decision":"قرار الموجة التانية الأول","first_step":"اكتب ١٠ صفحات من دليلك عن المساحة بالذكاء الاصطناعي، وحطها PDF على جروبات المساحين.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":20,"name":"خدمة القياس والتصميم لعملاء الورشة","category":"خدمات محلية","wave":2,"metric":"عدد الغرف المتفق عليها","decision":"الأحد ٢٧ ديسمبر","first_step":"اتفق مع شريكك كتابة على بند التصميم، وابدأ بأول عميل في الورشة.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":21,"name":"مشرف مساحة بالساعة أو باليوم لمقاولين","category":"خدمات محلية","wave":0,"metric":"—","decision":"—","first_step":"","test":"","cost":"","stop_reason":"محتاجة مواصلات لمواقع المقاولين، ومفيش عربية، وكمان تعارض مع وظيفتك في شركة المياه","return_condition":"ترجع لو المقاول بيوفر المواصلات واتأكدت من قواعد الشركة","area":"شغل وفلوس"},{"num":22,"name":"تدريب زملاء الشغل على ArcGIS Pro","category":"خدمات محلية","wave":2,"metric":"عدد المتدربين المدفوعين","decision":"الأحد ٢٧ ديسمبر","first_step":"اعمل حصة تجريبية ساعة لزمايلك في المكتب، وحدد ٥٠٠ جنيه للدورة القصيرة.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":23,"name":"دروس خصوصية للمرحلة الإعدادية","category":"خدمات محلية","wave":3,"metric":"عدد الطلبة المسجلين","decision":"قرار الموجة التانية الأول","first_step":"اعلن لمجموعة ٤ طلبة إعدادي بسعر ١٠٠ جنيه للحصة للطالب.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":24,"name":"دورة AutoCAD للمهندسين والصنايعية","category":"خدمات محلية","wave":2,"metric":"عدد المسجلين في الدورة","decision":"الأحد ٢٧ ديسمبر","first_step":"حدد ٤ حصص AutoCAD، واعلن لـ ٥ مهندسين بسعر ٧٥٠ جنيه للفرد.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":25,"name":"تصوير أثاث ومنتجات بالموبايل","category":"خدمات محلية","wave":3,"metric":"عدد المحلات اللي دفعت","decision":"قرار الموجة التانية الأول","first_step":"صوّر ٣ قطع من الورشة بضوء النهار، واعرض الخدمة على محلين.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":26,"name":"تصميم وجدولة منشورات لمحلات محلية","category":"خدمات محلية","wave":3,"metric":"عدد المحلات المشتركة","decision":"قرار الموجة التانية الأول","first_step":"اعمل باكيدج ١٢ منشور بـ ٨٠٠ جنيه، واعرضه على ٣ محلات.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":27,"name":"تركيب وصيانة أثاث","category":"خدمات محلية","wave":0,"metric":"—","decision":"—","first_step":"","test":"","cost":"","stop_reason":"محتاجة عدة ومواصلات لبيوت العملاء","return_condition":"ترجع لو الشغل كله جوه سمالوط سيرًا أو بقى عندك وسيلة مواصلات","area":"شغل وفلوس"},{"num":28,"name":"قطعة نجارة صغيرة بطلب مسبق","category":"خدمات محلية","wave":3,"metric":"عدد القطع المطلوبة","decision":"قرار الموجة التانية الأول","first_step":"انزل ٣ صور لقطع صغيرة من الورشة، وسعر يبدأ من ٣٥٠٠ جنيه للمكتبة.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":29,"name":"توريد وتركيب دواليب ومطابخ","category":"خدمات محلية","wave":3,"metric":"عدد العملاء اللي دفعوا مقدم","decision":"قرار الموجة التانية الأول","first_step":"جهّز باكيدج دولاب أو مطبخ بمقاسات وأسعار، وانشره على صفحة الورشة.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":30,"name":"قناة يوتيوب تعليمية عن GIS بالـAI","category":"محتوى","wave":3,"metric":"عدد المشتركين من القناة","decision":"قرار الموجة التانية الأول","first_step":"سجّل أول حلقة GIS من شغلك، وابدأ تنزيل حلقة كل أسبوع.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":31,"name":"ريلز وتيك توك للورشة","category":"محتوى","wave":3,"metric":"عدد الاستفسارات من الريلز","decision":"قرار الموجة التانية الأول","first_step":"صوّر ٣ ريلز من الورشة، وانشرهم من صفحة الورشة.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":32,"name":"بيع مباشر في جروبات الأثاث على فيسبوك","category":"محتوى","wave":0,"metric":"—","decision":"—","first_step":"","test":"","cost":"","stop_reason":"النشر المتكرر في الجروبات أخطر حاجة على حسابك","return_condition":"ترجع لو النشر من صفحة الورشة بحساب أدمن تاني ومنشور واحد كل يومين","area":"شغل وفلوس"},{"num":33,"name":"بيع منتجات الورشة على OLX وDubizzle","category":"محتوى","wave":3,"metric":"عدد الاستفسارات","decision":"قرار الموجة التانية الأول","first_step":"انزل ٥ إعلانات لقطع الورشة على OLX وDubizzle، وحدّثها كل أسبوع.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":34,"name":"وسيط بين مشترين وبائعين (أثاث أو عقار)","category":"تجارة ووساطة","wave":3,"metric":"عدد الصفقات المقفولة","decision":"قرار الموجة التانية الأول","first_step":"اعلن إنك بتوسط بعمولة ٢٪ في جروبات سمالوط.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":35,"name":"ورشة أونلاين مدفوعة على Zoom","category":"تعليم","wave":2,"metric":"عدد المشاركين المدفوعين","decision":"الأحد ٢٧ ديسمبر","first_step":"حدد موضوع وتاريخ ورشة GIS، وافتح Google Form للحجز بسعر ٢٥٠ جنيه.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":36,"name":"تدريب المسار الوظيفي في شركة المياه","category":"تعليم","wave":3,"metric":"قيمة مكافآت التدريب","decision":"قرار الموجة التانية الأول","first_step":"تابع طلب التدريب في الشركة، وجهّز مادة دورة واحدة كاملة.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":37,"name":"وسيط بين عملاء وصنايعية وورش","category":"تجارة ووساطة","wave":3,"metric":"عدد الصفقات المقفولة","decision":"قرار الموجة التانية الأول","first_step":"اتفق مع ٣ صنايعية على نسبة ٥ لـ ١٠٪، وابدأ تستقبل طلبات.","test":"","cost":"","stop_reason":"","return_condition":"","area":"شغل وفلوس"},{"num":38,"name":"شراء وبيع أثاث مستعمل","category":"تجارة ووساطة","wave":0,"metric":"—","decision":"—","first_step":"","test":"","cost":"","stop_reason":"محتاجة فلوس بضاعة تتحبس شهور","return_condition":"ترجع لو عندك ٥٠٠٠ جنيه تقدر تحبسهم ٣ شهور","area":"شغل وفلوس"},{"num":39,"name":"تجارة إكسسوارات مطابخ ومفصلات","category":"تجارة ووساطة","wave":0,"metric":"—","decision":"—","first_step":"","test":"","cost":"","stop_reason":"محتاجة بضاعة ومخزن وفلوس بتتحبس","return_condition":"ترجع لو عندك ٢٠٠٠ جنيه وعميل جاهز بيشتري بالطلب","area":"شغل وفلوس"},{"num":40,"name":"توصيل طلبات بموتوسيكل","category":"تجارة ووساطة","wave":0,"metric":"—","decision":"—","first_step":"","test":"","cost":"","stop_reason":"محتاجة موتوسيكل ووقت المساء كله","return_condition":"ترجع لو عندك موتوسيكل أو تأجير يومي رخيص","area":"شغل وفلوس"}];
+
+  function arDigits(v){ return String(v==null?'':v).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function tx(v){ return esc(arDigits(v)); }
+
+  function projRow(p){
+    return '<div class="p-row">'+
+      '<div class="p-head"><div class="p-name">'+tx(p.name)+'</div>'+(p.pill?'<span class="p-pill">'+tx(p.pill)+'</span>':'')+'</div>'+
+      (p.first_step?'<div class="p-line"><span class="p-k">الخطوة الأولى</span><span class="p-v">'+tx(p.first_step)+'</span></div>':'')+
+      (p.metric?'<div class="p-line"><span class="p-k">المقياس</span><span class="p-v">'+tx(p.metric)+'</span></div>':'')+
+      (p.decision?'<div class="p-line"><span class="p-k">ميعاد القرار</span><span class="p-v">'+tx(p.decision)+'</span></div>':'')+
+    '</div>';
+  }
+
+  function renderProjects(){
+    var w1 = PROJECTS.filter(function(p){ return p.wave===1; });
+    var rest = PROJECTS.filter(function(p){ return p.wave===2 || p.wave===3; });
+    var park = PROJECTS.filter(function(p){ return p.wave!==1 && p.wave!==2 && p.wave!==3; });
+
+    var box = document.getElementById('projList');
+    if(box){
+      box.innerHTML = w1.length ? w1.map(function(p){
+        return projRow({name:p.name, pill:'مستني', first_step:p.first_step, metric:p.metric, decision:p.decision});
+      }).join('') : '<div class="p-empty">مفيش مشاريع في الموجة الأولى.</div>';
+    }
+
+    var rb = document.getElementById('projRestBody');
+    if(rb){
+      rb.innerHTML = [2,3].map(function(wv){
+        var g = rest.filter(function(p){ return p.wave===wv; });
+        if(!g.length) return '';
+        return '<div class="p-group"><h4>الموجة '+(wv===2?'التانية':'التالتة')+' — '+ar(g.length)+'</h4>'+
+          g.map(function(p){
+            return '<div class="p-mini"><b>'+tx(p.name)+'</b><small>'+tx(p.metric||'—')+' · '+tx(p.decision||'—')+'</small></div>';
+          }).join('')+'</div>';
+      }).join('');
+      var cnt = document.querySelector('#projRest .cnt');
+      if(cnt) cnt.textContent = ar(rest.length)+' مشروع';
+    }
+
+    var pb = document.getElementById('projParked');
+    if(pb){
+      pb.innerHTML = park.length ? park.map(function(p){
+        return '<details><summary>'+tx(p.name)+'<span class="tag">مركون</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="p-body">'+
+          (p.stop_reason?'<div class="p-line"><span class="p-k">متوقف بسبب</span><span class="p-v">'+tx(p.stop_reason)+'</span></div>':'')+
+          (p.return_condition?'<div class="p-line"><span class="p-k">يرجع لو</span><span class="p-v">'+tx(p.return_condition)+'</span></div>':'')+
+        '</div></details>';
+      }).join('') : '<div class="p-empty">مفيش مشاريع مركونة.</div>';
+    }
+  }
+
+  var DATA = null;
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(raw){ var p = JSON.parse(raw); if(p && typeof p === 'object'){
+        state.days = p.days || {}; state.mins = p.mins || {}; state.pri = p.pri || {}; state.theme = 'light'; state.start = p.start || null;
+      }}
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function key(d){
+    var y=d.getFullYear(), m=('0'+(d.getMonth()+1)).slice(-2), dd=('0'+d.getDate()).slice(-2);
+    return y+'-'+m+'-'+dd;
+  }
+  function dayMap(k){ if(!state.days[k]) state.days[k] = {}; return state.days[k]; }
+  function count(k){ var m=state.days[k]||{}; var c=0; for(var i=0;i<ASPECTS.length;i++){ if(m[ASPECTS[i].id]) c++; } return c; }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function aspectData(id){
+    var o = (DATA && DATA.aspects && DATA.aspects[id]) || {};
+    var local = state.mins[id] || {};
+    var pm = planMins(planWeekIdx(planDayNum()))[id] || {};
+    return {
+      min: local.min || pm.min || o.min || null,
+      num: local.num || pm.num || o.num || null,
+      status: o.status || null,
+      note: o.note || null
+    };
+  }
+  function timeOf(iso){
+    try{
+      var d = new Date(iso);
+      var f = new Intl.DateTimeFormat('ar-EG',{hour:'2-digit',minute:'2-digit'});
+      return f.format(d);
+    }catch(e){ return ''; }
+  }
+  function dateOf(iso){
+    try{
+      var d = new Date(iso);
+      return new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).format(d);
+    }catch(e){ return ''; }
+  }
+
+  var todayK = key(new Date());
+
+  function renderTodayLabel(){
+    var f;
+    try{ f = new Intl.DateTimeFormat('ar-EG',{weekday:'long', day:'numeric', month:'long'}); }catch(e){ f=null; }
+    document.getElementById('todayLabel').textContent = f ? f.format(new Date()) : todayK;
+    document.getElementById('priDate').textContent = 'اكتبها إنستنكت';
+  }
+
+  function renderPriorities(){
+    var box = document.getElementById('priList');
+    var items = (DATA && DATA.priorities && DATA.priorities.length) ? DATA.priorities : [];
+    if(!items.length){
+      box.innerHTML = '<div class="pri-item"><div class="pri-txt" style="color:var(--muted)">لسه مفيش أولويات مكتوبة النهاردة.</div></div>';
+      return;
+    }
+    var html = '';
+    items.forEach(function(t, i){
+      var k = todayK + '|' + t;
+      var on = !!state.pri[k];
+      html += '<div class="pri-item'+(on?' on':'')+'">'+
+        '<div class="pri-num">'+ar(i+1)+'</div>'+
+        '<div class="pri-txt">'+esc(t)+'</div>'+
+        '<button class="pri-check" data-pri="'+esc(k)+'" aria-label="تم">'+(on?'✓':'')+'</button>'+
+      '</div>';
+    });
+    box.innerHTML = html;
+  }
+
+  function render(){
+    var list = document.getElementById('list');
+    list.innerHTML = '';
+    ASPECTS.forEach(function(a){
+      var t = aspectData(a.id);
+      var on = !!(state.days[todayK] && state.days[todayK][a.id]);
+      var card = document.createElement('article');
+      card.className = 'card' + (on ? ' is-done' : '');
+      var statusTxt = on ? 'تم' : (t.status || 'لسه');
+      card.innerHTML =
+        '<div class="card-head">'+
+          '<div class="emoji">'+a.icon+'</div>'+
+          '<div class="titles"><h3>'+a.name+'</h3><p class="min">'+esc(t.min || a.min)+'</p></div>'+
+        '</div>'+
+        '<div class="chips">'+
+          '<span class="chip">الرقم: '+esc(t.num || a.num)+'</span>'+
+          '<span class="chip">النهاردة: <b>'+esc(statusTxt)+'</b></span>'+
+          '<span class="chip">الأسبوع: <b>'+ar(weekCount(a.id))+'</b> من ٧</span>'+
+        '</div>'+
+        (t.note ? '<p class="note">'+esc(t.note)+'</p>' : '')+
+        '<button class="done" data-done="'+a.id+'">'+(on?'تم النهاردة ✓':'علّم إنه تم النهاردة')+'</button>';
+      list.appendChild(card);
+    });
+    renderProgress();
+    renderPlan();
+    renderProjects();
+    renderStrip();
+    renderLog();
+  }
+
+
+  function renderPlan(){
+    var n = planDayNum();
+    var wi = planWeekIdx(n);
+    var w = PLAN_WEEKS[wi];
+    var dn = Math.min(Math.max(n,0), PLAN_DAYS);
+    document.getElementById('planWhen').textContent = (n<1) ? 'بتبدأ ٩ ديسمبر' : ('يوم '+ar(dn)+' من ٣٠');
+    document.getElementById('planDay').textContent = ar(dn);
+    document.getElementById('planWeekTitle').textContent = (n<1)
+      ? 'الخطة لسه ما بدأتش — تبدأ ٩ ديسمبر'
+      : ('الأسبوع '+WEEK_NAMES[wi]+' — '+w.title);
+    document.getElementById('planRaise').textContent = (n<1) ? 'لو عايز تبدأ النهاردة بدل ٩ ديسمبر، دوس «ابدأ من النهاردة» تحت.' : w.raise;
+
+    var block = Math.floor(Math.max(n-1,0)/7);
+    var weekSum=0, weekMax=0, tot=0, totMax=PLAN_DAYS*7, run=0, best=0;
+    var g='';
+    for(var i=0;i<PLAN_DAYS;i++){
+      var c = count(planDayKeyAt(i));
+      var inWeek = (Math.floor(i/7)===block);
+      var elapsed = (i+1)<=n;
+      if(inWeek){ weekMax+=7; if(elapsed) weekSum+=c; }
+      if(elapsed){ tot+=c; }
+      if(elapsed && c>=5){ run++; if(run>best) best=run; } else if(elapsed){ run=0; }
+      var cls='pg'+(c>=7?' full':(c>=5?' good':(c>0?' mid':'')));
+      if(!elapsed) cls+=' future';
+      if(i+1===n) cls+=' today';
+      g+='<div class="'+cls+'">'+ar(c)+'</div>';
+    }
+    var today = count(todayK);
+    document.getElementById('planNums').innerHTML =
+      '<span class="chip">النهاردة: <b>'+ar(today)+'</b> من ٧</span>'+
+      '<span class="chip">الأسبوع ده: <b>'+ar(weekSum)+'</b> من '+ar(weekMax||49)+'</span>'+
+      '<span class="chip">٣٠ يوم: <b>'+ar(tot)+'</b> من '+ar(totMax)+'</span>'+
+      '<span class="chip">أطول سلسلة: <b>'+ar(best)+'</b> يوم</span>';
+    document.getElementById('planGrid').innerHTML = g;
+    var sw=document.getElementById('planStartWrap');
+    if(sw) sw.style.display = (n<1) ? '' : 'none';
+
+    var wl='';
+    PLAN_WEEKS.forEach(function(x,ix){
+      wl += '<div class="pw'+(ix===wi && n>=1?' now':'')+'">'+
+        '<b>'+x.title+'</b> <span class="d">· '+x.days+' · '+x.dates+(ix===wi && n>=1?' · إنت هنا':'')+'</span><br>'+
+        esc(x.raise)+'</div>';
+    });
+    document.getElementById('planWeeksList').innerHTML = wl;
+  }
+
+  function weekCount(id){
+    var c=0, d=new Date();
+    for(var i=0;i<7;i++){
+      var k=key(new Date(d.getFullYear(), d.getMonth(), d.getDate()-i));
+      if(state.days[k] && state.days[k][id]) c++;
+    }
+    return c;
+  }
+
+  function renderProgress(){
+    var c = count(todayK), pct = Math.round(c/7*100);
+    document.getElementById('ringNum').textContent = ar(c);
+    document.getElementById('ring').style.setProperty('--p', pct);
+    document.getElementById('barFill').style.width = pct+'%';
+    var note = 'ابدأ بواحد بس.';
+    if(c>0 && c<4) note = 'ماشي، كمّل.';
+    if(c>=4 && c<7) note = 'قربت من السبعة.';
+    if(c===7) note = 'السبعة كاملة النهاردة 🎉';
+    document.getElementById('note').textContent = note;
+  }
+
+  function renderStrip(){
+    var strip = document.getElementById('strip');
+    strip.innerHTML = '';
+    var names = ['أحد','اتنين','تلات','أربع','خميس','جمعة','سبت'];
+    for(var i=6;i>=0;i--){
+      var d = new Date(); d = new Date(d.getFullYear(), d.getMonth(), d.getDate()-i);
+      var k = key(d), c = count(k);
+      var el = document.createElement('div');
+      el.className = 'day' + (c===7?' full':'') + (k===todayK?' today':'');
+      el.innerHTML = '<span>'+names[d.getDay()]+'</span><b>'+ar(c)+'</b>';
+      strip.appendChild(el);
+    }
+  }
+
+  function renderLog(){
+    var box = document.getElementById('logList');
+    var log = (DATA && DATA.log) ? DATA.log.slice() : [];
+    document.getElementById('logUpd').textContent = (DATA && DATA.updated) ? ('آخر تحديث ' + dateOf(DATA.updated)) : 'مفيش تحديث';
+    if(!log.length){ box.innerHTML = '<div class="log-item"><div class="log-time">—</div><div>لسه مفيش سجل.</div></div>'; renderCompare([]); return; }
+    log.sort(function(a,b){ return new Date(b.ts) - new Date(a.ts); });
+    var html = '';
+    log.slice(0, 60).forEach(function(e){
+      var tag = e.kind==='sleep' ? '😴 ' : '';
+      var q = (e.q && e.kind==='answer') ? '<div style="color:var(--muted);font-size:12px">سؤال: '+esc(e.q)+'</div>' : '';
+      html += '<div class="log-item"><div class="log-time">'+esc(timeOf(e.ts))+'</div><div>'+q+tag+esc(e.text)+'</div></div>';
+    });
+    box.innerHTML = html;
+    renderCompare(log);
+  }
+  function renderCompare(log){
+    var box = document.getElementById('cmp'); if(!box) return;
+    var today = log.filter(function(e){ return key(new Date(e.ts))===todayK; });
+    var answers = today.filter(function(e){ return e.kind==='answer'; });
+    var ph = answers.filter(function(e){ return e.phone; }).length;
+    var seen = {}; today.forEach(function(e){ if(e.aspect) seen[e.aspect]=1; });
+    var done=[], miss=[];
+    ASPECTS.forEach(function(a){ (seen[a.id]?done:miss).push(a.name); });
+    var asleep = today.some(function(e){ return e.kind==='sleep'; });
+    box.innerHTML =
+      '<p class="note">النافذة: '+esc((DATA&&DATA.ask_window)||'')+' (مفيش أسئلة بالليل).</p>'+
+      '<div class="chips"><span class="chip">إجابات النهاردة: <b>'+ar(answers.length)+'</b></span>'+
+      '<span class="chip">على التليفون: <b>'+ar(ph)+'</b></span>'+
+      (asleep?'<span class="chip">نام: <b>٩:٢٥ م</b></span>':'')+'</div>'+
+      '<p class="min">اتسجّل فيها نشاط: <b>'+(done.length?esc(done.join('، ')):'لسه ولا مجال')+'</b></p>'+
+      '<p class="min">لسه من غير نشاط مسجّل: '+esc(miss.join('، '))+'</p>';
+  }
+
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('button') : null;
+    if(!b) return;
+    var id;
+    if((id = b.getAttribute('data-done'))){
+      var m = dayMap(todayK);
+      if(m[id]) delete m[id]; else m[id] = true;
+      save(); render();
+    } else if(b.getAttribute('data-start')){
+      state.start = todayK; save(); render();
+    } else if((id = b.getAttribute('data-pri'))){
+      if(state.pri[id]) delete state.pri[id]; else state.pri[id] = true;
+      save(); renderPriorities();
+    }
+  });
+
+  function boot(){
+    load();
+    renderTodayLabel();
+    renderPriorities();
+    render();
+    fetch('data.json?t=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ if(d){ DATA = d; renderPriorities(); render(); } })
+      .catch(function(){});
+  }
+  boot();
+
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+})();
+
+(function(){
+  var btn=document.getElementById('installBtn'); if(!btn) return;
+  var deferred=null;
+  function standalone(){ try{ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true; }catch(e){ return false; } }
+  function hide(){ btn.className='install'; }
+  function show(){ if(!standalone()) btn.className='install show'; }
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred=e; show(); });
+  btn.addEventListener('click', function(){
+    if(!deferred){ hide(); return; }
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred=null; hide(); })['catch'](function(){ hide(); });
+  });
+  window.addEventListener('appinstalled', function(){ hide(); });
+  if(standalone()) hide();
+})();
+</script>
+</body>
+</html>

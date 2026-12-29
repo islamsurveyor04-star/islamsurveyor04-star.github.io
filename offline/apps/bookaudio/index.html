@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><style id="oaLightScheme">:root{color-scheme:only light!important}html{background:#f2f6fa}@media (prefers-color-scheme:dark){:root{color-scheme:only light!important}}</style><meta name="color-scheme" content="only light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كتب مسموعة — المكتبة</title>
+<meta name="theme-color" content="#080b12">
+<link rel="stylesheet" href="app.css">
+<script src="../../../install.js"></script>
+<style id="oaLightFix">header.topbar,header{background:#dff2ec!important;color:#0b3d33!important}header.topbar *,header *{color:#0b3d33!important}</style></head>
+<body data-theme="dark">
+<header class="topbar">
+  <a id="back" class="backbtn" href="../../../index.html">رجوع</a>
+  <h1 id="ttl">كتب مسموعة</h1>
+  <button id="theme" class="iconbtn" type="button" aria-label="تغيير الوضع">نهار</button>
+</header>
+<main id="app" class="wrap"></main>
+<div id="mini" class="mini" hidden>
+  <button id="mplay" class="mplay" type="button" aria-label="تشغيل أو إيقاف">▶</button>
+  <div class="mmeta"><div id="mtitle" class="mtitle"></div><div class="mbar"><i id="mfill"></i></div></div>
+  <a id="mopen" class="mopen" href="#/" aria-label="افتح المشغل">‹</a>
+</div>
+<audio id="au" preload="metadata" playsinline></audio>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../../player.js"></script>
+<script src="../../packimport.js" defer></script>
+<script>try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}</script>
+</body>
+</html>

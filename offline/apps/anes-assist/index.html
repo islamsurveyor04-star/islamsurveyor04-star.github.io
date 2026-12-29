@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head><style id="oaLightScheme">:root{color-scheme:only light!important}html{background:#f2f6fa}@media (prefers-color-scheme:dark){:root{color-scheme:only light!important}}</style><meta name="color-scheme" content="only light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fa">
+<title>د. آية عبد الغني — مساعد التخدير والعناية المركزة</title>
+<meta name="description" content="حاسبة جرعات التخدير، تقييم ما قبل التخدير، مفسّر غازات الدم، الفنتليتور والسوائل، ومراجعة سريعة — أوفلاين.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="د. آية عبد الغني">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+
+<header class="top">
+  <p class="notice-line">أداة تعليمية للمراجعة — مش بديل عن الحكم السريري، راجع الجرعة من المصدر</p>
+  <div class="top-row">
+    <div class="logo" aria-hidden="true">🫁</div>
+    <div>
+      <h1>د. آية عبد الغني — مساعد التخدير والعناية المركزة</h1>
+      <p class="sub">Anesthesia &amp; ICU Assistant</p>
+    </div>
+  </div>
+  <p class="warn">أداة مراجعة مساعدة — التزم ببروتوكول قسمك. مفيش حفظ لبيانات مرضى ولا أي إرسال للشبكة.</p>
+</header>
+
+<div class="weightbar">
+  <label for="wt">الوزن (كجم)</label>
+  <div class="wt-input">
+    <button type="button" class="step" data-wt="-5" aria-label="أنقص 5">−</button>
+    <input id="wt" type="number" inputmode="decimal" min="1" max="300" step="0.5" value="70">
+    <button type="button" class="step" data-wt="5" aria-label="زود 5">+</button>
+  </div>
+  <span class="wt-hint">تُستخدم في كل الحسابات</span>
+</div>
+
+<nav class="tabs" role="tablist">
+  <button class="tab on" data-tab="dose" role="tab">الجرعات</button>
+  <button class="tab" data-tab="preop" role="tab">قبل التخدير</button>
+  <button class="tab" data-tab="abg" role="tab">غازات الدم</button>
+  <button class="tab" data-tab="vent" role="tab">الفنتليتور والسوائل</button>
+  <button class="tab" data-tab="rev" role="tab">مراجعة سريعة</button>
+</nav>
+
+<main>
+
+<!-- ============ 1) الجرعات ============ -->
+<section id="pane-dose" class="pane on">
+  <div class="card intro">
+    <h2>حاسبة الجرعات</h2>
+    <p>كل دواء جنبه مداه من المصدر، والحد الأقصى. عدّل الجرعة أو التركيز حسب الأمبولة اللي في إيدك، والنتيجة تتحدث فورًا.</p>
+    <input id="drugFilter" class="filter" type="search" placeholder="دوّر على دواء… (propofol, fentanyl)">
+  </div>
+  <div class="card dose-warn">
+    <h3>تنبيه على أرقام التاب ده</h3>
+    <p>الأرقام مبنية على مصادر عامة (نشرة الدواء الرسمية ومراجع منشورة)، ومحتاجة <b>مراجعة طبيب تخدير معتمد</b> قبل الاستخدام على مريض.</p>
+    <p>البرنامج مش بيحسب لمريض بعينه ومش بياخد في اعتباره الأمراض المصاحبة ولا الأدوية المتداخلة: الوزن هنا مُدخل حسابي فقط، والقرار السريري وبروتوكول القسم هو الأصل.</p>
+  </div>
+  <div id="drugList"></div>
+</section>
+
+<!-- ============ 2) قبل التخدير ============ -->
+<section id="pane-preop" class="pane">
+  <div class="card">
+    <h2>تقييم مجرى الهواء</h2>
+    <div class="field">
+      <label dir="ltr">Mallampati</label>
+      <div class="seg" id="mallampati" data-val="1">
+        <button type="button" data-v="1">I</button>
+        <button type="button" data-v="2">II</button>
+        <button type="button" data-v="3">III</button>
+        <button type="button" data-v="4">IV</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="mouth">فتح الفم</label>
+      <select id="mouth">
+        <option value="ok">3 أصابع أو أكتر</option>
+        <option value="bad">أقل من 3 أصابع</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="tmd">المسافة الدرقية-الذقنية</label>
+      <select id="tmd">
+        <option value="ok">3 أصابع أو أكتر</option>
+        <option value="bad">أقل من 3 أصابع</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="neck">حركة الرقبة (البسط)</label>
+      <select id="neck">
+        <option value="ok">طبيعية</option>
+        <option value="bad">محدودة</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>علامات إضافية</h2>
+    <div class="checks" id="airwayFlags">
+      <label><input type="checkbox" value="سمنة أو OSA"> سمنة أو OSA</label>
+      <label><input type="checkbox" value="لحية كثيفة"> لحية كثيفة</label>
+      <label><input type="checkbox" value="فم بلا أسنان"> فم بلا أسنان</label>
+      <label><input type="checkbox" value="تنبيب صعب سابق"> تنبيب صعب سابق</label>
+      <label><input type="checkbox" value="جراحة أو إشعاع في الرقبة"> جراحة أو إشعاع في الرقبة</label>
+      <label><input type="checkbox" value="تورم أو كتلة في مجرى الهواء"> تورم أو كتلة في مجرى الهواء</label>
+      <label><input type="checkbox" value="إصابة في الوجه أو الرقبة"> إصابة في وجه أو رقبة</label>
+      <label><input type="checkbox" value="أسنان بارزة أو فك سفلي غائر"> أسنان بارزة أو فك غائر</label>
+    </div>
+  </div>
+
+  <div class="card result" id="airwayOut"></div>
+
+  <div class="card">
+    <h2>تصنيف ASA</h2>
+    <div class="field">
+      <label for="asaSel" dir="ltr">ASA Physical Status</label>
+      <select id="asaSel">
+        <option value="">اختر</option>
+        <option value="1">ASA I — مريض سليم</option>
+        <option value="2">ASA II — مرض جهازي خفيف</option>
+        <option value="3">ASA III — مرض جهازي شديد</option>
+        <option value="4">ASA IV — خطر مستمر على الحياة</option>
+        <option value="5">ASA V — محتضر، متوقع لا ينجو بدون العملية</option>
+      </select>
+    </div>
+    <div class="result" id="asaOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>ساعات الصيام</h2>
+    <div class="field">
+      <label for="fastType">نوع آخر حاجة اتناولتها</label>
+      <select id="fastType">
+        <option value="2">سوائل صافية (مياه، شاي/قهوة بدون لبن، عصير بدون لب)</option>
+        <option value="4">لبن الأم</option>
+        <option value="6">لبن صناعي أو وجبة خفيفة</option>
+        <option value="8">وجبة دهنية أو لحوم</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="fastHours">كام ساعة عدّت من ساعتها؟</label>
+      <input id="fastHours" type="number" inputmode="decimal" min="0" max="48" step="0.5" value="6">
+    </div>
+    <div class="result" id="fastOut"></div>
+  </div>
+</section>
+
+<!-- ============ 3) غازات الدم ============ -->
+<section id="pane-abg" class="pane">
+  <div class="card">
+    <h2>مفسّر غازات الدم</h2>
+    <p class="small">اكتب الأرقام، والتفسير يظهر تحت. كل سطر جنبه سبب الحساب.</p>
+    <div class="grid2">
+      <div class="field"><label for="abgPh" dir="ltr">pH</label><input id="abgPh" type="number" inputmode="decimal" step="0.01" min="6.5" max="8" value="7.30"></div>
+      <div class="field"><label for="abgPco2" dir="ltr">PaCO₂ (mmHg)</label><input id="abgPco2" type="number" inputmode="decimal" step="1" min="5" max="150" value="30"></div>
+      <div class="field"><label for="abgHco3" dir="ltr">HCO₃⁻ (mEq/L)</label><input id="abgHco3" type="number" inputmode="decimal" step="1" min="2" max="60" value="14"></div>
+      <div class="field"><label for="abgPao2" dir="ltr">PaO₂ (mmHg)</label><input id="abgPao2" type="number" inputmode="decimal" step="1" min="20" max="600" value="90"></div>
+      <div class="field"><label for="abgNa" dir="ltr">Na⁺ (mEq/L)</label><input id="abgNa" type="number" inputmode="decimal" step="1" min="90" max="190" value="138"></div>
+      <div class="field"><label for="abgCl" dir="ltr">Cl⁻ (mEq/L)</label><input id="abgCl" type="number" inputmode="decimal" step="1" min="60" max="150" value="104"></div>
+      <div class="field"><label for="abgK" dir="ltr">K⁺ (mEq/L)</label><input id="abgK" type="number" inputmode="decimal" step="0.1" min="1" max="10" value="4.1"></div>
+      <div class="field"><label for="abgLac" dir="ltr">Lactate (mmol/L)</label><input id="abgLac" type="number" inputmode="decimal" step="0.1" min="0" max="30" value="2"></div>
+      <div class="field"><label for="abgFio2" dir="ltr">FiO₂ (%)</label><input id="abgFio2" type="number" inputmode="decimal" step="1" min="21" max="100" value="21"></div>
+      <div class="field"><label for="abgAge">السن (سنة)</label><input id="abgAge" type="number" inputmode="numeric" step="1" min="1" max="110" value="40"></div>
+    </div>
+    <button type="button" class="btn" id="abgRun">فسّر الغازات</button>
+  </div>
+  <div class="card result" id="abgOut"></div>
+</section>
+
+<!-- ============ 4) الفنتليتور والسوائل ============ -->
+<section id="pane-vent" class="pane">
+  <div class="card">
+    <h2>الفنتليتور</h2>
+    <div class="grid2">
+      <div class="field"><label for="vHt">الطول (سم)</label><input id="vHt" type="number" inputmode="decimal" step="1" min="120" max="220" value="170"></div>
+      <div class="field"><label for="vSex">النوع</label>
+        <select id="vSex"><option value="m">ذكر</option><option value="f">أنثى</option></select>
+      </div>
+      <div class="field"><label for="vRr">معدل التنفس (RR)</label><input id="vRr" type="number" inputmode="numeric" step="1" min="4" max="40" value="14"></div>
+      <div class="field"><label for="vPao2">PaO₂ (mmHg) — اختياري</label><input id="vPao2" type="number" inputmode="decimal" step="1" min="20" max="600" value="90"></div>
+      <div class="field"><label for="vFio2" dir="ltr">FiO₂ (%)</label><input id="vFio2" type="number" inputmode="decimal" step="1" min="21" max="100" value="40"></div>
+      <div class="field"><label for="vPeep" dir="ltr">PEEP (cmH₂O)</label><input id="vPeep" type="number" inputmode="decimal" step="1" min="0" max="24" value="5"></div>
+    </div>
+    <div class="result" id="ventOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>السوائل والدم</h2>
+    <div class="grid2">
+      <div class="field"><label for="fNpo">ساعات الصيام قبل العملية</label><input id="fNpo" type="number" inputmode="decimal" step="0.5" min="0" max="48" value="8"></div>
+      <div class="field"><label for="fHcti">Hct الحالي (%)</label><input id="fHcti" type="number" inputmode="decimal" step="1" min="10" max="60" value="40"></div>
+      <div class="field"><label for="fHctf">Hct المستهدف (%)</label><input id="fHctf" type="number" inputmode="decimal" step="1" min="10" max="60" value="30"></div>
+      <div class="field"><label for="fEbv">حجم الدم (mL/kg)</label><input id="fEbv" type="number" inputmode="decimal" step="1" min="50" max="100" value="70"></div>
+    </div>
+    <div class="result" id="fluidOut"></div>
+  </div>
+</section>
+
+<!-- ============ 5) مراجعة سريعة ============ -->
+<section id="pane-rev" class="pane">
+  <div class="card">
+    <h2>Glasgow Coma Scale</h2>
+    <div class="field"><label for="gcsE">فتح العين</label>
+      <select id="gcsE" data-gcs="E">
+        <option value="4">4 — تلقائي</option>
+        <option value="3">3 — على الكلام</option>
+        <option value="2">2 — على الألم</option>
+        <option value="1">1 — لا يفتح</option>
+      </select>
+    </div>
+    <div class="field"><label for="gcsV">الاستجابة الكلامية</label>
+      <select id="gcsV" data-gcs="V">
+        <option value="5">5 — واعٍ ومتوجّه</option>
+        <option value="4">4 — مشوّش</option>
+        <option value="3">3 — كلمات غير مناسبة</option>
+        <option value="2">2 — أصوات غير مفهومة</option>
+        <option value="1">1 — لا استجابة</option>
+      </select>
+    </div>
+    <div class="field"><label for="gcsM">الاستجابة الحركية</label>
+      <select id="gcsM" data-gcs="M">
+        <option value="6">6 — ينفّذ الأوامر</option>
+        <option value="5">5 — يحدد مكان الألم</option>
+        <option value="4">4 — ينسحب من الألم</option>
+        <option value="3">3 — انثناء غير طبيعي</option>
+        <option value="2">2 — بسط غير طبيعي</option>
+        <option value="1">1 — لا استجابة</option>
+      </select>
+    </div>
+    <div class="result" id="gcsOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>SOFA score</h2>
+    <div class="field"><label for="sofaPf" dir="ltr">PaO₂/FiO₂ (mmHg)</label><input id="sofaPf" type="number" inputmode="decimal" step="1" min="20" max="700" value="400"></div>
+    <div class="field"><label for="sofaResp">على دعم تنفسي؟</label>
+      <select id="sofaResp"><option value="0">لا</option><option value="1">نعم</option></select>
+    </div>
+    <div class="field"><label for="sofaPlt">الصفائح (×10³/µL)</label><input id="sofaPlt" type="number" inputmode="decimal" step="1" min="1" max="900" value="200"></div>
+    <div class="field"><label for="sofaBili">البيليروبين (mg/dL)</label><input id="sofaBili" type="number" inputmode="decimal" step="0.1" min="0" max="40" value="1"></div>
+    <div class="field"><label for="sofaMap" dir="ltr">MAP (mmHg)</label><input id="sofaMap" type="number" inputmode="decimal" step="1" min="30" max="150" value="75"></div>
+    <div class="field"><label for="sofaVaso">مقويات وعائية</label>
+      <select id="sofaVaso">
+        <option value="0">لا شيء</option>
+        <option value="2">دوبامين أقل من 5 أو دوبوتامين بأي جرعة</option>
+        <option value="3">دوبامين 5.1–15 أو أدرينالين/نورأدرينالين ≤ 0.1</option>
+        <option value="4">دوبامين أعلى من 15 أو أدرينالين/نورأدرينالين &gt; 0.1</option>
+      </select>
+    </div>
+    <div class="field"><label for="sofaGcs" dir="ltr">GCS</label><input id="sofaGcs" type="number" inputmode="numeric" step="1" min="3" max="15" value="15"></div>
+    <div class="field"><label for="sofaCr">الكرياتينين (mg/dL)</label><input id="sofaCr" type="number" inputmode="decimal" step="0.1" min="0.2" max="20" value="1"></div>
+    <div class="field"><label for="sofaUrine">البول (mL/يوم)</label><input id="sofaUrine" type="number" inputmode="decimal" step="10" min="0" max="8000" value="1500"></div>
+    <div class="result" id="sofaOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>خمس حالات قصيرة</h2>
+    <div id="caseList"></div>
+  </div>
+</section>
+
+<section class="sources">
+  <h2>المصادر</h2>
+  <div id="srcList"></div>
+  <p class="small">الأرقام هنا منقولة من النشرة الرسمية أو المرجع المذكور. لو بروتوكول قسمك مختلف، بروتوكول القسم هو الأصل.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>د. آية عبد الغني — مساعد التخدير والعناية المركزة — أداة مراجعة، مش بديل عن الحكم السريري.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+<script src="../../../install.js" defer></script>
+</body>
+</html>
